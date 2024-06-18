@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import styles from './Navbar.module.css';
 
-const Navbar: React.FC = () => {
+const Navbar = () => {
   return (
     <nav className={styles['navbar-con']}>
       <Link href="/">
