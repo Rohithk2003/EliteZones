@@ -1,0 +1,138 @@
+import { FaLinkedinIn, FaPhone } from "react-icons/fa";
+
+import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa6";
+import { CiLocationOn, CiMail } from "react-icons/ci";
+import React from "react";
+import styles from './Footer.module.css'
+const UsefulLinks = [
+	{
+		title: "Residential",
+		link: "",
+	},
+	{
+		title: "Commercial",
+		link: "",
+	},
+	{
+		title: "It Parks",
+		link: "",
+	},
+	{
+		title: "Warehouses",
+		link: "",
+	},
+	
+];
+const cities = [
+	"Bangalore",
+  "Hyderabad",
+  "Chennai",
+  "Delhi",
+  "Mumbai",
+  "Pune"
+];
+export default function Footer() {
+	return (
+		<footer className=" text-gray-500  bg-[#111111]  w-full  mt-auto">
+			<div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
+				<div className="md:w-auto w-full">
+					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5">
+						<div className="flex flex-row justify-start items-center ">
+            <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1>
+							<div
+								className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
+							>
+							</div>
+						</div>
+						<div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px]">
+							<p>Do you have any questions?</p>
+							<p> Please let us know</p>
+						</div>
+						<div className="flex flex-row gap-4 py-4 justify-between items-center w-full">
+							<FaFacebookF className="text-gray-400" />
+							<FaInstagram className="text-gray-400" />
+							<FaLinkedinIn className="text-gray-400" />
+							<FaTwitter className="text-gray-400" />
+						</div>
+					</div>
+				</div>
+				<div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1  md:w-auto w-full  gap-10">
+					<div className="flex flex-col  md:items-start items-center md:w-max w-full gap-5">
+						<div className="text-white font-bold font-inter text-[20px] ">
+							Contact
+						</div>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4"></hr>
+						<ul className="flex flex-col gap-6">
+							<li className="flex flex-row gap-2 text-white  font-[400] text-[17px] font-inter">
+								<CiMail
+									className="text-white"
+									size={20}
+								/>
+								<p>info@globalscholars.com</p>
+							</li>
+							<li className="flex flex-row text-white font-[400]  gap-2 text-[17px] font-inter">
+								<FaPhone
+									className="text-white"
+									size={16}
+								/>
+								<p>+91 98765 43210</p>
+							</li>
+							<li className="flex flex-row gap-2 text-white font-[400]  text-[17px] font-inter">
+								<CiLocationOn
+									className="text-white"
+									size={20}
+								/>
+								<p>Address</p>
+							</li>
+						</ul>
+					</div>
+					<div className="flex flex-col  md:items-start items-center  md:w-max w-full gap-5">
+						<div className="text-white font-bold font-inter text-[20px] ">
+							Useful Links
+						</div>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4"></hr>
+						<ul className="flex flex-col gap-2">
+							{UsefulLinks.map((link) => (
+								<li
+									key={link.title}
+									className="flex flex-row gap-2 text-footer_link_text font-light text-[15px] font-inter"
+								>
+									{link.title}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div className="flex flex-col  md:items-start items-center md:w-max w-full gap-5">
+						<div className="text-white font-bold font-inter text-[20px] ">
+							Cities
+						</div>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-56 w-3/4"></hr>
+						<ul className="flex flex-col gap-2">
+							{cities.map((city, index) => (
+								<li
+									key={index}
+									className="flex flex-row gap-2 text-footer_link_text font-light text-[15px] font-inter"
+								>
+									{city}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div className="p-2 text-footer_bottom_text bg-footer_bottom w-full   items-center justify-center flex">
+				<div className="mt-4 sm:mt-0">
+					&copy; Copyright 2024 - Global Scholars -
+					<a href="/privacy-policy">Privacy Policy</a>
+				</div>
+			</div>
+			<style>{`
+				.svg-icon path,
+				.svg-icon polygon,
+				.svg-icon rect {
+					fill: currentColor;
+				}
+			`}</style>
+		</footer>
+	);
+}
