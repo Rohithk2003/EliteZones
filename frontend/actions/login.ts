@@ -1,11 +1,11 @@
 import { signIn } from "next-auth/react";
-import { newUser, newUserSchema } from "@/types/types";
+import { existingUser, existingUserSchema } from "@/types/types";
 
-export async function loginUser(props: newUser): Promise<{
+export async function loginUser(props: existingUser): Promise<{
   status: "success" | "error";
   message: string;
 }> {
-  const result = newUserSchema.safeParse(props);
+  const result = existingUserSchema.safeParse(props);
   if (!result.success) {
     let errorMessage = "";
     result.error.issues.forEach((issue) => {
