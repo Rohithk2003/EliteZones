@@ -51,8 +51,8 @@ const Navbar = async () => {
       <div className={"w-1/2 flex justify-end items-center"}>
         {session ? (
           <div className={"flex flex-row justify-end items-center gap-5"}>
-            <span className="inline-flex items-center justify-center size-[46px] text-sm font-semibold leading-none rounded-full bg-black text-white ">
-              AC
+            <span className="inline-flex items-center justify-center size-[46px] text-sm font-semibold leading-none rounded-full ">
+              {session.user.username}
             </span>
           </div>
         ) : (
@@ -60,7 +60,7 @@ const Navbar = async () => {
             <Link href={"/auth/login"}>
               <div
                 className={
-                  "bg-black text-white rounded-md  min-w-32 h-8 p-3 flex items-center font-roboto justify-center"
+                  " bg-blue-500 hover:bg-blue-700 text-white text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
                 }
               >
                 Login
@@ -69,7 +69,7 @@ const Navbar = async () => {
             <Link href={"/auth/login"}>
               <button
                 className={
-                  "bg-black text-white rounded-md  min-w-32 h-8 p-3 flex items-center font-roboto justify-center"
+                  " bg-blue-500 hover:bg-blue-700 text-white font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
                 }
               >
                 Register

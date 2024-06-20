@@ -1,15 +1,49 @@
 "use client";
-import { useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { loginUser } from "@/actions/login";
+import AlertWithType from "@/Components/Notification/Alert";
+import LoadingButton from "@/Components/LoadingButton";
 
 export default function Login() {
   const [username, setUsername] = useState("");
+  const [buttonClicked, setbuttonClicked] = useState(false);
   const [password, setPassword] = useState("");
-  const onSubmit = async () => {
-    const res = await loginUser({
-      username: username,
-      password: password,
-    });
+  const [showAlert, setShowAlert] = useState<boolean>(false);
+  const [alertProps, setAlertProps] = useState<{
+    type: "success" | "error";
+    heading: String;
+    description: String;
+    alertHandler: Dispatch<SetStateAction<boolean>>;
+  }>({
+    type: "error",
+    heading: "",
+    description: "String",
+    alertHandler: setShowAlert,
+  });
+  const handleSubmit = async () => {
+    const response = await loginUser({ username, password });
+    if (response.status === "error") {
+      setShowAlert(true);
+      setAlertProps({
+        type: "error",
+        heading: "Error occurred",
+        description: response.message,
+        alertHandler: setShowAlert,
+      });
+    } else {
+      setShowAlert(true);
+      setAlertProps({
+        type: "success",
+        heading: "Success",
+        description:
+          "You have successfully logged in, redirecting you please wait...",
+        alertHandler: setShowAlert,
+      });
+      setTimeout(() => {
+        window.location.href = "/main";
+      }, 1500);
+    }
+    setbuttonClicked(false);
   };
   return (
     <div
@@ -35,20 +69,37 @@ export default function Login() {
               <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl ">
                 Sign in to your account
               </h1>
-              <form className="space-y-4 md:space-y-6" action="#">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setbuttonClicked(true);
+                  handleSubmit();
+                }}
+                className="space-y-4 md:space-y-6"
+              >
+                {showAlert && (
+                  <AlertWithType
+                    type={alertProps.type}
+                    heading={alertProps.heading}
+                    description={alertProps.description}
+                    alertHandler={alertProps.alertHandler}
+                  />
+                )}
                 <div>
                   <label
                     htmlFor="email"
                     className="block mb-2 text-sm font-medium text-gray-900 "
                   >
-                    Your email
+                    Your username
                   </label>
                   <input
-                    type="email"
-                    name="email"
-                    id="email"
+                    type="text"
+                    name="username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    id="username"
                     className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                    placeholder="name@company.com"
+                    placeholder="Enter your username.."
                     required
                   />
                 </div>
@@ -63,6 +114,8 @@ export default function Login() {
                     type="password"
                     name="password"
                     id="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 "
                     required
@@ -77,13 +130,17 @@ export default function Login() {
                     Forgot password?
                   </a>
                 </div>
-                <button
-                  type="submit"
-                  className="w-full text-white bg-blue-500 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                >
-                  Sign in
-                </button>
-                <p className="text-sm font-light text-gray-500 dark:text-gray-400">
+                {buttonClicked ? (
+                  <LoadingButton
+                    text={"Signing in..."}
+                    className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+                  />
+                ) : (
+                  <button className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150">
+                    Sign in
+                  </button>
+                )}
+                <p className="text-sm font-light text-black">
                   Don’t have an account yet?{" "}
                   <a
                     href="#"

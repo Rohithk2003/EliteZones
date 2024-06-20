@@ -1,23 +1,36 @@
 import { signIn } from "next-auth/react";
+import { newUser, newUserSchema } from "@/types/types";
 
-export const loginUser = async (props:{
-    username: string,
-    password: string,
-}) => {
-    const signInResponse = await signIn("customsignin", {
-        redirect: false,
-        username: props.username as string,
-        password: props.password as string,
+export async function loginUser(props: newUser): Promise<{
+  status: "success" | "error";
+  message: string;
+}> {
+  const result = newUserSchema.safeParse(props);
+  if (!result.success) {
+    let errorMessage = "";
+    result.error.issues.forEach((issue) => {
+      errorMessage =
+        errorMessage + issue.path[0] + " : " + issue.message + ".\n";
     });
-    if (signInResponse && !signInResponse.error) {
-        return {
-            status: "success",
-            error: null,
-        };
-    } else {
-        return {
-            status: null,
-            error: signInResponse?.error || "Network Error",
-        };
-    }
-};
+    return {
+      status: "error",
+      message: errorMessage,
+    };
+  }
+  const signInResponse = await signIn("customsignin", {
+    redirect: false,
+    username: props.username,
+    password: props.password,
+  });
+  if (signInResponse && !signInResponse.error) {
+    return {
+      status: "success",
+      message: "you have been successfully logged in",
+    };
+  } else {
+    return {
+      status: "error",
+      message: signInResponse?.error || "Network Error",
+    };
+  }
+}
