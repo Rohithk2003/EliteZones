@@ -19,12 +19,13 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-        <body className={inter.className}><AuthProvider>
+        <body className={inter.className}>
+        <AuthProvider>
             <Navbar/>
             {children}
             <Footer/>
-            </AuthProvider>
-            </body>
+        </AuthProvider>
+        </body>
         </html>
     );
 }
