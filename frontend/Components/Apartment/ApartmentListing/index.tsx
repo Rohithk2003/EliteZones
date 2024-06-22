@@ -161,21 +161,48 @@ const apartments = [
 		no_of_toilets: 4,
 		square_feet: 1750,
 	},
+	{
+		name: "Diamond Residency",
+		price: 57000,
+		no_of_bedrooms: 3,
+		address: "Banashankari, Bangalore",
+		no_of_toilets: 3,
+		square_feet: 1500,
+	},
 ];
-import React from "react";
+import React, { useState } from "react";
 import ApartmentCard from "../ApartmentCard";
 
 export default function ApartmentListing() {
+	const [page, setPage] = useState(11);
 	return (
-		<div className="flex flex-row flex-wrap gap-5 p-5">
-			{apartments.map((apartment, index) => {
-				return (
-					<ApartmentCard
-						key={index}
-						{...apartment}
-					/>
-				);
-			})}
+		<div className="flex flex-col justify-center items-center">
+			<div className="flex flex-row justify-center items-center flex-wrap gap-8 p-8">
+				{apartments.map((apartment, index) => {
+					return (
+						<>
+							{index <= page && (
+								<ApartmentCard
+									key={index}
+									{...apartment}
+								/>
+							)}
+						</>
+					);
+				})}
+			</div>
+			<div className="w-full p-5 flex justify-center items-center">
+				<button
+					onClick={() => {
+						setPage(20);
+					}}
+					className={
+						"text-black border hover:bg-black transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+					}
+				>
+					View More
+				</button>
+			</div>
 		</div>
 	);
 }

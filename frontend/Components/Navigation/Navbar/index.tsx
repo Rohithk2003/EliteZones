@@ -4,7 +4,7 @@ import styles from "./Navbar.module.css";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { RxAvatar } from "react-icons/rx";
-import ProfileComponent from "../Navigation/ProfileComponent";
+import ProfileComponent from "../ProfileComponent";
 
 const navOptions = [
 	{
@@ -28,7 +28,9 @@ const navOptions = [
 const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
-		<nav className={`${styles["navbar-con"]} h-16 font-imfell flex justify-between items-center`}>
+		<nav
+			className={`${styles["navbar-con"]} container-padding h-16 font-imfell flex justify-between items-center`}
+		>
 			<div className={"w-1/2 flex flex-row items-center justify-start"}>
 				<Link href="/">
 					<h1 className={`${styles["nav-title"]} mr-10`}>

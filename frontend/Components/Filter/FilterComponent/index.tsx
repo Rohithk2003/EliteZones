@@ -1,6 +1,7 @@
 import React from "react";
 import FilterItem from "../FilterItem";
-import { CiSearch } from "react-icons/ci";
+import { CiMap, CiSearch } from "react-icons/ci";
+import { LuSettings2 } from "react-icons/lu";
 
 const filterProps = [
 	"Buy",
@@ -36,6 +37,14 @@ export default function FilterComponent() {
 					</>
 				);
 			})}
+			<div className="max-w-44 test gap-2 h-10 border hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center">
+				<LuSettings2 />
+				Filters
+			</div>
+			<div className="max-w-44 test gap-2 h-10  hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center">
+				<CiMap />
+				Map
+			</div>
 		</div>
 	);
 }

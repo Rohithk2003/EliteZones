@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/app/context/AuthProvider";
-import Navbar from "@/Components/Navbar";
+import Navbar from "@/Components/Navigation/Navbar";
 import Footer from "@/Components/Footer/Footer";
 import { ReduxProvider } from "@/app/redux/provider";
 import FilterComponent from "@/Components/Filter/FilterComponent";

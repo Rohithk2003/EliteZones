@@ -1,0 +1,18 @@
+.navbar-con {
+	display: flex;
+	align-items: center;
+}
+
+.captilize {
+	font-size: 45px;
+}
+
+.list-con {
+	display: flex;
+	justify-content: space-between;
+}
+
+.nav-title {
+	font-size: 30px;
+	color: blue;
+}

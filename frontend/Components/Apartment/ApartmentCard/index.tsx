@@ -18,7 +18,7 @@ export default function ApartmentCard({
 	no_of_toilets: number;
 }) {
 	return (
-		<div className="min-w-96 min-h-44 shadow-md font-inter border grid grid-cols-2 place-items-center">
+		<div className="max-w-xl min-h-44 shadow-md font-inter border grid grid-cols-2 place-items-center">
 			<div className="">
 				<Image
 					src={"/Apartment/card.png"}
@@ -28,7 +28,7 @@ export default function ApartmentCard({
 					className="w-full h-full"
 				/>
 			</div>
-			<div className="">
+			<div className="w-full h-full p-2 pt-10 pl-8">
 				<p className="text-xl font-bold">{name}</p>
 				<p className="text-sm text-gray-500">INR ₹ {price}</p>
 				<p className="text-black text-sm">{address}</p>
