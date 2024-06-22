@@ -1,31 +1,19 @@
-
-.navbar-con{
-    display: flex;
-    margin: auto 24px;
-    align-items: center;
-    font-family: Arial, sans-serif;
-    
+.navbar-con {
+	display: flex;
+	margin: auto 24px;
+	align-items: center;
 }
 
-.captilize{
-    font-size: 45px;
+.captilize {
+	font-size: 45px;
 }
 
-.list-con{
-    display: flex;
-    justify-content: space-between;
-    margin: auto 10px;
-    padding-top: 10px;
-    
-    
+.list-con {
+	display: flex;
+	justify-content: space-between;
 }
 
-.list-con li{
-    margin: 10px;
-}
-
-.nav-title{
-    font-size: 30px;
-    color: blue;
-    font-family:Georgia, 'Times New Roman', Times, serif
+.nav-title {
+	font-size: 30px;
+	color: blue;
 }
