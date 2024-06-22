@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { registerUser } from "@/actions/register";
 
 export default function Register() {
@@ -9,7 +9,7 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [buttonClicked, setButtonClicked] = useState(false);
 
-  const onSubmit = async (e) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setButtonClicked(true);
     if (password !== confirmPassword) {

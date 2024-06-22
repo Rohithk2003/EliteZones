@@ -3,8 +3,13 @@ import { Dispatch, SetStateAction, useState } from "react";
 import { loginUser } from "@/actions/login";
 import AlertWithType from "@/Components/Notification/Alert";
 import LoadingButton from "@/Components/LoadingButton";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/app/redux/store";
+import { logIn } from "@/app/redux/features/auth-slice";
+import { useSession } from "next-auth/react";
 
 export default function Login() {
+  const { data: session } = useSession();
   const [username, setUsername] = useState("");
   const [buttonClicked, setbuttonClicked] = useState(false);
   const [password, setPassword] = useState("");
@@ -20,6 +25,8 @@ export default function Login() {
     description: "String",
     alertHandler: setShowAlert,
   });
+  const dispatch = useDispatch<AppDispatch>();
+
   const handleSubmit = async () => {
     const response = await loginUser({ username, password });
     if (response.status === "error") {
@@ -31,6 +38,7 @@ export default function Login() {
         alertHandler: setShowAlert,
       });
     } else {
+      dispatch(logIn(username, session?.user.is_staff));
       setShowAlert(true);
       setAlertProps({
         type: "success",
