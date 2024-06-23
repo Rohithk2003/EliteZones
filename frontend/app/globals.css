@@ -7,18 +7,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Jaldi:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 .filter-item {
-	border: 1px solid gray;
+    border: 1px solid gray;
 }
+
 .container-padding {
-	padding-left: 56px;
-	padding-right: 56px;
+    padding-left: 56px;
+    padding-right: 56px;
 }
+
 .container-margin {
-	margin-left: 56px;
-	margin-right: 56px;
+    margin-left: 56px;
+    margin-right: 56px;
+}
+
+.container-margin-extended {
+    margin-left: 100px;
+    margin-right: 100px;
 }

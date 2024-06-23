@@ -1,8 +1,8 @@
 "use client";
 import { Dispatch, SetStateAction, useState } from "react";
 import { loginUser } from "@/actions/login";
-import AlertWithType from "@/Components/Notification/Alert";
-import LoadingButton from "@/Components/LoadingButton";
+import AlertWithType from "@/components/Notification/Alert";
+import LoadingButton from "@/components/LoadingButton";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/app/redux/store";
 import { logIn } from "@/app/redux/features/auth-slice";

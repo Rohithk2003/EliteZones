@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { getServerSession } from "next-auth";
@@ -29,9 +28,9 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<nav
-			className={`${styles["navbar-con"]} container-padding h-16 font-imfell flex justify-between items-center`}
+			className={`${styles["navbar-con"]} container-padding h-16 py-5 font-imfell flex justify-between items-center`}
 		>
-			<div className={"w-1/2 flex flex-row items-center justify-start"}>
+			<div className={"min-w-1/2 flex flex-row items-center justify-start"}>
 				<Link href="/">
 					<h1 className={`${styles["nav-title"]} mr-10`}>
 						<span className={styles["captilize"]}>E</span>LITE

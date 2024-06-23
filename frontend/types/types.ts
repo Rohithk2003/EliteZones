@@ -60,3 +60,14 @@ export const newUserSchema = z
     message: "Passwords must match",
     path: ["confirmPassword"],
   });
+
+export type apartmentFeaturesType = {
+  no_of_bedrooms: number;
+  property_type: string;
+  preferred_tenant: string;
+  possession: string;
+  parking: string;
+  age_of_building: string;
+  balcony: number;
+  posted_on: Date;
+};

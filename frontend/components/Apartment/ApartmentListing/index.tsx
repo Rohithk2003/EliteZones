@@ -170,8 +170,8 @@ const apartments = [
 		square_feet: 1500,
 	},
 ];
-import React, { useState } from "react";
 import ApartmentCard from "../ApartmentCard";
+import { useState } from "react";
 
 export default function ApartmentListing() {
 	const [page, setPage] = useState(11);

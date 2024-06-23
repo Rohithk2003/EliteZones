@@ -18,7 +18,7 @@ export default function ApartmentCard({
 	no_of_toilets: number;
 }) {
 	return (
-		<div className="max-w-xl min-h-44 shadow-md font-inter border grid grid-cols-2 place-items-center">
+		<div className="max-w-xl hover:scale-105 transition-all ease-in-out duration-300 min-h-44 shadow-md font-inter border grid grid-cols-2 place-items-center">
 			<div className="">
 				<Image
 					src={"/Apartment/card.png"}
@@ -28,7 +28,7 @@ export default function ApartmentCard({
 					className="w-full h-full"
 				/>
 			</div>
-			<div className="w-full h-full p-2 pt-10 pl-8">
+			<div className="w-full h-full flex flex-col gap-2 p-2 pt-4  pl-8">
 				<p className="text-xl font-bold">{name}</p>
 				<p className="text-sm text-gray-500">INR ₹ {price}</p>
 				<p className="text-black text-sm">{address}</p>
@@ -38,12 +38,10 @@ export default function ApartmentCard({
 						<span>{no_of_bedrooms}</span>
 					</li>
 					<li className="flex flex-row gap-1 justify-center items-center text-gray-500">
-						{" "}
 						<PiBathtub />
 						<span>{no_of_toilets}</span>
 					</li>
 					<li className="flex flex-row gap-1 justify-center items-center text-gray-500">
-						{" "}
 						<Image
 							src={image}
 							alt="card"

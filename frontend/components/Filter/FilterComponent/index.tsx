@@ -1,4 +1,3 @@
-import React from "react";
 import FilterItem from "../FilterItem";
 import { CiMap, CiSearch } from "react-icons/ci";
 import { LuSettings2 } from "react-icons/lu";
@@ -14,14 +13,14 @@ const filterProps = [
 
 export default function FilterComponent() {
 	return (
-		<div className="w-full flex flex-row gap-4 items-center justify-center">
+		<div className="w-full flex border-t  p-5 pb-0 flex-row gap-4 items-center justify-center">
 			{filterProps.map((filterVal, index) => {
 				return (
-					<>
-						<FilterItem
-							key={index}
-							filter={filterVal}
-						/>
+					<div
+						key={index}
+						className="flex flex-row gap-4"
+					>
+						<FilterItem filter={filterVal} />
 						{index == 2 && (
 							<div className="relative">
 								<input
@@ -34,7 +33,7 @@ export default function FilterComponent() {
 								/>
 							</div>
 						)}
-					</>
+					</div>
 				);
 			})}
 			<div className="max-w-44 test gap-2 h-10 border hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center">
