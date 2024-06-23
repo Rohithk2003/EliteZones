@@ -2,9 +2,10 @@ import ApartmentDetails from "@/components/Apartment/ApartmentDetails";
 import ApartmentNearby from "../../../components/Apartment/ApartmentNearby";
 import ApartmentFeatures from "@/components/Apartment/ApartmentFeatures";
 import { apartmentFeaturesType, ApartmentOverviewType } from "@/types/types";
-import { undefined } from "zod";
 import ApartmentOverview from "@/components/Apartment/AparmentOverview";
 import ApartmentDescription from "@/components/Apartment/ApartmentDescription";
+import ApartmentAmenities from "@/components/Apartment/ApartmentAmenities";
+import SimilarProperties from "@/components/Apartment/SimilarProperties";
 
 const details = [
   {
@@ -100,20 +101,20 @@ const description =
   "\n" +
   "Throughout the apartment, hardwood floors add warmth, and tasteful artwork on the walls adds character and personality. The space is thoughtfully designed with contemporary fixtures and furnishings, creating a stylish yet comfortable environment that feels like home in the heart of the city.";
 
+const amenities = ["Rain Water Harvesting", "Rain Water Harvesting"];
+
 export default function Apartment({ params }: { params: { id: string } }) {
   return (
     <div className={"min-h-screen"}>
       <ApartmentDetails details={details} />
-      <div
-        className={
-          " h-full flex justify-start flex-col mx-44 items-center gap-10"
-        }
-      >
+      <div className={" h-full flex justify-start flex-col mx-44 items-center"}>
         <div className={`grid grid-cols-2 gap-5 `}>
           <ApartmentNearby />
           <ApartmentFeatures {...apartmentFeatures} />
         </div>
-        <div className={"h-screen grid grid-cols-3 w-full gap-10"}>
+        <div
+          className={"min-h-screen p-2 py-20 grid grid-cols-3 w-full gap-10"}
+        >
           <div
             className={
               "col-span-2 w-full flex flex-col justify-start items-start"
@@ -121,8 +122,11 @@ export default function Apartment({ params }: { params: { id: string } }) {
           >
             <ApartmentOverview {...randomApartmentData} />
             <ApartmentDescription description={description} />
+            <ApartmentAmenities amenities={amenities} />
           </div>
-          <div className={"bg-red-600"}>hello</div>
+          <div className={""}>
+            <SimilarProperties />
+          </div>
         </div>
       </div>
     </div>
