@@ -7,7 +7,7 @@ const amneties = [
   "Max Fashion",
   "Amruthahalli Police Station",
 ];
-export default function ApartmentAmneties() {
+export default function ApartmentNearby() {
   return (
     <div
       className={"flex flex-col items-center  justify-center p-4  max-w-2xl"}

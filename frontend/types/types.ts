@@ -71,3 +71,13 @@ export type apartmentFeaturesType = {
   balcony: number;
   posted_on: Date;
 };
+
+export type ApartmentOverviewType = {
+  furnishing_status: string;
+  water_supply: string;
+  facing: string;
+  floor: string;
+  bathroom: number;
+  non_veg_allowed: string;
+  gated_security: string;
+};
