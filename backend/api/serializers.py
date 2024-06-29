@@ -27,4 +27,5 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["email"] = user.email
         token["is_superuser"] = user.is_superuser
         token["is_staff"] = user.is_staff
+        token["is_payment_completed"] = user.is_payment_completed
         return token
