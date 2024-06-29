@@ -7,10 +7,16 @@ from .models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = [ "username", "email", "password", "groups"]
+        fields = ["username", "email", "password", "groups", "is_payment_completed"]
         extra_kwargs = {"password": {"write_only": True}}
-
-
+    def create(self, validated_data):
+        user = User(
+            username=validated_data['username'],
+            is_payment_completed=validated_data.get('is_payment_completed', False)
+        )
+        user.set_password(validated_data['password'])
+        user.save()
+        return user
 class GroupSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Group
@@ -25,7 +31,5 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         token = super().get_token(user)
         token["username"] = user.username
         token["email"] = user.email
-        token["is_superuser"] = user.is_superuser
-        token["is_staff"] = user.is_staff
         token["is_payment_completed"] = user.is_payment_completed
         return token

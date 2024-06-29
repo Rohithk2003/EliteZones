@@ -21,7 +21,6 @@ class RegisterView(CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         self.perform_create(serializer)
-        print(serializer.data)
         user = serializer.instance
         payment_not_completed_group, created = Group.objects.get_or_create(name='payment not completed')
         user.groups.add(payment_not_completed_group)

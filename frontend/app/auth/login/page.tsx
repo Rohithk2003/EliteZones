@@ -38,7 +38,7 @@ export default function Login() {
         alertHandler: setShowAlert,
       });
     } else {
-      dispatch(logIn(username, session?.user.is_staff));
+      dispatch(logIn(username, session?.user.is_payment_completed));
       setShowAlert(true);
       setAlertProps({
         type: "success",
