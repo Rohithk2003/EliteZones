@@ -20,6 +20,7 @@ const config: Config = {
         poppins: ["Poppins", "sans-serif"],
         imfell: ["IM Fell Great Primer", "serif"],
         sans: ["Source Sans 3", "serif"],
+        saira: ['Saira Stencil One', 'sans-serif'],
       },
     },
   },

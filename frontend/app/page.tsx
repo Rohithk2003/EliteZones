@@ -1,5 +1,6 @@
 "use client";
 import ApartmentListing from "@/components/Apartment/ApartmentListing";
+import Hero from "@/components/Hero";
 import Path from "@/components/Query/Path";
 import QueryFilter from "@/components/Query/QueryFilter/page";
 import QueryResultsHeading from "@/components/Query/QueryResult";
@@ -10,10 +11,8 @@ export default function Home() {
   // );
   return (
     <div className="flex flex-col gap-2 justify-center items-center">
-      <Path />
-      <QueryResultsHeading />
-      <QueryFilter />
-      <ApartmentListing />
+      <Hero/>
+      
     </div>
   );
 }
