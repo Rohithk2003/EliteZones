@@ -7,8 +7,7 @@ import ApartmentOverview from "@/components/Apartment/AparmentOverview";
 import ApartmentDescription from "@/components/Apartment/ApartmentDescription";
 import ApartmentAmenities from "@/components/Apartment/ApartmentAmenities";
 import SimilarProperties from "@/components/Apartment/SimilarProperties";
-import { useSession } from "next-auth/react";
-import { useEffect } from "react";
+
 
 const details = [
 	{
@@ -107,10 +106,6 @@ const description =
 const amenities = ["Rain Water Harvesting", "Rain Water Harvesting"];
 
 export default function Apartment({ params }: { params: { id: string } }) {
-	const { data: session } = useSession();
-	useEffect(() => {
-		console.log(session);
-	}, [session]);
 	return (
 		<div className={"min-h-screen"}>
 			<ApartmentDetails details={details} />

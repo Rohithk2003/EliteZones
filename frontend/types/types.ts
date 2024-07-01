@@ -1,4 +1,5 @@
 import { z } from "zod";
+import {CommonUser} from "@/types/next-auth-extension";
 
 export const existingUserSchema = z.object({
   username: z
@@ -60,6 +61,16 @@ export const newUserSchema = z
     message: "Passwords must match",
     path: ["confirmPassword"],
   });
+
+export type apartment = {
+  name: string;
+  cost: string;
+  location: string;
+  no_of_bedrooms: number;
+  no_of_toilets: number;
+  square_feet: number;
+  sold_to: CommonUser;
+};
 
 export type apartmentFeaturesType = {
   no_of_bedrooms: number;
