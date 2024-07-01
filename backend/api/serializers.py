@@ -1,7 +1,7 @@
 from django.contrib.auth.models import Group
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-from .models import User
+from .models import *
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -9,6 +9,7 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ["username", "email", "password", "groups", "is_payment_completed"]
         extra_kwargs = {"password": {"write_only": True}}
+
     def create(self, validated_data):
         user = User(
             username=validated_data['username'],
@@ -17,10 +18,12 @@ class UserSerializer(serializers.ModelSerializer):
         user.set_password(validated_data['password'])
         user.save()
         return user
+
+
 class GroupSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Group
-        fields = ["url", "name"]
+        fields = ["name"]
 
 
 class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
