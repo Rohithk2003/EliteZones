@@ -5,8 +5,10 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { RxAvatar } from "react-icons/rx";
 import ProfileComponent from "../ProfileComponent";
 import Image from "next/image";
-import logo1 from '@/public/HomePage/abt-left-crop.png'
-import logo2 from '@/public/HomePage/logo2.png'
+import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo2 from "@/public/HomePage/logo2.png";
+import { GiHamburgerMenu } from "react-icons/gi";
+import Sidebar from "../Sidebar";
 
 const navOptions = [
 	{
@@ -31,23 +33,30 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<nav
-			className={`${styles["navbar-con"]} container-padding h-16 py-5 font-imfell flex justify-between items-center`}
+			className={`${styles["navbar-con"]} relative container-padding h-16 py-5 font-imfell flex justify-between items-center`}
 		>
-			<div className={"min-w-1/2 flex flex-row items-center justify-start"}>
+			<div className={"min-w-1/2 flex  flex-row items-center justify-start"}>
 				<Link href="/">
 					{/* <h1 className={`${styles["nav-title"]} mr-10`}>
 						<span className={styles["captilize"]}>E</span>LITE
 						<span className={styles["captilize"]}>Z</span>ONES.IN
 					</h1> */}
 					<div className={styles.logomain}>
-						<Image className={styles.logo1} src={logo1} alt='logo1'/>
-						<Image className={styles.logo2} src={logo2} alt="logo2"/>
+						<Image
+							className={styles.logo1}
+							src={logo1}
+							alt="logo1"
+						/>
+						<Image
+							className={styles.logo2}
+							src={logo2}
+							alt="logo2"
+						/>
 					</div>
-						
 				</Link>
 				<ul
 					className={
-						"flex flex-row gap-5 items-center h-full font-inter text-[14px] leading-[21px]"
+						"lg:flex hidden flex-row gap-5 items-center h-full font-inter text-[14px] leading-[21px]"
 					}
 				>
 					{navOptions.map((item, index) => {
@@ -63,8 +72,11 @@ const Navbar = async () => {
 					})}
 				</ul>
 			</div>
-			<div className="w-1/2 flex justify-end  font-inter  items-center">
+			<div className="w-1/2 lg:flex hidden justify-end  font-inter  items-center">
 				<ProfileComponent session={session} />
+			</div>
+			<div>
+				<Sidebar />
 			</div>
 		</nav>
 	);
