@@ -4,6 +4,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/auth";
 import { RxAvatar } from "react-icons/rx";
 import ProfileComponent from "../ProfileComponent";
+import Image from "next/image";
+import logo1 from '@/public/HomePage/abt-left-crop.png'
+import logo2 from '@/public/HomePage/logo2.png'
 
 const navOptions = [
 	{
@@ -32,10 +35,15 @@ const Navbar = async () => {
 		>
 			<div className={"min-w-1/2 flex flex-row items-center justify-start"}>
 				<Link href="/">
-					<h1 className={`${styles["nav-title"]} mr-10`}>
+					{/* <h1 className={`${styles["nav-title"]} mr-10`}>
 						<span className={styles["captilize"]}>E</span>LITE
 						<span className={styles["captilize"]}>Z</span>ONES.IN
-					</h1>
+					</h1> */}
+					<div className={styles.logomain}>
+						<Image className={styles.logo1} src={logo1} alt='logo1'/>
+						<Image className={styles.logo2} src={logo2} alt="logo2"/>
+					</div>
+						
 				</Link>
 				<ul
 					className={
