@@ -1,4 +1,5 @@
 "use client";
+import AboutUs from "@/components/AboutUs";
 import ApartmentListing from "@/components/Apartment/ApartmentListing";
 import Hero from "@/components/Hero";
 import Path from "@/components/Query/Path";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-2 justify-center items-center">
       <Hero/>
+      <AboutUs/>
       
     </div>
   );
