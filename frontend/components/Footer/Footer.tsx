@@ -4,6 +4,9 @@ import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa6";
 import { CiLocationOn, CiMail } from "react-icons/ci";
 import React from "react";
 import styles from './Footer.module.css'
+import Image from "next/image";
+import logo1 from '@/public/HomePage/abt-left-crop.png'
+import logo2 from '@/public/HomePage/logo2.png'
 const UsefulLinks = [
 	{
 		title: "Residential",
@@ -33,12 +36,16 @@ const cities = [
 ];
 export default function Footer() {
 	return (
-		<footer className=" text-gray-500  bg-[#111111]  w-full  mt-auto">
+		<footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
 			<div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
 				<div className="md:w-auto w-full">
-					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5">
+					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 ml-[20px]">
 						<div className="flex flex-row justify-start items-center ">
-            <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1>
+            				{/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
+							<div className={styles.logomain}>
+								<Image className={styles.logo1} src={logo1} alt='logo1'/>
+							
+							</div>
 							<div
 								className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
 							>

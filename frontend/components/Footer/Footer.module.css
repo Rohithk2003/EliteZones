@@ -7,3 +7,22 @@
 .captilize{
     font-size: 45px;
 }
+
+.logomain{
+	display: flex;
+	margin-right: 20px;
+	position: relative;
+}
+.logo1{
+	width: 68px;
+	height: 52px;
+	position: relative;
+	right: -5px;
+}
+
+.logo2{
+	width: 150px;
+	height: 52px;
+	padding-top: 5px;
+	z-index: -1;
+}
