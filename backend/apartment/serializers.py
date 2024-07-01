@@ -3,9 +3,48 @@ from .models import *
 from api.serializers import UserSerializer
 
 
+class TenantSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tenant
+        fields = ["tenant"]
+
+class PossessionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Possession
+        fields = ["possession"]
+
+class ApartmentFeaturesSerializer(serializers.ModelSerializer):
+    preferred_tenant = serializers.SerializerMethodField()
+    possession = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ApartmentFeatures
+        fields = '__all__'
+    def get_preferred_tenant(self,obj):
+        tenant = obj.preferred_tenant
+        return tenant.tenant
+    def get_possession(self,obj):
+            possession = obj.possession
+            return possession.possession
+
+class ApartmentOverviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ApartmentOverview
+        fields = '__all__'
+
+class AmnetySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Amnety
+        fields = [ 'amnety']
+        
 class ApartmentSerilizer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
-
+    apartmentfeatures = ApartmentFeaturesSerializer(many=True, read_only=True)  
+    apartmentoverview = ApartmentOverviewSerializer(many=True, read_only=True)
+    amenities = serializers.SerializerMethodField()
     class Meta:
         model = Apartment
         fields = "__all__"
+    def get_amenities(self, obj):
+        amenities = obj.amenities.all()
+        return list(amenity.amnety for amenity in amenities)

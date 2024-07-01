@@ -19,6 +19,8 @@ class Amnety(models.Model):
     amnety = models.CharField(max_length=400)
     def __str__(self) -> str:
         return self.amnety
+    
+    
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.CharField(max_length=300)

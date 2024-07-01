@@ -15,12 +15,6 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
             self.permission_classes = [permissions.AllowAny]
         return super().get_permissions()
 
-    def get(self, request, *args, **kwargs):
-        headers = self.get_success_headers(self.get_serializer().data)
-        return  response.Response(
-            {"details": self.get_serializer().data},
-            headers=headers,
-        )
     def perform_create(self, serializer):
         user = self.request.user
         if not user.is_authenticated:

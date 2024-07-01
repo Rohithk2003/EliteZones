@@ -3,10 +3,10 @@ import { FaLinkedinIn, FaPhone } from "react-icons/fa";
 import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa6";
 import { CiLocationOn, CiMail } from "react-icons/ci";
 import React from "react";
-import styles from './Footer.module.css'
+import styles from "./Footer.module.css";
 import Image from "next/image";
-import logo1 from '@/public/HomePage/abt-left-crop.png'
-import logo2 from '@/public/HomePage/logo2.png'
+import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo2 from "@/public/HomePage/logo2.png";
 const UsefulLinks = [
 	{
 		title: "Residential",
@@ -24,16 +24,8 @@ const UsefulLinks = [
 		title: "Warehouses",
 		link: "",
 	},
-	
 ];
-const cities = [
-	"Bangalore",
-  "Hyderabad",
-  "Chennai",
-  "Delhi",
-  "Mumbai",
-  "Pune"
-];
+const cities = ["Bangalore", "Hyderabad", "Chennai", "Delhi", "Mumbai", "Pune"];
 export default function Footer() {
 	return (
 		<footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
@@ -41,15 +33,17 @@ export default function Footer() {
 				<div className="md:w-auto w-full">
 					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 ml-[20px]">
 						<div className="flex flex-row justify-start items-center ">
-            				{/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
+							{/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
 							<div className={styles.logomain}>
-								<Image className={styles.logo1} src={logo1} alt='logo1'/>
-							
+								<Image
+									className={styles.logo1}
+									src={logo1}
+									alt="logo1"
+								/>
 							</div>
 							<div
 								className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
-							>
-							</div>
+							></div>
 						</div>
 						<div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px]">
 							<p>Do you have any questions?</p>
