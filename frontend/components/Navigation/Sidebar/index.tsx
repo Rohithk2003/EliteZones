@@ -23,7 +23,7 @@ export default function Sidebar() {
 				/>
 			)}
 			<div
-				className={`${showSidebar ? "translate-x-0" : "translate-x-[-200%]"} transition-all ease-in-out duration-300 absolute bg-black left-0 top-0 w-64 h-screen z-[4000]`}
+				className={`${showSidebar ? "translate-x-0" : "translate-x-[-200%]"} transition-all ease-in-out duration-300 absolute bg-white left-0 top-0 w-64 h-screen z-[4000]`}
 			></div>
 		</div>
 	);
