@@ -1,6 +1,10 @@
+'use client';
 import FilterItem from "../FilterItem";
 import { CiMap, CiSearch } from "react-icons/ci";
 import { LuSettings2 } from "react-icons/lu";
+import { useState, useEffect } from 'react';
+import { useDebouncedCallback } from "use-debounce";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const filterProps = [
 	"Buy",
@@ -12,6 +16,18 @@ const filterProps = [
 ];
 
 export default function FilterComponent() {
+	const searchParams = useSearchParams();
+	const pathname = usePathname();
+	const { replace } = useRouter();
+	const handleSearch = useDebouncedCallback((term: string) => {
+		const params = new URLSearchParams(searchParams);
+		if (term) {
+			params.set("search", term);
+		} else {
+			params.delete("search");
+		}
+		replace(`${pathname}?${params.toString()}`);
+	}, 200);
 	return (
 		<div className="w-full flex border-t  p-5 pb-0 flex-row gap-4 items-center justify-center">
 			{filterProps.map((filterVal, index) => {
@@ -24,6 +40,10 @@ export default function FilterComponent() {
 						{index == 2 && (
 							<div className="relative">
 								<input
+									onChange={(e) => {
+										handleSearch(e.target.value);
+									}}
+									defaultValue={searchParams.get("search")?.toString()}
 									className="border pl-10 border-gray-400 z-9 placeholder:text-gray-300 p-2 rounded-md w-96"
 									placeholder="Country, State, City, Postal code"
 								/>

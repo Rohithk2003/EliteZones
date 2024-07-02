@@ -1,10 +1,10 @@
 {
-    "configurations": [
-        {
-            "type": "django",
-            "name": "Django configuration",
-            "command": "runserver",
-            "manageFilePath": "manage.py",
-        },
-    ]
+	"configurations": [
+		{
+			"type": "django",
+			"name": "Django configuration",
+			"command": "runserver",
+			"manageFilePath": "manage.py"
+		}
+	]
 }
