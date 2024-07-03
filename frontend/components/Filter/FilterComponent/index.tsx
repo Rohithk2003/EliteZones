@@ -2,22 +2,18 @@
 import FilterItem from "../FilterItem";
 import { CiMap, CiSearch } from "react-icons/ci";
 import { LuSettings2 } from "react-icons/lu";
-import { useState, useEffect } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Sidebar from "@/components/Navigation/Sidebar";
+import { SidebarFilters } from "@/components/sidebar-filters";
+import { useState } from "react";
 
-const filterProps = [
-	"Buy",
-	"Bangalore",
-	"Property type",
-	"Price",
-	"Bed",
-	"Filters",
-];
+const filterProps = ["Buy", "Bangalore", "Property type", "Price", "Bed"];
 
 export default function FilterComponent() {
 	const searchParams = useSearchParams();
 	const pathname = usePathname();
+	const [showFilterSidebar, setShowFilterSidebar] = useState(false);
 	const { replace } = useRouter();
 	const handleSearch = useDebouncedCallback((term: string) => {
 		const params = new URLSearchParams(searchParams);
@@ -29,7 +25,7 @@ export default function FilterComponent() {
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
 	return (
-		<div className="w-full flex flex-wrap border-t  p-5 pb-0 flex-row gap-4 items-center justify-center">
+		<div className="w-full flex flex-wrap border-t  md:p-3 p-4 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
 			{filterProps.map((filterVal, index) => {
 				return (
 					<div
@@ -56,13 +52,23 @@ export default function FilterComponent() {
 					</div>
 				);
 			})}
-			<div className="max-w-44 test gap-2 h-10 border hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center">
+			<div
+				onClick={() => {
+					setShowFilterSidebar(!showFilterSidebar);
+				}}
+				className="max-w-44 font-inter test gap-2 h-10 border md:mt-0 mt-4 hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center"
+			>
 				<LuSettings2 />
 				Filters
 			</div>
-			<div className="max-w-44 test gap-2 h-10  hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center">
+			<div className="max-w-44  font-inter test gap-2 h-10  hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
 				<CiMap />
 				Map
+			</div>
+			<div
+				className={`z-50 top-48 left-0 w-64 pt-10 px-2 min-h-44 font-inter border-0! absolute shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-100%]"} transition-all ease-in-out duration-500`}
+			>
+				<SidebarFilters />
 			</div>
 		</div>
 	);

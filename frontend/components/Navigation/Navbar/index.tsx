@@ -33,7 +33,7 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<nav
-			className={`${styles["navbar-con"]} relative container-padding h-16 py-5 font-imfell flex justify-between items-center`}
+			className={`${styles["navbar-con"]} relative lg:mx-10 mx-2 h-16 py-5 font-imfell flex justify-between items-center`}
 		>
 			<div className={"min-w-1/2 flex  flex-row items-center justify-start"}>
 				<Link href="/">
@@ -56,7 +56,7 @@ const Navbar = async () => {
 				</Link>
 				<ul
 					className={
-						"lg:flex hidden flex-row gap-5 items-center h-full font-inter text-[14px] leading-[21px]"
+						"lg:flex hidden flex-grow flex-row gap-5 items-center h-full font-inter text-[14px] leading-[21px]"
 					}
 				>
 					{navOptions.map((item, index) => {
@@ -72,10 +72,10 @@ const Navbar = async () => {
 					})}
 				</ul>
 			</div>
-			<div className="w-1/2 lg:flex hidden justify-end  font-inter  items-center">
+			<div className="max-w-1/2 lg:flex hidden justify-end  font-inter  items-center">
 				<ProfileComponent session={session} />
 			</div>
-			<div>
+			<div className={"lg:hidden flex"}>
 				<Sidebar />
 			</div>
 		</nav>

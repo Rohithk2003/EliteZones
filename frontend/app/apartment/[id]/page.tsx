@@ -8,7 +8,6 @@ import ApartmentDescription from "@/components/Apartment/ApartmentDescription";
 import ApartmentAmenities from "@/components/Apartment/ApartmentAmenities";
 import SimilarProperties from "@/components/Apartment/SimilarProperties";
 
-
 const details = [
 	{
 		text: "SNN",
