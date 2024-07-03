@@ -25,7 +25,7 @@ export default function FilterComponent() {
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
 	return (
-		<div className="w-full flex flex-wrap border-t  md:p-3 p-4 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
+		<div className="w-full flex flex-wrap border-t  md:p-5 p-4 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
 			{filterProps.map((filterVal, index) => {
 				return (
 					<div
