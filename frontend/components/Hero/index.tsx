@@ -3,7 +3,7 @@ import styles from "./hero.module.css";
 
 const Hero = () => {
 	return (
-		<div className="flex justify-center items-center">
+		<div className="flex justify-center relative items-center">
 			<div
 				className={`${styles.hero} w-[99vw] md:h-[50vh] lg:h-[75vh] mb-[20px]`}
 			>

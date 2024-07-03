@@ -25,7 +25,7 @@ export default function FilterComponent() {
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
 	return (
-		<div className="w-full flex flex-wrap border-t  md:p-5 p-4 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
+		<div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
 			{filterProps.map((filterVal, index) => {
 				return (
 					<div
@@ -66,7 +66,7 @@ export default function FilterComponent() {
 				Map
 			</div>
 			<div
-				className={`z-50 top-48 left-0 w-64 pt-10 px-2 min-h-44 font-inter border-0! absolute shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-100%]"} transition-all ease-in-out duration-500`}
+				className={`z-50 top-[15%] left-0 max-w-96 pt-10 px-2 min-h-44 font-inter border-0! fixed shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-100%]"} transition-all ease-in-out duration-500`}
 			>
 				<SidebarFilters />
 			</div>
