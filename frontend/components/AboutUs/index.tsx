@@ -7,14 +7,14 @@ import styles from "./AboutUs.module.css";
 const AboutUs = () => {
 	return (
 		<>
-			<div className={`${styles.top}`}>
+			<div className={`${styles.top} md:mx-20 mx-5 md:p-20`}>
 				<h1>Who are we?</h1>
 				<div
-					className={`flex w-full flex-row md:justify-normal justify-center flex-wrap`}
+					className={` w-full grid place-items-center items-center md:grid-cols-2 grid-cols-1 justify-center flex-wrap`}
 				>
-					<div className={styles.left}>
+					<div className={` w-full `}>
 						<Image
-							className={styles.img}
+							className={`${styles.img} md:w-max w-full`}
 							src={abt_image}
 							alt="logo"
 						/>
