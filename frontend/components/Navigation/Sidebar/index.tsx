@@ -1,8 +1,31 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
+import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo2 from "@/public/HomePage/logo2.png";
 import React, { useState } from "react";
+import { CiMail, CiPhone, CiSearch } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
-
+import { Divide } from "lucide-react";
+const navOptions = [
+	{
+		name: "RESIDENTIAL",
+		link: "/residential",
+	},
+	{
+		name: "COMMERCIAL",
+		link: "/commercial",
+	},
+	{
+		name: "IT PARKS",
+		link: "/itparks",
+	},
+	{
+		name: "WAREHOUSES",
+		link: "/warehouses",
+	},
+];
 export default function Sidebar() {
 	const [showSidebar, setShowSidebar] = useState(false);
 	return (
@@ -22,9 +45,74 @@ export default function Sidebar() {
 					size={32}
 				/>
 			)}
-			<div
-				className={`${showSidebar ? "translate-x-0" : "translate-x-[-200%]"} transition-all ease-in-out duration-300 absolute bg-white left-0 top-0 w-64 h-screen z-[4000]`}
-			></div>
+			<aside
+				className={`${showSidebar ? "-translate-x-1.5" : "translate-x-[-200%]"} font-inter	 transition-all ease-in-out duration-300 absolute bg-white left-0 top-0 w-64 h-screen z-[4000]`}
+			>
+				<div className="flex flex-col h-full  text-black bg-white border-r border-gray-200 dark:border-gray-800 shadow-sm">
+					<div className="border-b w-full border-gray-200 dark:border-gray-800 flex items-center gap-4">
+						<div className="relative">
+							<Link href="/">
+								<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
+									<Image
+										className="w-20 h-full object-contain"
+										src={logo1}
+										alt="logo1"
+									/>
+									<Image
+										className="w-40 object-scale-down h-full"
+										src={logo2}
+										alt="logo2"
+									/>
+								</div>
+							</Link>
+						</div>
+					</div>
+					<nav className="flex overflow-auto h-full">
+						<div>
+							<ul className="grid gap-1 p-4">
+								{navOptions.map((option, index) => {
+									return (
+										<li key={index}>
+											<Link
+												href={option.link}
+												className="flex items-center gap-3 px-3 py-2 rounded-lg text-black transition-colors"
+											>
+												{option.name}
+											</Link>
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					</nav>
+					<div className="flex flex-col justify-center items-start gap-3 w-full p-5">
+						<div className="flex flex-row justify-center items-center p-[2px] gap-1 ">
+							<CiPhone
+								className="text-primary"
+								size={22}
+							/>
+							<a
+								href="tel:9876543210"
+								className="text-[15px] text-text_secondary font-handsiliguri font-[400]"
+							>
+								+91 98765 43210
+							</a>
+						</div>
+						<div className="flex flex-row justify-center items-center p-[2px] gap-1 ">
+							<CiMail
+								className="text-primary"
+								size={22}
+							/>
+							<a
+								href="mailto:info@globalscholars.com"
+								className="text-[15px] text-text_secondary font-handsiliguri font-[400]"
+							>
+								info@elitezones.com
+							</a>
+						</div>
+					</div>
+				</div>
+			</aside>
 		</div>
 	);
 }
