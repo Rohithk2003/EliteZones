@@ -37,7 +37,7 @@ class AmnetySerializer(serializers.ModelSerializer):
         model = Amnety
         fields = [ 'amnety']
         
-class ApartmentSerilizer(serializers.ModelSerializer):
+class ApartmentSerializer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
     apartmentfeatures = ApartmentFeaturesSerializer(many=True, read_only=True)  
     apartmentoverview = ApartmentOverviewSerializer(many=True, read_only=True)

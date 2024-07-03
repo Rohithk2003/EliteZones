@@ -6,7 +6,7 @@ from rest_framework import response
 
 
 class ApartmentCreateListView(generics.ListCreateAPIView):
-    serializer_class = ApartmentSerilizer
+    serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all()
 
@@ -24,7 +24,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
             
             
 class ApartmentView(generics.RetrieveAPIView):
-    serializer_class = ApartmentSerilizer
+    serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all()
     def get_object(self):

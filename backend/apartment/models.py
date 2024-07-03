@@ -30,7 +30,7 @@ class Apartment(models.Model):
     square_feet = models.IntegerField()
     sold_to = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="soldto", null=True, blank=True)
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
-
+    description = models.CharField(max_length=300)
     def __str__(self) -> str:
         return self.name
 
