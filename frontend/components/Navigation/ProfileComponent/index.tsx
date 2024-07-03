@@ -32,7 +32,7 @@ export default function ProfileComponent({
 						<Link href={"/auth/login"}>
 							<div
 								className={
-									" hover:bg-black  text-black border transition-all duration-300 ease-in-out hover:bg-black hover:text-white border-gray-500 text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+									" hover:bg-black  text-black border transition-all duration-300 ease-in-out  hover:text-white border-gray-500 text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
 								}
 							>
 								Login

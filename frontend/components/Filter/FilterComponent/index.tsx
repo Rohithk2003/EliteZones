@@ -1,8 +1,8 @@
-'use client';
+"use client";
 import FilterItem from "../FilterItem";
 import { CiMap, CiSearch } from "react-icons/ci";
 import { LuSettings2 } from "react-icons/lu";
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
@@ -29,7 +29,7 @@ export default function FilterComponent() {
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
 	return (
-		<div className="w-full flex border-t  p-5 pb-0 flex-row gap-4 items-center justify-center">
+		<div className="w-full flex flex-wrap border-t  p-5 pb-0 flex-row gap-4 items-center justify-center">
 			{filterProps.map((filterVal, index) => {
 				return (
 					<div

@@ -1,75 +1,71 @@
-
-.right p{
-    font-family:sans-serif;
+.right p {
+	font-family: sans-serif;
 }
 
-.left2 p{
-    font-size: 20px;
-
+.left2 p {
+	font-size: 20px;
 }
-.left{
-    width: 30%;
-}
-
-.left2{
-    width: 70%;
-    padding: 20px;
+.left {
+	width: 30%;
 }
 
-.img{
-    width: 400px;
-    height: 320px;
-    border-radius: 10px;
-    
+.left2 {
+	width: 70%;
+	padding: 20px;
 }
 
-.img2{
-    width: 460px;
-    height: 460px;
-    border-radius: 10px;
+.img {
+	width: 400px;
+	height: 320px;
+	border-radius: 10px;
 }
-.container{
-    display: flex;
-    /* padding-left:50px ;
+
+.img2 {
+	width: 460px;
+	height: 460px;
+	border-radius: 10px;
+}
+.container {
+	display: flex;
+	/* padding-left:50px ;
     padding-right: 50px; */
-    padding-top: 10px;
-    margin-top: 20px;
+	padding-top: 10px;
+	margin-top: 20px;
 }
 
-.container2{
-    display: flex;
-    /* padding-left:50px ;
+.container2 {
+	display: flex;
+	/* padding-left:50px ;
     padding-right: 50px; */
-    padding-top: 10px;
-    margin-top: 20px;
+	padding-top: 10px;
+	margin-top: 20px;
 }
 
-.right{
-    width: 70%;
-  
+.right {
+	width: 70%;
 }
 
-.right2{
-    width: 30%;
+.right2 {
+	width: 30%;
 }
 
-.top{
-    margin-left:50px;
-    margin-right: 50px;
-    padding: 10px;
-    margin-bottom: 20px;
+.top {
+	margin-left: 50px;
+	margin-right: 50px;
+	padding: 10px;
+	margin-bottom: 20px;
 }
-.top h1{
-    font-size: 50px;
-    font-weight: 600;
-    font-family:  sans-serif;
-    margin-left: 20px;
+.top h1 {
+	font-size: 50px;
+	font-weight: 600;
+	font-family: sans-serif;
+	margin-left: 20px;
 }
 
-.right p{
-    padding-top:10px ;
-    font-size: 24px;
-    padding: 40px;
-    align-items: center;
-    padding-top: 80px;
+.right p {
+	padding-top: 10px;
+	font-size: 24px;
+	padding: 40px;
+	align-items: center;
+	padding-top: 80px;
 }

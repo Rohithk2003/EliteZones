@@ -19,6 +19,8 @@ const Apartment_list = () => {
 		error: Error | undefined;
 		isLoading: boolean;
 	} = useSWR(`${backendUrl}${apartmentApi}${allApartment}`, fetcher);
+	const params = new URLSearchParams();
+
 	if (error)
 		return (
 			<div
