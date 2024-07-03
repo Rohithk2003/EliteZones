@@ -5,7 +5,7 @@ import { CiLocationOn, CiMail } from "react-icons/ci";
 import React from "react";
 import styles from "./Footer.module.css";
 import Image from "next/image";
-import logo1 from "@/public/HomePage/abt-left-crop.png";
+import footer_logo from "@/public/HomePage/footer_logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 const UsefulLinks = [
 	{
@@ -31,13 +31,13 @@ export default function Footer() {
 		<footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
 			<div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
 				<div className="md:w-auto w-full">
-					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 ml-[20px]">
+					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 ml-[180px]">
 						<div className="flex flex-row justify-start items-center ">
 							{/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
 							<div className={styles.logomain}>
 								<Image
-									className={styles.logo1}
-									src={logo1}
+									className={styles.footer_logo}
+									src={footer_logo}
 									alt="logo1"
 								/>
 							</div>
@@ -62,7 +62,7 @@ export default function Footer() {
 						<div className="text-white font-bold font-inter text-[20px] ">
 							Contact
 						</div>
-						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4"></hr>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4 bg-[#028090]"></hr>
 						<ul className="flex flex-col gap-6">
 							<li className="flex flex-row gap-2 text-white  font-[400] text-[17px] font-inter">
 								<CiMail
@@ -91,7 +91,7 @@ export default function Footer() {
 						<div className="text-white font-bold font-inter text-[20px] ">
 							Useful Links
 						</div>
-						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4"></hr>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4 bg-[#028090]"></hr>
 						<ul className="flex flex-col gap-2">
 							{UsefulLinks.map((link) => (
 								<li
@@ -107,7 +107,7 @@ export default function Footer() {
 						<div className="text-white font-bold font-inter text-[20px] ">
 							Cities
 						</div>
-						<hr className=" bg-read_more_button h-[2px] border-0  md:w-56 w-3/4"></hr>
+						<hr className=" bg-read_more_button h-[2px] border-0  md:w-56 w-3/4 bg-[#028090]"></hr>
 						<ul className="flex flex-col gap-2">
 							{cities.map((city, index) => (
 								<li
