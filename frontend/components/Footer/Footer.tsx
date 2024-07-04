@@ -31,7 +31,7 @@ export default function Footer() {
 		<footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
 			<div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
 				<div className="md:w-auto w-full">
-					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 ml-[180px]">
+					<div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 lg:ml-[180px]">
 						<div className="flex flex-row justify-start items-center ">
 							{/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
 							<div className={styles.logomain}>
@@ -123,7 +123,7 @@ export default function Footer() {
 			</div>
 			<div className="p-2 text-footer_bottom_text bg-footer_bottom w-full   items-center justify-center flex">
 				<div className="mt-4 sm:mt-0">
-					&copy; Copyright 2024 - Global Scholars -
+					&copy; Copyright 2024 - Elite Zones -
 					<a href="/privacy-policy">Privacy Policy</a>
 				</div>
 			</div>

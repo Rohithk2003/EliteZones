@@ -35,13 +35,18 @@ const details = [
 export default function Apartment({ params }: { params: { id: string } }) {
 	const {
 		data,
+		mutate,
 		error,
+		isValidating,
 		isLoading,
 	}: {
 		data: ApartmentDataFetchType;
 		error: Error | undefined;
 		isLoading: boolean;
-	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher);
+	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {
+		revalidateOnFocus: true,
+		refreshInterval: 3000,
+	});
 	if (isLoading) {
 		return (
 			<div className="flex flex-col justify-center items-center w-full h-screen ">
@@ -51,7 +56,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 		);
 	}
 	if (error) {
-		return <NoDataFound />;
+		return <NoDataFound mutate={mutate} />;
 	}
 	return (
 		<div className={"min-h-screen"}>
