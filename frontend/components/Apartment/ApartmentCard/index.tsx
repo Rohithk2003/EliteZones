@@ -18,8 +18,8 @@ export default function ApartmentCard({
 				<Image
 					src={"/Apartment/card.png"}
 					alt="card"
-					width={600}
-					height={400}
+					width={320}
+					height={204}
 					className="w-full h-full object-center object-cover"
 				/>
 			</div>

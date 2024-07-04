@@ -10,7 +10,9 @@ const amneties = [
 export default function ApartmentNearby() {
 	return (
 		<div
-			className={"flex flex-col items-center  justify-center p-4  xl:max-w-2xl w-full"}
+			className={
+				"flex flex-col items-center  justify-center p-4  xl:max-w-2xl w-full"
+			}
 		>
 			<div
 				className={
@@ -18,11 +20,11 @@ export default function ApartmentNearby() {
 				}
 			>
 				<Image
-					src={"/Apartment/card.png"}
+					src={"/Apartment/test.jpg"}
 					alt={"apartment"}
-					width={200}
-					height={200}
-					className={"object-cover w-full h-full bg-cover object-center"}
+					width={2000}
+					height={2000}
+					className={"object-cover w-full   bg-cover object-center"}
 				/>
 			</div>
 
@@ -38,7 +40,7 @@ export default function ApartmentNearby() {
 							<li
 								key={index}
 								className={
-									"bg-gray-500 text-white w-max text-xs  flex justify-end rounded-md  p-1 items-center"
+									" bg-[#F2F2F2] text-black w-max text-xs  flex justify-end rounded-md  p-1 items-center"
 								}
 							>
 								{amneties}

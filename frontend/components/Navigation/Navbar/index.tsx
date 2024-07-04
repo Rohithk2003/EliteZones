@@ -38,10 +38,6 @@ const Navbar = async () => {
 		>
 			<div className={"min-w-1/2 flex  flex-row items-center justify-start"}>
 				<Link href="/">
-					{/* <h1 className={`${styles["nav-title"]} mr-10`}>
-						<span className={styles["captilize"]}>E</span>LITE
-						<span className={styles["captilize"]}>Z</span>ONES.IN
-					</h1> */}
 					<div className={styles.logomain}>
 						<Image
 							className={styles.logo1}
