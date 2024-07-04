@@ -2,6 +2,7 @@
 import AboutUs from "@/components/AboutUs";
 import Discover from "@/components/Discover";
 import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
 
 export default function Home() {
 	// const { username, is_payment_done } = useAppSelector(
@@ -24,6 +25,7 @@ export default function Home() {
 			<Hero />
 			<AboutUs />
 			<Discover/>
+			<Stats/>
 		</div>
 	);
 }

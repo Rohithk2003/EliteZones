@@ -17,6 +17,7 @@ const config: Config = {
 				imfell: ["IM Fell Great Primer", "serif"],
 				sans: ["Source Sans 3", "serif"],
 				saira: ["Saira Stencil One", "sans-serif"],
+				inria_serif:["Inria Serif", "serif"],
 			},
 			colors: {
 				main: "#FB8500",
