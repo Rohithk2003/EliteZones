@@ -14,10 +14,14 @@ const Apartment_list = () => {
 		data,
 		error,
 		isLoading,
+		isValidating,
+		mutate,
 	}: {
 		data: apartment[];
 		error: Error | undefined;
 		isLoading: boolean;
+		isValidating: boolean;
+		mutate: () => void;
 	} = useSWR(`${backendUrl}${apartmentApi}${allApartment}`, fetcher);
 	const params = new URLSearchParams();
 
@@ -28,9 +32,21 @@ const Apartment_list = () => {
 					"flex w-full flex-row gap-3 h-screen justify-center items-center"
 				}
 			>
-				<NoDataFound />
+				<NoDataFound mutate={mutate} />
 			</div>
 		);
+	if (isValidating) {
+		return (
+			<div
+				className={
+					"flex w-full flex-row gap-3 h-screen justify-center items-center"
+				}
+			>
+				<Spinner />
+				Refreshing
+			</div>
+		);
+	}
 	if (isLoading)
 		return (
 			<div
@@ -43,7 +59,19 @@ const Apartment_list = () => {
 			</div>
 		);
 	return (
-		<div className="flex flex-col gap-2 justify-center items-center">
+		<div
+			onClick={(e) => {
+				let element = e.target as HTMLElement;
+				let el = document.getElementsByClassName("dropdown")[0];
+				if (el.classList.contains("opacity-1")) {
+					if (!e.currentTarget.classList.contains("dropdown")) {
+						el.classList.remove("opacity-1");
+						el.classList.add("opacity-0");
+					}
+				}
+			}}
+			className="flex flex-col gap-2 justify-center items-center"
+		>
 			<Path />
 			<QueryResultsHeading />
 			<QueryFilter />
