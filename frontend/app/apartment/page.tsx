@@ -9,8 +9,11 @@ import { fetcher } from "@/constants/modules";
 import Spinner from "@/components/Loaders";
 import { apartment } from "@/types/types";
 import { NoDataFound } from "@/components/component/no-data-found";
+import { parseArgs } from "util";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 const Apartment_list = () => {
-	const {
+	let {
 		data,
 		error,
 		isLoading,
@@ -23,8 +26,27 @@ const Apartment_list = () => {
 		isValidating: boolean;
 		mutate: () => void;
 	} = useSWR(`${backendUrl}${apartmentApi}${allApartment}`, fetcher);
+	const [filteredData, setFilteredData] = useState<apartment[] | null>(null);
 	const params = new URLSearchParams();
-
+	const searchParams = useSearchParams();
+	useEffect(() => {
+		if (data) {
+			if (searchParams.get("search")) {
+				let search_query = searchParams.get("search");
+				if (search_query) {
+					const filtered = data.filter(
+						(item) =>
+							item.name.includes(search_query) ||
+							item.location.includes(search_query)
+					);
+					console.log("d");
+					setFilteredData(filtered);
+				}
+			} else {
+				setFilteredData(data);
+			}
+		}
+	}, [data, searchParams]);
 	if (error)
 		return (
 			<div
@@ -75,7 +97,7 @@ const Apartment_list = () => {
 			<Path />
 			<QueryResultsHeading />
 			<QueryFilter />
-			<ApartmentListing apartments={data} />
+			{filteredData && <ApartmentListing apartments={filteredData} />}
 		</div>
 	);
 };
