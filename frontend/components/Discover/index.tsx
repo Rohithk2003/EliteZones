@@ -12,15 +12,18 @@ const Discover = () => {
         <h1 className={styles.my_heading}>Discover Properties</h1>
         <div className={styles.cards_container}>
           <div className={styles.card}>
-            <Image src={res_img} alt='' className={styles.img}/>
+            {/* <Image src={res_img} alt='' className={styles.img}/> */}
+            <div className={styles.img1}></div>
             <h2 className={`${styles.my_h2} font-mono`}>Residential <br/>Real Estate</h2>
           </div>
           <div className={styles.card}>
-            <Image src={com_img} alt='' className={styles.img}/>
+            {/* <Image src={com_img} alt='' className={styles.img}/> */}
+            <div className={styles.img2}></div>
             <h2 className={`${styles.my_h2} font-mono`}>Commercial <br/>Real Estate</h2>
           </div>
           <div className={styles.card}>
-            <Image src={ind_img} alt='' className={styles.img}/>
+            {/* <Image src={ind_img} alt='' className={styles.img}/> */}
+            <div className={styles.img3}></div>
             <h2 className={`${styles.my_h2} font-mono`}>Industrial <br/>Real Estate</h2>
           </div>
 
