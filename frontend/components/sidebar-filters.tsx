@@ -140,10 +140,7 @@ export function SidebarFilters() {
 									>
 										Min Price
 									</Label>
-									<Select
-										id="price-min"
-										defaultValue="0"
-									>
+									<Select defaultValue="0">
 										<SelectTrigger className="w-full">
 											<SelectValue placeholder="Select" />
 										</SelectTrigger>
@@ -164,7 +161,6 @@ export function SidebarFilters() {
 										Max Price
 									</Label>
 									<Select
-										id="price-max"
 										defaultValue="1000000"
 									>
 										<SelectTrigger className="w-full">

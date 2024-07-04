@@ -9,8 +9,8 @@ export function NoDataFound({ mutate }: { mutate: () => void }) {
 					Oops, something went wrong!
 				</h1>
 				<p className="mt-4 text-muted-foreground">
-					We're sorry, but there was an error loading the data. Please try again
-					later or contact support if the issue persists.
+					We&apos;re sorry, but there was an error loading the data. Please try
+					again later or contact support if the issue persists.
 				</p>
 				<div className="mt-6">
 					<Button

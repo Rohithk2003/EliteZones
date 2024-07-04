@@ -23,14 +23,9 @@ export default function ApartmentListing({
 			<div className="flex flex-row justify-center items-center flex-wrap gap-8 p-8">
 				{apartments.map((apartment, index) => {
 					return (
-						<>
-							{index <= page && (
-								<ApartmentCard
-									key={index}
-									{...apartment}
-								/>
-							)}
-						</>
+						<div key={index}>
+							{index <= page && <ApartmentCard props={apartment} />}
+						</div>
 					);
 				})}
 			</div>

@@ -1,7 +1,7 @@
 // Generated from https://coolshap.es by realvjy
 import React from "react";
 
-export const Ellipse_12 = (props) => (
+export const Ellipse_12 = (props:any) => (
 	<svg
 		className="coolshapes ellipse-12 "
 		height="400"

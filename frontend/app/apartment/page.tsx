@@ -39,7 +39,6 @@ const Apartment_list = () => {
 							item.name.includes(search_query) ||
 							item.location.includes(search_query)
 					);
-					console.log("d");
 					setFilteredData(filtered);
 				}
 			} else {
@@ -57,7 +56,7 @@ const Apartment_list = () => {
 				<NoDataFound mutate={mutate} />
 			</div>
 		);
-	if (isValidating) {
+	if (!isLoading && isValidating) {
 		return (
 			<div
 				className={

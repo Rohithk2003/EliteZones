@@ -3,7 +3,7 @@ import { Session } from "next-auth";
 import Link from "next/link";
 import { useState } from "react";
 import { RxAvatar } from "react-icons/rx";
-import { Ellipse_12, Flower_4 } from "@/components/Navigation/Icons/Profile";
+import { Ellipse_12 } from "@/components/Navigation/Icons/Profile";
 
 export default function ProfileComponent({
 	session,

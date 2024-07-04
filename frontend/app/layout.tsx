@@ -4,7 +4,7 @@ import "./globals.css";
 import AuthProvider from "@/app/context/AuthProvider";
 import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
-import { ReduxProvider } from "@/app/redux/provider";
+// import { ReduxProvider } from "@/app/redux/provider";
 import FilterComponent from "@/components/Filter/FilterComponent";
 
 const inter = Inter({ subsets: ["latin"] });

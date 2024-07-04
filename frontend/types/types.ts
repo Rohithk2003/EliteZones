@@ -64,6 +64,7 @@ export const newUserSchema = z
 	});
 
 export type apartment = {
+	id: number;
 	name: string;
 	cost: string;
 	location: string;

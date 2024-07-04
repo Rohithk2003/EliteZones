@@ -22,10 +22,10 @@ const AboutUs = () => {
 					<div className={styles.right}>
 						<p>
 							Mahijha properties management consultancy pvt ltd deal with the
-							services of buy & sale of all real estate's properties in the
-							brand name of Elite zones. We deal with Ultra-premium gated
-							communities' apartments, homes & villas marketing in the metro
-							cities of sub-continent India. As India has highest growing
+							services of buy & sale of all real estated&apos;s properties in
+							the brand name of Elite zones. We deal with Ultra-premium gated
+							communitiesd&apos; apartments, homes & villas marketing in the
+							metro cities of sub-continent India. As India has highest growing
 							potentially in the all sectors of the businesses in coming decades
 						</p>
 					</div>
