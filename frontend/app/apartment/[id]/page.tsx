@@ -75,7 +75,11 @@ export default function Apartment({ params }: { params: { id: string } }) {
 					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
 					<ApartmentNearby />
-					<ApartmentFeatures {...data.apartmentfeatures} />
+					<ApartmentFeatures
+						props={data.apartmentfeatures}
+						apartment_name={data.name}
+						apartment_location={data.location}
+					/>
 				</div>
 				<div
 					className={
