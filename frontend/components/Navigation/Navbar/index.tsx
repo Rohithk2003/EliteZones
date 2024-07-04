@@ -9,6 +9,7 @@ import logo1 from "@/public/HomePage/abt-left-crop.png";
 import logo2 from "@/public/HomePage/logo2.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import Sidebar from "../Sidebar";
+import { CiMail, CiPhone } from "react-icons/ci";
 
 const navOptions = [
 	{
@@ -72,7 +73,33 @@ const Navbar = async () => {
 					})}
 				</ul>
 			</div>
+
 			<div className="max-w-1/2 lg:flex hidden justify-end  font-inter  items-center">
+				<div className="xl:flex flex-row pr-5 hidden">
+					<div className="flex flex-row font-inter justify-center items-center p-[6px] gap-3 ">
+						<CiPhone
+							className="text-primary"
+							size={22}
+						/>
+						<a
+							href="tel:9876543210"
+							className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
+						>
+							+91 98765 43210
+						</a>
+					</div>
+					<div className="flex flex-row font-inter justify-center items-center p-[6px] gap-3 ">
+						<CiMail
+							className="text-primary"
+							size={22}
+						/>
+						<a href="mailto:info@globalscholars.com">
+							<div className="text-[14px] text-text_secondary font-handsiliguri font-[400]">
+								info@elitezones.com
+							</div>
+						</a>
+					</div>
+				</div>
 				<ProfileComponent session={session} />
 			</div>
 			<div className={"lg:hidden flex"}>

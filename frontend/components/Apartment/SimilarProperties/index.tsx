@@ -247,7 +247,7 @@ const apartments: apartment[] = [
 
 export default function SimilarProperties() {
 	return (
-		<div className={`w-[100%] min-h-72 p-4 border shadow-xl bg-white `}>
+		<div className={`w-full min-h-72 p-4 border shadow-xl bg-white `}>
 			<div
 				className={`w-full h-16 font-sans flex justify-start ${source.className}`}
 			>
