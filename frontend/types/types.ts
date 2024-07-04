@@ -71,7 +71,7 @@ export type apartment = {
 	description: string;
 	no_of_toilets: number;
 	square_feet: number;
-	sold_to: CommonUser;
+	sold_to: CommonUser | null;
 };
 
 export type apartmentFeaturesType = {

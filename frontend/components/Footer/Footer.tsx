@@ -57,8 +57,8 @@ export default function Footer() {
 						</div>
 					</div>
 				</div>
-				<div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1  md:w-auto w-full  gap-10">
-					<div className="flex flex-col  md:items-start items-center md:w-max w-full gap-5">
+				<div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1 lg:pr-20  md:w-auto w-full  gap-10">
+					<div className="flex flex-col  md:items-start items-center  md:w-max w-full gap-5">
 						<div className="text-white font-bold font-inter text-[20px] ">
 							Contact
 						</div>

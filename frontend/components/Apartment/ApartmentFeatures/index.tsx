@@ -10,11 +10,11 @@ const source = Source_Sans_3({
 function ApartmentFeatures(props: apartmentFeaturesType) {
 	return (
 		<div
-			className={`border bg-white p-5 flex flex-col gap-10 justify-start font-sans items-start shadow-md ${source.className}`}
+			className={`border bg-white p-5 flex flex-col flex-wrap gap-10 justify-start font-sans items-start shadow-md ${source.className}`}
 		>
 			<div className="h-max flex w-full items-center justify-center bg-gray-100">
 				<div className="grid grid-cols-2 place-content-start  w-full h-full">
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -24,7 +24,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>No of bedrooms</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -34,7 +34,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>Property Type</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -44,7 +44,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>Preferred Tenant</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -54,7 +54,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>Possession</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -64,7 +64,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>Parking</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -74,7 +74,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>Age of building</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}
@@ -84,7 +84,7 @@ function ApartmentFeatures(props: apartmentFeaturesType) {
 							<p className={"text-gray-400 text-sm"}>No of balconies</p>
 						</div>
 					</div>
-					<div className="bg-white p-4 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
+					<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-center  min-h-14 shadow rounded border border-gray-300">
 						<Image
 							src={downIcon}
 							alt={""}

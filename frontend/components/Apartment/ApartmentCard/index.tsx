@@ -27,7 +27,7 @@ export default function ApartmentCard({
         <p className="text-xl ">{name}</p>
         <p className="text-sm text-gray-500">INR ₹ {cost}</p>
         <p className="text-black text-sm">{location}</p>
-        <ul className="flex  text-sm flex-row gap-3">
+        <ul className="flex  text-sm flex-row flex-wrap gap-3">
           <li className="flex flex-row gap-1 justify-center items-center text-gray-500">
             <IoBedOutline />
             <span>{no_of_bedrooms}</span>

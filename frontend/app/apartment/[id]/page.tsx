@@ -42,16 +42,23 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	}: {
 		data: ApartmentDataFetchType;
 		error: Error | undefined;
+		isValidating: boolean;
+		mutate: any;
 		isLoading: boolean;
-	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {
-		revalidateOnFocus: true,
-		refreshInterval: 3000,
-	});
+	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {});
 	if (isLoading) {
 		return (
 			<div className="flex flex-col justify-center items-center w-full h-screen ">
 				<Spinner />
 				Loading
+			</div>
+		);
+	}
+	if (isValidating) {
+		return (
+			<div className="flex flex-col justify-center items-center w-full h-screen ">
+				<Spinner />
+				Refreshing
 			</div>
 		);
 	}
@@ -61,17 +68,23 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	return (
 		<div className={"min-h-screen"}>
 			<ApartmentDetails details={details} />
-			<div className={" h-full flex justify-start flex-col mx-44 items-center"}>
-				<div className={`grid grid-cols-2 gap-5 `}>
+			<div
+				className={" h-full flex justify-start flex-col xl:mx-44  items-center"}
+			>
+				<div
+					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
+				>
 					<ApartmentNearby />
 					<ApartmentFeatures {...data.apartmentfeatures} />
 				</div>
 				<div
-					className={"min-h-screen p-2 py-20 grid grid-cols-3 w-full gap-10"}
+					className={
+						"min-h-screen p-2 xl:py-20 grid xl:grid-cols-3 grid-cols-1 w-full gap-10"
+					}
 				>
 					<div
 						className={
-							"col-span-2 w-full flex flex-col gap-2 justify-start items-start"
+							"xl:col-span-2 col-span-1 w-full flex flex-col gap-2 justify-start items-start"
 						}
 					>
 						<ApartmentOverview
@@ -82,7 +95,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 						<ApartmentDescription description={data.description} />
 						<ApartmentAmenities amenities={data.amenities} />
 					</div>
-					<div className={""}>
+					<div className={"w-full"}>
 						<SimilarProperties />
 					</div>
 				</div>

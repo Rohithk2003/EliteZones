@@ -25,7 +25,9 @@ export default function ApartmentAmenities(props: { amenities: string[] }) {
 				</p>
 			</div>
 			<div
-				className={"flex flex-row gap-5 flex-wrap justify-start items-center"}
+				className={
+					"flex flex-row gap-5 flex-wrap lg:justify-start justify-center items-center"
+				}
 			>
 				{props.amenities &&
 					props.amenities.map((amenity, index) => {
@@ -33,7 +35,7 @@ export default function ApartmentAmenities(props: { amenities: string[] }) {
 							<div
 								key={index}
 								className={
-									"size-32 text-center flex-col flex gap-2 justify-center items-center bg-gray-200 text-sm text-black"
+									"md:w-32 md:h-32 w-full md:p-0 p-4 text-center flex-col flex gap-2 justify-center items-center bg-gray-200 text-sm text-black"
 								}
 							>
 								<FaCloudShowersWater size={30} />
