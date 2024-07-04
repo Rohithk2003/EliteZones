@@ -90,14 +90,13 @@ export type ApartmentOverviewType = {
 	water_supply: string;
 	facing: string;
 	floor: string;
-	bathroom: number;
 	non_veg_allowed: string;
 	gated_security: string;
 };
 
 export interface ApartmentDataFetchType extends apartment {
 	id: number;
-	apartmentfeatures: apartmentFeaturesType[];
-	apartmentoverview: ApartmentOverviewType[];
+	apartmentfeatures: apartmentFeaturesType;
+	apartmentoverview: ApartmentOverviewType;
 	amenities: string[];
 }

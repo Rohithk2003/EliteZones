@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 
 export function SidebarFilters() {
 	return (
-		<div className="flex min-h-screen w-full">
+		<div className="flex md:hidden min-h-screen w-full">
 			<aside className="bg-background  w-full flex flex-col gap-6">
 				<div className="flex items-center gap-2">
 					<SearchIcon className="w-5 h-5 text-muted-foreground" />

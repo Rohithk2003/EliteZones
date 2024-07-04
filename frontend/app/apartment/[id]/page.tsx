@@ -2,20 +2,14 @@
 import ApartmentDetails from "@/components/Apartment/ApartmentDetails";
 import ApartmentNearby from "../../../components/Apartment/ApartmentNearby";
 import ApartmentFeatures from "@/components/Apartment/ApartmentFeatures";
-import {
-	ApartmentDataFetchType,
-	apartmentFeaturesType,
-	ApartmentOverviewType,
-} from "@/types/types";
+import { ApartmentDataFetchType } from "@/types/types";
 import ApartmentOverview from "@/components/Apartment/AparmentOverview";
 import ApartmentDescription from "@/components/Apartment/ApartmentDescription";
 import ApartmentAmenities from "@/components/Apartment/ApartmentAmenities";
 import SimilarProperties from "@/components/Apartment/SimilarProperties";
-import api from "@/app/api";
 import { apartmentApi, backendUrl } from "@/constants/urls";
 import useSWR from "swr";
 import { fetcher } from "@/constants/modules";
-import { useEffect } from "react";
 import Spinner from "@/components/Loaders";
 import { NoDataFound } from "@/components/component/no-data-found";
 
@@ -65,17 +59,21 @@ export default function Apartment({ params }: { params: { id: string } }) {
 			<div className={" h-full flex justify-start flex-col mx-44 items-center"}>
 				<div className={`grid grid-cols-2 gap-5 `}>
 					<ApartmentNearby />
-					<ApartmentFeatures {...data.apartmentfeatures[0]} />
+					<ApartmentFeatures {...data.apartmentfeatures} />
 				</div>
 				<div
 					className={"min-h-screen p-2 py-20 grid grid-cols-3 w-full gap-10"}
 				>
 					<div
 						className={
-							"col-span-2 w-full flex flex-col justify-start items-start"
+							"col-span-2 w-full flex flex-col gap-2 justify-start items-start"
 						}
 					>
-						<ApartmentOverview {...data.apartmentoverview[0]} />
+						<ApartmentOverview
+							bathroom={data.no_of_toilets}
+							props={data.apartmentoverview}
+						/>
+
 						<ApartmentDescription description={data.description} />
 						<ApartmentAmenities amenities={data.amenities} />
 					</div>

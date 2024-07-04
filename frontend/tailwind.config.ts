@@ -19,6 +19,7 @@ const config: Config = {
 				saira: ["Saira Stencil One", "sans-serif"],
 			},
 			colors: {
+				main: "#FB8500",
 				border: "hsl(var(--border))",
 				input: "hsl(var(--input))",
 				ring: "hsl(var(--ring))",

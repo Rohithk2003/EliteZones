@@ -1,7 +1,6 @@
 from django.db import models
 from api.models import User
 
-
 # Create your models here.
 
 class Possession(models.Model):
@@ -14,13 +13,11 @@ class Tenant(models.Model):
     def __str__(self)->str:
         return self.tenant
 
-    
 class Amnety(models.Model):
     amnety = models.CharField(max_length=400)
     def __str__(self) -> str:
         return self.amnety
-    
-    
+
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.CharField(max_length=300)
@@ -30,31 +27,29 @@ class Apartment(models.Model):
     square_feet = models.IntegerField()
     sold_to = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="soldto", null=True, blank=True)
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
-    description = models.CharField(max_length=300)
+    description = models.CharField(max_length=10000)
     def __str__(self) -> str:
         return self.name
 
-
 class ApartmentFeatures(models.Model):
-    apartment_id = models.ForeignKey(to=Apartment,on_delete=models.CASCADE,related_name="apartmentfeatures")
+    apartment_id = models.OneToOneField(to=Apartment, on_delete=models.CASCADE, related_name="apartmentfeatures")
     age_of_building = models.CharField(max_length=200)
     balcony = models.IntegerField()
     parking = models.CharField(max_length=300)
-    possession = models.ForeignKey(to=Possession,on_delete=models.CASCADE,related_name="apartmentpossession")
-    preferred_tenant = models.ForeignKey(to=Tenant,on_delete=models.CASCADE,related_name="apartmenttenant")
-    posted_on = models.DateField(auto_now_add=True,auto_created=True)
+    possession = models.ForeignKey(to=Possession, on_delete=models.CASCADE, related_name="apartmentpossession")
+    preferred_tenant = models.ForeignKey(to=Tenant, on_delete=models.CASCADE, related_name="apartmenttenant")
+    posted_on = models.DateField(auto_now_add=True, auto_created=True)
     property_type = models.CharField(max_length=400)
-
     def __str__(self) -> str:
         return f"{self.possession} : {self.age_of_building}"
 
 class ApartmentOverview(models.Model):
-    apartment_id = models.ForeignKey(to=Apartment,on_delete=models.CASCADE,related_name="apartmentoverview")
+    apartment_id = models.OneToOneField(to=Apartment, on_delete=models.CASCADE, related_name="apartmentoverview")
     furnishing_status = models.CharField(max_length=500)
     water_supply = models.CharField(max_length=500)
-    facing =  models.CharField(max_length=500)
-    floor =  models.CharField(max_length=500)
-    non_veg_allowed =  models.CharField(max_length=500)
-    gated_security =  models.CharField(max_length=500)  
+    facing = models.CharField(max_length=500)
+    floor = models.CharField(max_length=500)
+    non_veg_allowed = models.CharField(max_length=500)
+    gated_security = models.CharField(max_length=500)  
     def __str__(self) -> str:
         return self.furnishing_status
