@@ -34,5 +34,6 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         token = super().get_token(user)
         token["username"] = user.username
         token["email"] = user.email
+        token["gender"] = user.gender
         token["is_payment_completed"] = user.is_payment_completed
         return token

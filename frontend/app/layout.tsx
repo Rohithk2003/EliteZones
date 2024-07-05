@@ -24,7 +24,6 @@ export default function RootLayout({
 			<body className={inter.className}>
 				<AuthProvider>
 					<Navbar />
-					<FilterComponent />
 					{children}
 					<Footer />
 				</AuthProvider>

@@ -5,6 +5,7 @@ export interface CommonUser {
 	username: string;
 	email: string;
 	user_id: string;
+	gender: string;
 	exp: number;
 	is_payment_completed: boolean;
 }

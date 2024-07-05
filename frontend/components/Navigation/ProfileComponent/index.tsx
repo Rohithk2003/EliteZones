@@ -25,15 +25,36 @@ export default function ProfileComponent({
 								setShowDropDown(!showDropDown);
 							}
 						}}
-						className={`flex flex-row justify-end items-center gap-5 ${showDropDown ? "rotate-180	" : "rotate-0	"} transition-all ease-in-out duration-700`}
+						className={`flex flex-row justify-end items-center gap-5  transition-all ease-in-out duration-700`}
 					>
 						<span
-							className={`inline-flex items-center justify-center rounded-md  size-10 text-sm font-semibold leading-none 0 ${showDropDown ? "rotate-180	" : "rotate-180	"} transition-all ease-in-out duration-700`}
+							className={`inline-flex items-center justify-center rounded-md  size-10 text-sm font-semibold leading-none 0  transition-all ease-in-out duration-700`}
 						>
-							<Ellipse_12
+							{/* <Ellipse_12
 								size={0}
 								className={`${showDropDown ? "rotate-180	" : "rotate-180	"} w-5 h-5 transition-all ease-in-out duration-700`}
-							/>
+							/> */}
+							<div
+								tabIndex={0}
+								role="button"
+								className="btn btn-ghost btn-circle avatar"
+							>
+								<div className="w-10 rounded-full">
+									{session.user.gender === "Male" ? (
+										<img
+											className="object-cover rounded-full ring ring-gray-300 dark:ring-gray-600"
+											src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=4&w=880&h=880&q=100"
+											alt=""
+										/>
+									) : (
+										<img
+											className="object-cover w-16 h-16 rounded-full"
+											src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=764&h=764&q=100"
+											alt=""
+										/>
+									)}
+								</div>
+							</div>
 						</span>
 					</div>
 				) : (
@@ -64,6 +85,7 @@ export default function ProfileComponent({
 			>
 				<div className="p-3.5 border-b">
 					<div className="">{session?.user.username}</div>
+					<div className="text-sm text-gray-500">{session?.user.email}</div>
 				</div>
 				<ul className="p-2">
 					<li className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3">

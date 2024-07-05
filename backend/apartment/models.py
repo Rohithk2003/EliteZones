@@ -1,7 +1,6 @@
 from django.db import models
 from api.models import User
 
-# Create your models here.
 
 class Possession(models.Model):
     possession = models.CharField(max_length=300)
