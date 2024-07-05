@@ -10,7 +10,7 @@ const AboutUs = () => {
 			<div className={`${styles.top} md:mx-20 mx-5 md:p-20`}>
 				<h1>Who are we?</h1>
 				<div
-					className={` w-full grid place-items-center items-center md:grid-cols-2 grid-cols-1 justify-center flex-wrap`}
+					className={` w-full grid place-items-center items-center lg:grid-cols-2 grid-cols-1 justify-center flex-wrap`}
 				>
 					<div className={` w-full `}>
 						<Image
@@ -30,8 +30,10 @@ const AboutUs = () => {
 						</p>
 					</div>
 				</div>
-				<div className={styles.container2}>
-					<div className={styles.left2}>
+				<div className={`flex flex-row flex-wrap`}>
+					<div
+						className={`order-2 md:order-1 md:w-[70%] w-full p-[20px] ${styles.left2}`}
+					>
 						<p>
 							The real estate is defined as business sector that has market of
 							land, homes, and buildings. The main segments of the real estate
@@ -57,9 +59,9 @@ const AboutUs = () => {
 							such as factories, plants, and warehouses.
 						</p>
 					</div>
-					<div className={styles.rigth2}>
+					<div className={`md:order-2 order-1 ${styles.rigth2}`}>
 						<Image
-							className={styles.img2}
+							className={`${styles.img2} object-cover object-center`}
 							src={abt_image2}
 							alt="image-right"
 						/>

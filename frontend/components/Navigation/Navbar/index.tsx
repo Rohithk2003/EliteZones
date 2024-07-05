@@ -36,16 +36,18 @@ const Navbar = async () => {
 		<nav
 			className={`${styles["navbar-con"]} relative lg:mx-10 mx-2 h-20 py-5 font-imfell flex justify-between items-center`}
 		>
-			<div className={"min-w-1/2 flex  flex-row items-center justify-start"}>
+			<div
+				className={"min-w-1/2 flex  flex-row gap-10 items-center justify-start"}
+			>
 				<Link href="/">
-					<div className={styles.logomain}>
+					<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 						<Image
-							className={styles.logo1}
+							className="w-20 h-full object-contain"
 							src={logo1}
 							alt="logo1"
 						/>
 						<Image
-							className={styles.logo2}
+							className="w-40 object-scale-down h-full"
 							src={logo2}
 							alt="logo2"
 						/>

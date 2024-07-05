@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
 import AuthProvider from "@/app/context/AuthProvider";
 import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
@@ -19,11 +18,9 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<AuthProvider>
-			<Navbar />
+		<>
 			<FilterComponent />
 			{children}
-			<Footer />
-		</AuthProvider>
+		</>
 	);
 }

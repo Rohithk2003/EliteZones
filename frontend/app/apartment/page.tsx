@@ -27,7 +27,6 @@ const Apartment_list = () => {
 		mutate: () => void;
 	} = useSWR(`${backendUrl}${apartmentApi}${allApartment}`, fetcher);
 	const [filteredData, setFilteredData] = useState<apartment[] | null>(null);
-	const params = new URLSearchParams();
 	const searchParams = useSearchParams();
 	useEffect(() => {
 		if (data) {

@@ -94,10 +94,10 @@ const TrendingApartments = () => {
 			}}
 			className="flex flex-col gap-2 justify-center items-center"
 		>
-			<p className="mx-48 w-full text-start font-bold text-3xl">
+			<p className="lg:mx-48  w-full lg:text-start text-center font-bold text-3xl">
 				Trending Apartments
 			</p>
-			<div className="flex flex-row gap-10 p-5 pb-20 justify-center items-center">
+			<div className="flex flex-row gap-10 flex-wrap p-5 pb-20 justify-center items-center">
 				{filteredData &&
 					filteredData.map((data, index) => {
 						return (

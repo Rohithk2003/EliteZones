@@ -7,7 +7,6 @@
 }
 
 .left2 {
-	width: 70%;
 	padding: 20px;
 }
 
@@ -35,9 +34,9 @@
 	/* padding-left:50px ;
     padding-right: 50px; */
 	padding-top: 10px;
+	flex-wrap: wrap;
 	margin-top: 20px;
 	/* flex-wrap: wrap; */
-	
 }
 
 .right2 {

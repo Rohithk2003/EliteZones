@@ -8,7 +8,7 @@ import Link from "next/link";
 export default function ApartmentCard({ props }: { props: apartment }) {
 	return (
 		<Link href={`/apartment/${props.id.toString()}`}>
-			<div className="max-w-2xl min-w-96 hover:scale-105 transition-all ease-in-out duration-300 min-h-56 shadow-md font-inter border grid grid-cols-2 place-items-center">
+			<div className="rounded-xl max-w-2xl min-w-80 hover:scale-105 transition-all ease-in-out duration-300 min-h-56 shadow-md font-inter border grid grid-cols-2 place-items-center">
 				<div className="h-full w-full object-contain object-center">
 					<Image
 						src={"/Apartment/card.png"}
