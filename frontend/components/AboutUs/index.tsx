@@ -30,9 +30,9 @@ const AboutUs = () => {
 						</p>
 					</div>
 				</div>
-				<div className={`flex flex-row flex-wrap`}>
+				<div className={`flex flex-row flex-wrap pt-10`}>
 					<div
-						className={`order-2 md:order-1 md:w-[70%] w-full p-[20px] ${styles.left2}`}
+						className={`order-2 md:order-1 md:w-[60%] w-full p-[20px] ${styles.left2}`}
 					>
 						<p>
 							The real estate is defined as business sector that has market of

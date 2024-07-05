@@ -3,7 +3,7 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 const path = ["International", "India"];
 export default function Path() {
 	return (
-		<div className="w-full pl-14 h-min mt-10">
+		<div className="w-full lg:pl-14 pl-1 h-min mt-10">
 			<ul className="flex flex-row gap-10">
 				{path.map((pathText, index) => {
 					return (

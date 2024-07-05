@@ -46,7 +46,7 @@ export default function Sidebar() {
 				/>
 			)}
 			<aside
-				className={`${showSidebar ? "-translate-x-1.5" : "translate-x-[-200%]"} font-inter	 transition-all ease-in-out duration-300 absolute bg-white left-0 top-0 w-64 h-screen z-[4000]`}
+				className={`${showSidebar ? "-translate-x-1.5" : "translate-x-[-200%]"} font-inter	 transition-all ease-in-out duration-300 fixed bg-white left-0 top-0 w-64 h-screen z-[4000]`}
 			>
 				<div className="flex flex-col h-full  text-black bg-white border-r border-gray-200 dark:border-gray-800 shadow-sm">
 					<div className="border-b w-full border-gray-200 dark:border-gray-800 flex items-center gap-4">
