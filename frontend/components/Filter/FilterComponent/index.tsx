@@ -4,7 +4,6 @@ import { CiMap, CiSearch } from "react-icons/ci";
 import { LuSettings2 } from "react-icons/lu";
 import { useDebouncedCallback } from "use-debounce";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Sidebar from "@/components/Navigation/Sidebar";
 import { SidebarFilters } from "@/components/sidebar-filters";
 import { useState } from "react";
 
@@ -56,12 +55,12 @@ export default function FilterComponent() {
 				onClick={() => {
 					setShowFilterSidebar(!showFilterSidebar);
 				}}
-				className="max-w-44 font-inter test gap-2 h-10 border md:mt-0 mt-4 hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center"
+				className="max-w-44 font-inter test gap-2 h-10 border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center"
 			>
 				<LuSettings2 />
 				Filters
 			</div>
-			<div className="max-w-44  font-inter test gap-2 h-10  hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
+			<div className="max-w-44  font-inter test gap-2 h-10  hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
 				<CiMap />
 				Map
 			</div>

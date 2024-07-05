@@ -3,26 +3,46 @@ from rest_framework import permissions
 from .serializers import *
 from rest_framework.exceptions import NotFound
 from rest_framework import response
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 
 class ApartmentCreateListView(generics.ListCreateAPIView):
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all()
-
     def get_permissions(self):
         if self.request.method == "GET":
             self.permission_classes = [permissions.AllowAny]
         return super().get_permissions()
-
+        
     def perform_create(self, serializer):
         user = self.request.user
         if not user.is_authenticated:
             user = User.objects.get(username="rohithk")
         if serializer.is_valid:
             serializer.save(sold_to=user)
-            
-            
+    def list(self, request, *args, **kwargs):
+        queryset = self.get_queryset()
+        page = request.query_params.get('page', 1)
+        paginator = Paginator(queryset, 9) 
+        try:
+            apartments = paginator.page(page)
+        except PageNotAnInteger:
+            apartments = paginator.page(1)
+        except EmptyPage:
+            apartments = paginator.page(paginator.num_pages)
+
+        serializer = self.get_serializer(apartments, many=True)
+        return self.get_paginated_response(serializer.data, paginator, apartments)
+
+    def get_paginated_response(self, data, paginator, page):
+        return response.Response({
+           'count': paginator.count,
+            'total_pages': paginator.num_pages,
+            'current_page': page.number,
+            'apartments_on_current_page': len(page.object_list),
+            'results': data,
+        })
 class ApartmentView(generics.RetrieveAPIView):
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]

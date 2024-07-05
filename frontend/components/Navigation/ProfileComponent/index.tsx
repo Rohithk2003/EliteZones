@@ -81,11 +81,14 @@ export default function ProfileComponent({
 				)}
 			</div>
 			<div
-				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-64 border absolute z-[1000] ${showDropDown ? "opacity-1" : "opacity-0"}`}
+				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border absolute z-[1000] ${showDropDown ? "opacity-1" : "opacity-0"}`}
 			>
-				<div className="p-3.5 border-b">
+				<div className="p-3.5 border-b flex flex-col gap-1.5">
 					<div className="">{session?.user.username}</div>
 					<div className="text-sm text-gray-500">{session?.user.email}</div>
+					<div className="text-sm text-gray-500">
+						{session?.user.is_payment_completed ? "Pro user" : "Basic user"}
+					</div>
 				</div>
 				<ul className="p-2">
 					<li className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3">

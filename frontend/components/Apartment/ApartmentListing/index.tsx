@@ -26,13 +26,15 @@ export default function ApartmentListing({
 		<div
 			className={`flex flex-col justify-center items-center ${source.className}`}
 		>
-			<div className="flex flex-row justify-center items-center flex-wrap gap-8 p-8">
+			<div className="flex flex-row justify-center items-center w-full flex-wrap gap-8">
 				{apartments.map((apartment, index) => {
-					return (
-						<div key={index}>
-							{index <= page && <ApartmentCard props={apartment} />}
-						</div>
-					);
+					if (index <= page)
+						return (
+							<ApartmentCard
+								props={apartment}
+								key={index}
+							/>
+						);
 				})}
 			</div>
 			{apartments && apartments.length == 0 && (
@@ -49,20 +51,6 @@ export default function ApartmentListing({
 					</div>
 				</div>
 			)}
-			<div className="w-full p-5 flex justify-center items-center">
-				{apartments && apartments.length > 0 && (
-					<button
-						onClick={() => {
-							setPage(20);
-						}}
-						className={
-							"text-black border hover:bg-black transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
-						}
-					>
-						View More
-					</button>
-				)}
-			</div>
 		</div>
 	);
 }
