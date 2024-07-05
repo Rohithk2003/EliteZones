@@ -34,6 +34,6 @@ class ApartmentView(generics.RetrieveAPIView):
             raise NotFound("Apartment not found")
 
 class ApartmentTrendingListView(generics.ListAPIView):
-    serializer_class = ApartmentSerilizer
+    serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all().order_by("-date_posted")[:2]
