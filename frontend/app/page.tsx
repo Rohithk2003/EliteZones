@@ -1,5 +1,6 @@
 "use client";
 import AboutUs from "@/components/AboutUs";
+import TrendingApartments from "@/components/Apartment/TrendingApartments";
 import Discover from "@/components/Discover";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
@@ -24,8 +25,9 @@ export default function Home() {
 		>
 			<Hero />
 			<AboutUs />
-			<Discover/>
-			<Stats/>
+			<Discover />
+			<Stats />
+			<TrendingApartments />
 		</div>
 	);
 }
