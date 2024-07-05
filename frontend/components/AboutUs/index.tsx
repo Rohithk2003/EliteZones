@@ -7,14 +7,14 @@ import styles from "./AboutUs.module.css";
 const AboutUs = () => {
 	return (
 		<>
-			<div className={`${styles.top}`}>
+			<div className={`${styles.top} md:mx-20 mx-5 md:p-20`}>
 				<h1>Who are we?</h1>
 				<div
-					className={`flex w-full flex-row md:justify-normal justify-center flex-wrap`}
+					className={` w-full grid place-items-center items-center md:grid-cols-2 grid-cols-1 justify-center flex-wrap`}
 				>
-					<div className={styles.left}>
+					<div className={` w-full `}>
 						<Image
-							className={styles.img}
+							className={`${styles.img} md:w-max w-full`}
 							src={abt_image}
 							alt="logo"
 						/>
@@ -22,10 +22,10 @@ const AboutUs = () => {
 					<div className={styles.right}>
 						<p>
 							Mahijha properties management consultancy pvt ltd deal with the
-							services of buy & sale of all real estate's properties in the
-							brand name of Elite zones. We deal with Ultra-premium gated
-							communities' apartments, homes & villas marketing in the metro
-							cities of sub-continent India. As India has highest growing
+							services of buy & sale of all real estated&apos;s properties in
+							the brand name of Elite zones. We deal with Ultra-premium gated
+							communitiesd&apos; apartments, homes & villas marketing in the
+							metro cities of sub-continent India. As India has highest growing
 							potentially in the all sectors of the businesses in coming decades
 						</p>
 					</div>

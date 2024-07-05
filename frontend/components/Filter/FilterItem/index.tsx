@@ -23,7 +23,7 @@ export default function FilterItem({ filter }: { filter: string }) {
 			onClick={(e) => {
 				handleSearch();
 			}}
-			className="md:flex hidden max-w-44 test gap-2 h-10 border hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center  justify-center"
+			className="md:flex hidden font-inter max-w-44 test gap-2 h-10 border hover:bg-black hover:text-white border-gray-400 rounded-full p-4 text-center items-center  justify-center"
 		>
 			{filter}
 			<MdOutlineKeyboardArrowDown />

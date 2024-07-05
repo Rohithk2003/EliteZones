@@ -1,94 +1,103 @@
 import { z } from "zod";
-import {CommonUser} from "@/types/next-auth-extension";
+import { CommonUser } from "@/types/next-auth-extension";
+import Apartment from "@/app/apartment/[id]/page";
 
 export const existingUserSchema = z.object({
-  username: z
-    .string()
-    .min(3, {
-      message: "Username is too short",
-    })
-    .max(255, {
-      message: "Username should be at most 255 characters",
-    }),
-  password: z
-    .string()
-    .min(3, {
-      message: "Password is too short",
-    })
-    .max(255, {
-      message: "Password should be at most 255 characters",
-    }),
+	username: z
+		.string()
+		.min(3, {
+			message: "Username is too short",
+		})
+		.max(255, {
+			message: "Username should be at most 255 characters",
+		}),
+	password: z
+		.string()
+		.min(3, {
+			message: "Password is too short",
+		})
+		.max(255, {
+			message: "Password should be at most 255 characters",
+		}),
 });
 export type existingUser = z.infer<typeof existingUserSchema>;
 
 export const newUserSchema = z
-  .object({
-    username: z
-      .string()
-      .min(3, {
-        message: "Username is too short",
-      })
-      .max(255, {
-        message: "Username should be at most 255 characters",
-      }),
-    email: z
-      .string()
-      .min(10, {
-        message: "Email is too short",
-      })
-      .max(100, {
-        message: "Email should be at most 255 characters",
-      })
-      .email("Invalid email address"),
-    password: z
-      .string()
-      .min(3, {
-        message: "Password is too short",
-      })
-      .max(255, {
-        message: "Password should be at most 255 characters",
-      })
-      .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-      .regex(/[0-9]/, "Password must contain at least one number")
-      .regex(
-        /[^a-zA-Z0-9]/,
-        "Password must contain at least one special character",
-      ),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password == data.confirmPassword, {
-    message: "Passwords must match",
-    path: ["confirmPassword"],
-  });
+	.object({
+		username: z
+			.string()
+			.min(3, {
+				message: "Username is too short",
+			})
+			.max(255, {
+				message: "Username should be at most 255 characters",
+			}),
+		email: z
+			.string()
+			.min(10, {
+				message: "Email is too short",
+			})
+			.max(100, {
+				message: "Email should be at most 255 characters",
+			})
+			.email("Invalid email address"),
+		password: z
+			.string()
+			.min(3, {
+				message: "Password is too short",
+			})
+			.max(255, {
+				message: "Password should be at most 255 characters",
+			})
+			.regex(/[a-z]/, "Password must contain at least one lowercase letter")
+			.regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+			.regex(/[0-9]/, "Password must contain at least one number")
+			.regex(
+				/[^a-zA-Z0-9]/,
+				"Password must contain at least one special character"
+			),
+		confirmPassword: z.string(),
+	})
+	.refine((data) => data.password == data.confirmPassword, {
+		message: "Passwords must match",
+		path: ["confirmPassword"],
+	});
 
 export type apartment = {
-  name: string;
-  cost: string;
-  location: string;
-  no_of_bedrooms: number;
-  no_of_toilets: number;
-  square_feet: number;
-  sold_to: CommonUser;
+	id: number;
+	name: string;
+	cost: string;
+	location: string;
+	no_of_bedrooms: number;
+	description: string;
+	no_of_toilets: number;
+	square_feet: number;
+	sold_to: CommonUser | null;
 };
 
 export type apartmentFeaturesType = {
-  no_of_bedrooms: number;
-  property_type: string;
-  preferred_tenant: string;
-  possession: string;
-  parking: string;
-  age_of_building: string;
-  balcony: number;
-  posted_on: Date;
+	no_of_bedrooms: number;
+	property_type: string;
+	preferred_tenant: string;
+	possession: string;
+	parking: string;
+	age_of_building: string;
+	balcony: number;
+	posted_on: Date;
 };
 
 export type ApartmentOverviewType = {
-  furnishing_status: string;
-  water_supply: string;
-  facing: string;
-  floor: string;
-  bathroom: number;
-  non_veg_allowed: string;
-  gated_security: string;
+	furnishing_status: string;
+	water_supply: string;
+	facing: string;
+	floor: string;
+	non_veg_allowed: string;
+	gated_security: string;
 };
+
+export interface ApartmentDataFetchType extends apartment {
+	id: number;
+	apartmentfeatures: apartmentFeaturesType;
+	apartmentoverview: ApartmentOverviewType;
+	amenities: string[];
+}

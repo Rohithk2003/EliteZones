@@ -4,8 +4,8 @@ import { loginUser } from "@/actions/login";
 import AlertWithType from "@/components/Notification/Alert";
 import LoadingButton from "@/components/LoadingButton";
 import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/app/redux/store";
-import { logIn } from "@/app/redux/features/auth-slice";
+// import { AppDispatch } from "@/app/redux/store";
+// import { logIn } from "@/app/redux/features/auth-slice";
 import { useSession } from "next-auth/react";
 
 export default function Login() {
@@ -25,7 +25,7 @@ export default function Login() {
     description: "String",
     alertHandler: setShowAlert,
   });
-  const dispatch = useDispatch<AppDispatch>();
+  // const dispatch = useDispatch<AppDispatch>();
 
   const handleSubmit = async () => {
     const response = await loginUser({ username, password });
@@ -38,7 +38,7 @@ export default function Login() {
         alertHandler: setShowAlert,
       });
     } else {
-      dispatch(logIn(username, session?.user.is_payment_completed));
+      // dispatch(logIn(username, session?.user.is_payment_completed));
       setShowAlert(true);
       setAlertProps({
         type: "success",

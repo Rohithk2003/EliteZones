@@ -1,0 +1,70 @@
+
+.my_heading{
+    font-size: 45px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.cards_container{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+.Discover_container{
+    padding-left: 40px;
+    padding-right: 40px;
+    margin-bottom: 100px;
+}
+
+.card{
+    width: 363px;
+    height: 363px;
+    margin: 10px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.my_h2{
+    font-size: 36px;
+    position: relative;
+    top: -120px;
+    font-weight: 800;
+    color: beige;
+}
+
+
+.img1{
+    width: 363px;
+    height: 363px;
+    border-radius: 10px;
+    background: linear-gradient(rgba(247, 170, 82, 0.7), rgba(254, 155, 43, 0.7)),
+		url("../../public/HomePage/residential_img.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.img2{
+    width: 363px;
+    height: 363px;
+    border-radius: 10px;
+    background: linear-gradient(rgba(2, 48, 71, 0.502), rgba(3, 71, 105, 0.502)),
+		url("../../public/HomePage/commercial_img.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.img3{
+    width: 363px;
+    height: 363px;
+    border-radius: 10px;
+    background: linear-gradient(rgba(247, 170, 82, 0.7), rgba(254, 153, 38, 0.7)),
+		url("../../public/HomePage/industrial_img.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}

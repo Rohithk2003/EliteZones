@@ -4,7 +4,6 @@ const config: Config = {
 	content: [
 		"./pages/**/*.{js,ts,jsx,tsx,mdx}",
 		"./components/**/*.{js,ts,jsx,tsx,mdx}",
-		"./components/**/*.{js,ts,jsx,tsx,mdx}",
 		"./app/**/*.{js,ts,jsx,tsx,mdx}",
 	],
 	theme: {
@@ -18,8 +17,10 @@ const config: Config = {
 				imfell: ["IM Fell Great Primer", "serif"],
 				sans: ["Source Sans 3", "serif"],
 				saira: ["Saira Stencil One", "sans-serif"],
+				inria_serif:["Inria Serif", "serif"],
 			},
 			colors: {
+				main: "#FB8500",
 				border: "hsl(var(--border))",
 				input: "hsl(var(--input))",
 				ring: "hsl(var(--ring))",
