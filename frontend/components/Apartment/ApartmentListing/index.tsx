@@ -46,7 +46,8 @@ export default function ApartmentListing({
 							No Results Found
 						</h2>
 						<p className="text-gray-600">
-							We couldn't find any results for "{searchParams.get("search")}".
+							We couldn&apos;t find any results for
+							{searchParams.get("search")}
 						</p>
 					</div>
 				</div>
