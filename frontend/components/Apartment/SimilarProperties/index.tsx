@@ -1,7 +1,7 @@
 import React from "react";
 import ApartmentCard from "@/components/Apartment/ApartmentCard";
 import { Source_Sans_3 } from "next/font/google";
-import { apartment } from "@/types/types";
+import { apartment, ApartmentDataFetchType } from "@/types/types";
 import useSWR from "swr";
 import { allApartment, apartmentApi, backendUrl } from "@/constants/urls";
 import { fetcher } from "@/constants/modules";
@@ -15,7 +15,13 @@ const sourceLight = Source_Sans_3({
 	weight: "400",
 	subsets: ["latin"],
 });
-
+interface apartmentQueryResults {
+	count: number;
+	total_pages: number;
+	current_page: number;
+	apartments_on_current_page: number;
+	results: apartment[];
+}
 export default function SimilarProperties() {
 	let {
 		data,
@@ -24,7 +30,7 @@ export default function SimilarProperties() {
 		isValidating,
 		mutate,
 	}: {
-		data: apartment[];
+		data: apartmentQueryResults;
 		error: Error | undefined;
 		isLoading: boolean;
 		isValidating: boolean;
@@ -51,7 +57,7 @@ export default function SimilarProperties() {
 				className={`flex flex-col w-full justify-center items-center gap-2 ${source.className}`}
 			>
 				{data &&
-					data.map((apartment, index) => {
+					data.results.map((apartment, index) => {
 						return <>{index <= 1 && <ApartmentCard props={apartment} />}</>;
 					})}
 			</div>
