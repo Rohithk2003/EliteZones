@@ -23,12 +23,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("DJANGO_SECURE_KEY")
+SECRET_KEY = "django-insecure-e$23ght74@j_hc1anrk%70hk0u$krn5q5rvxk@n23cw_)z2p9m"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["reiddd.pythonanywhere.com","https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app","elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
 
 # Application definition
 
@@ -134,10 +134,10 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
+    "http://localhost:3000","reiddd.pythonanywhere.com","https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
+    "http://localhost:3000","reiddd.pythonanywhere.com","https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CORS_ALLOW_HEADERS = [
     "Authorization",
