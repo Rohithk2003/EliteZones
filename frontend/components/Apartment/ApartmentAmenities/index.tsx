@@ -29,7 +29,8 @@ export default function ApartmentAmenities(props: { amenities: string[] }) {
 					"flex flex-row gap-5 flex-wrap lg:justify-start justify-center items-center"
 				}
 			>
-				{props.amenities &&
+				{props &&
+					props.amenities &&
 					props.amenities.map((amenity, index) => {
 						return (
 							<div

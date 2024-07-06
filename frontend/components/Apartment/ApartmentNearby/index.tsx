@@ -35,18 +35,19 @@ export default function ApartmentNearby() {
 			>
 				<p className={"text-sm w-14"}>Nearby: </p>
 				<ul className={"flex flex-row flex-wrap gap-2 w-full"}>
-					{amneties.map((amneties, index) => {
-						return (
-							<li
-								key={index}
-								className={
-									" bg-[#F2F2F2] text-black w-max text-xs  flex justify-end rounded-md  p-1 items-center"
-								}
-							>
-								{amneties}
-							</li>
-						);
-					})}
+					{amneties &&
+						amneties.map((amneties, index) => {
+							return (
+								<li
+									key={index}
+									className={
+										" bg-[#F2F2F2] text-black w-max text-xs  flex justify-end rounded-md  p-1 items-center"
+									}
+								>
+									{amneties}
+								</li>
+							);
+						})}
 				</ul>
 			</div>
 		</div>
