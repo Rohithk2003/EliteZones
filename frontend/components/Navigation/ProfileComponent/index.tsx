@@ -94,9 +94,12 @@ export default function ProfileComponent({
 					<li className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3">
 						Settings
 					</li>
-					<li className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3">
+					<Link
+						href={"/logout"}
+						className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+					>
 						Sign out
-					</li>
+					</Link>
 				</ul>
 			</div>
 		</div>
