@@ -7,7 +7,28 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SidebarFilters } from "@/components/sidebar-filters";
 import { useState } from "react";
 
-const filterProps = ["Buy", "Bangalore", "Property type", "Price", "Bed"];
+const filterProps = [
+	{
+		name: "Type",
+		values: ["Buy", "Sell"],
+	},
+	{
+		name: "City",
+		values: ["Bangalore", "Mumbai", "Kochi"],
+	},
+	{
+		name: "Property type",
+		values: ["Apartments", "House"],
+	},
+	{
+		name: "Price",
+		values: ["100000 - 200000", "300000-400000"],
+	},
+	{
+		name: "Bed",
+		values: ["1", "2", "3", "4"],
+	},
+];
 
 export default function FilterComponent() {
 	const searchParams = useSearchParams();
