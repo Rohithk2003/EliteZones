@@ -1,3 +1,4 @@
+import { apartment } from "@/types/types";
 import Image from "next/image";
 
 const amneties = [
@@ -7,13 +8,7 @@ const amneties = [
 	"Max Fashion",
 	"Amruthahalli Police Station",
 ];
-export default function ApartmentNearby({
-	props,
-}: {
-	props: {
-		image: string | null;
-	};
-}) {
+export default function ApartmentNearby(props: apartment) {
 	return (
 		<div
 			className={
@@ -26,11 +21,11 @@ export default function ApartmentNearby({
 				}
 			>
 				<Image
-					src={props.image ? props.image : "/Apartment/card.png"}
+					src={props.image ? props.image : "/Apartment/test.jpg"}
 					alt={"apartment"}
 					width={2000}
 					height={2000}
-					className={"object-cover w-full   bg-cover object-center"}
+					className={"object-cover w-full h-full  bg-cover object-center"}
 				/>
 			</div>
 
@@ -41,8 +36,9 @@ export default function ApartmentNearby({
 			>
 				<p className={"text-sm w-14"}>Nearby: </p>
 				<ul className={"flex flex-row flex-wrap gap-2 w-full"}>
-					{amneties &&
-						amneties.map((amneties, index) => {
+					{props &&
+						props.nearby &&
+						props.nearby.map((amneties, index) => {
 							return (
 								<li
 									key={index}

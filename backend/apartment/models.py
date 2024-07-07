@@ -25,6 +25,10 @@ class Amnety(models.Model):
     amnety = models.CharField(max_length=400)
     def __str__(self) -> str:
         return self.amnety
+class Nearby(models.Model):
+    area = models.CharField(max_length=500)
+    def __str__(self):
+        return self.area
 
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
@@ -38,13 +42,13 @@ class Apartment(models.Model):
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
     date_posted = models.DateField(auto_created=True,auto_now=True)
     description = models.CharField(max_length=10000)
+    inside = models.CharField(max_length=300)
+    deposit = models.IntegerField()
+    per_month = models.IntegerField()
+    negotiable = models.BooleanField(default=False)
+    nearby = models.ManyToManyField(to=Nearby,default=None, related_name="apartmentnearby")
     def __str__(self) -> str:
         return self.name
-class Nearby(models.Model):
-    apartment_id = models.ForeignKey(to=Apartment,default=None, on_delete=models.CASCADE, related_name="apartmentnearby")
-    area = models.CharField(max_length=500)
-    def __str__(self):
-        return self.area
 
 class ApartmentFeatures(models.Model):
     apartment_id = models.OneToOneField(to=Apartment, on_delete=models.CASCADE, related_name="apartmentfeatures")

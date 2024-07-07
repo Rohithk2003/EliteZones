@@ -73,8 +73,14 @@ export type apartment = {
 	no_of_bedrooms: number;
 	description: string;
 	no_of_toilets: number;
+	inside: string | null;
+	deposit: number | null;
+	per_month: number | null;
+	negotiable: boolean;
 	square_feet: number;
 	sold_to: CommonUser | null;
+	amneties: string[] | null;
+	nearby: string[] | null;
 };
 
 export type apartmentFeaturesType = {

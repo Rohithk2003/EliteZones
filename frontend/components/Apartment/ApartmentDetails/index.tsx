@@ -1,27 +1,54 @@
+import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 
 const source = Source_Sans_3({
 	weight: "500",
 	subsets: ["latin"],
 });
-
-export default function ApartmentDetails({
-	details,
-}: {
-	details: {
-		text: string;
-		type: string;
-	}[];
-}) {
+function formatIndianNumber(number: number | null) {
+	if (!number) {
+		return;
+	}
+	let numStr = number.toString();
+	let [integerPart, fractionalPart] = numStr.split(".");
+	let lastThreeDigits = integerPart.slice(-3);
+	let otherDigits = integerPart.slice(0, -3);
+	if (otherDigits.length > 0) {
+		otherDigits = otherDigits.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+		integerPart = otherDigits + "," + lastThreeDigits;
+	} else {
+		integerPart = lastThreeDigits;
+	}
+	return fractionalPart ? integerPart + "." + fractionalPart : integerPart;
+}
+export default function ApartmentDetails(details: apartment) {
+	const data = [
+		{
+			text: details.inside,
+			type: "inside",
+		},
+		{
+			text:  formatIndianNumber(details.deposit),
+			type: "Deposit",
+		},
+		{
+			text: formatIndianNumber(details.square_feet),
+			type: "Sq.Ft",
+		},
+		{
+			text: formatIndianNumber(details.per_month) + "/M",
+			type: "Non-negotiable",
+		},
+	];
 	return (
 		<div className="w-full min-h-20 flex justify-center items-center lg:p-5 p-0">
 			<div className="bg-white lg:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
-				{details &&
-					details.map((detail, index) => {
+				{data &&
+					data.map((detail, index) => {
 						return (
 							<div
 								key={index}
-								className={`${index < details.length - 1 ? "border-r" : ""} ${index == 0 ? "lg:col-span-3 col-span-1" : "col-span-1"} ${source.className} w-full  flex lg:p-3 lg:pt-2  items-center justify-center`}
+								className={`${index < data.length - 1 ? "border-r" : ""} ${index == 0 ? "lg:col-span-3 col-span-1" : "col-span-1"} ${source.className} w-full  flex lg:p-3 lg:pt-2  items-center justify-center`}
 							>
 								<div
 									className={

@@ -44,16 +44,26 @@ class AmnetySerializer(serializers.ModelSerializer):
     class Meta:
         model = Amnety
         fields = ['amnety']
+class ApartmentNearbySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Nearby
+        fields = ["area"]
 
 class ApartmentSerializer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
     apartmentfeatures = ApartmentFeaturesSerializer(read_only=True)
     apartmentoverview = ApartmentOverviewSerializer(read_only=True)
     amenities = serializers.SerializerMethodField()
+    nearby = serializers.SerializerMethodField()
     class Meta:
         model = Apartment
         fields = "__all__"
-
+    def get_nearby(self,obj):
+        print(obj,obj.nearby)
+        if not obj.nearby:
+            return None
+        nearbyareas = obj.nearby.all()
+        return list(i.area for i in nearbyareas)
     def get_amenities(self, obj):
         amenities = obj.amenities.all()
         return list(amenity.amnety for amenity in amenities)

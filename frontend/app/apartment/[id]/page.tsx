@@ -13,25 +13,6 @@ import { fetcher } from "@/constants/modules";
 import Spinner from "@/components/Loaders";
 import { NoDataFound } from "@/components/component/no-data-found";
 
-const details = [
-	{
-		text: "SNN",
-		type: "inside",
-	},
-	{
-		text: "3,80,000",
-		type: "Deposit",
-	},
-	{
-		text: "1,800",
-		type: "Sq.Ft",
-	},
-	{
-		text: "38,000/M",
-		type: "Non-negotiable",
-	},
-];
-
 export default function Apartment({ params }: { params: { id: string } }) {
 	const {
 		data,
@@ -67,18 +48,14 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	}
 	return (
 		<div className={"min-h-screen"}>
-			<ApartmentDetails details={details} />
+			<ApartmentDetails {...data} />
 			<div
 				className={" h-full flex justify-start flex-col xl:mx-44  items-center"}
 			>
 				<div
 					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
-					<ApartmentNearby
-						props={{
-							image: data.image,
-						}}
-					/>
+					<ApartmentNearby {...data} />
 					<ApartmentFeatures
 						props={data.apartmentfeatures}
 						apartment_name={data.name}
