@@ -11,22 +11,32 @@ import { MdClear } from "react-icons/md";
 const filterProps = [
 	{
 		name: "Type",
+		path: "type",
 		values: ["Buy", "Sell"],
 	},
 	{
 		name: "City",
+		path: "city",
 		values: ["Bangalore", "Mumbai", "Kochi"],
 	},
 	{
 		name: "Property type",
+		path: "property_type",
 		values: ["Apartments", "House"],
 	},
 	{
-		name: "Price",
-		values: ["100000 - 200000", "300000-400000"],
+		name: "Min Price",
+		path: "cost_min",
+		values: ["100000", "300000"],
+	},
+	{
+		name: "Max Price",
+		path: "cost_max",
+		values: ["200000", "400000"],
 	},
 	{
 		name: "Bed",
+		path: "bed",
 		values: ["1", "2", "3", "4"],
 	},
 ];

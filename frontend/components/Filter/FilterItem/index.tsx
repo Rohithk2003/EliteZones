@@ -9,6 +9,7 @@ export default function FilterItem({
 }: {
 	filter: {
 		name: string;
+		path: string;
 		values: string[];
 	};
 }) {
@@ -47,7 +48,7 @@ export default function FilterItem({
 							onClick={(e) => {
 								setValue(filterData);
 								setShowDropDown(!showDropDown);
-								handleSearch(filter.name, filterData);
+								handleSearch(filter.path, filterData);
 							}}
 							className={"p-2 hover:bg-slate-200 rounded-xl"}
 							key={index}

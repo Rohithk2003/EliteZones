@@ -81,7 +81,7 @@ export default function ProfileComponent({
 				)}
 			</div>
 			<div
-				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border absolute z-[1000] ${showDropDown ? "opacity-1" : "opacity-0"}`}
+				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border absolute z-[1000] ${showDropDown ? "opacity-1" : "opacity-0 z-[-1]"}`}
 			>
 				<div className="p-3.5 border-b flex flex-col gap-1.5">
 					<div className="">{session?.user.username}</div>
