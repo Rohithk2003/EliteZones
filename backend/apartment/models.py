@@ -1,6 +1,15 @@
 from django.db import models
 from api.models import User
 
+class Country(models.Model):
+    country = models.CharField(max_length=300)
+    def __str__(self):
+        return self.country
+class City(models.Model):
+    country = models.OneToOneField(to=Country,on_delete=models.CASCADE,related_name="city_country")
+    city = models.CharField(max_length=1000)
+    def __str__(self):
+        return f"{self.country.country} : {self.city}"
 
 class Possession(models.Model):
     possession = models.CharField(max_length=300)

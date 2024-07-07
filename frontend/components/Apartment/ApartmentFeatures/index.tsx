@@ -3,10 +3,13 @@ import Image from "next/image";
 import downIcon from "@/public/Icons/Image.svg";
 import { apartmentFeaturesType } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
+import { CiLocationOn } from "react-icons/ci";
+
 const source = Source_Sans_3({
 	weight: "500",
 	subsets: ["latin"],
 });
+
 function ApartmentFeatures({
 	props,
 	apartment_name,
@@ -22,7 +25,13 @@ function ApartmentFeatures({
 		>
 			<div className="flex flex-col gap-1">
 				<p className="text-xl">{apartment_name}</p>
-				<div className="text-md text-gray-500">{apartment_location}</div>
+				<a
+					href={`https://www.google.com/maps/search/?api=1&query=${apartment_location}`}
+					className="hover:text-blue-500 hover:underline text-md text-gray-500 flex flex-row gap-2 justify-center items-center"
+				>
+					<CiLocationOn />
+					{apartment_location}
+				</a>
 			</div>
 
 			<div className="h-max flex w-full items-end justify-end bg-gray-100">
