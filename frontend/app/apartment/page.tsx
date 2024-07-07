@@ -75,7 +75,8 @@ const Apartment_list = () => {
 					const filtered = data.results.filter(
 						(item) =>
 							item.name.includes(search_query) ||
-							item.location.includes(search_query)
+							item.location.includes(search_query) ||
+							item.nearby?.includes(search_query)
 					);
 					setFilteredData(filtered);
 				}

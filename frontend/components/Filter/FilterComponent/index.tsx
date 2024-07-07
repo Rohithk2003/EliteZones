@@ -40,9 +40,9 @@ export default function FilterComponent() {
 	const [filtersApplied, setFiltersApplied] = useState(false);
 	const handleSearch = useDebouncedCallback((term: string) => {
 		if (term) {
-			params.set("nearby", term);
+			params.set("search", term);
 		} else {
-			params.delete("nearby");
+			params.delete("search");
 		}
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
