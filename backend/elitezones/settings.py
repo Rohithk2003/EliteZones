@@ -28,7 +28,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-e$23ght74@j_hc1anrk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ["reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
+ALLOWED_HOSTS = ["http://localhost:3000","reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
 
 # Application definition
 
@@ -134,10 +134,10 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
-    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+   "http://localhost:3000", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+    "http://localhost:3000","https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CORS_ALLOW_HEADERS = [
     "Authorization",
