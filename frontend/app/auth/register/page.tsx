@@ -1,166 +1,241 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { Dispatch, FormEvent, SetStateAction, useState } from "react";
 import { registerUser } from "@/actions/register";
+import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo2 from "@/public/HomePage/logo2.png";
+import Link from "next/link";
+import Image from "next/image";
+import LoadingButton from "@/components/LoadingButton";
+import AlertWithType from "@/components/Notification/Alert";
+import { loginUser } from "@/actions/login";
 
 export default function Register() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [email, setEmail] = useState("");
-  const [buttonClicked, setButtonClicked] = useState(false);
+	const [username, setUsername] = useState("");
+	const [password, setPassword] = useState("");
+	const [confirmPassword, setConfirmPassword] = useState("");
+	const [email, setEmail] = useState("");
+	const [buttonClicked, setButtonClicked] = useState(false);
 
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setButtonClicked(true);
-    if (password !== confirmPassword) {
-      alert("Passwords do not match");
-      setButtonClicked(false);
-      return;
-    }
-    const res = await registerUser({
-      username,
-      password,
-      confirmPassword,
-      email,
-    });
-    console.log(res);
-    setButtonClicked(false);
-  };
-
-  return (
-    <section className="bg-gray-50">
-      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <a
-          href="#"
-          className="flex items-center mb-6 text-2xl font-semibold text-gray-900"
-        >
-          <img
-            className="w-8 h-8 mr-2"
-            src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/logo.svg"
-            alt="logo"
-          />
-          Flowbite
-        </a>
-        <div className="w-full bg-white rounded-lg shadow md:mt-0 sm:max-w-md xl:p-0">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
-              Create an account
-            </h1>
-            <form className="space-y-4 md:space-y-6" onSubmit={onSubmit}>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Your email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  placeholder="name@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="username"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Your username
-                </label>
-                <input
-                  type="username"
-                  name="username"
-                  id="username"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  placeholder="Enter your username.."
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Password
-                </label>
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  placeholder="••••••••"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="confirm-password"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Confirm password
-                </label>
-                <input
-                  type="password"
-                  name="confirm-password"
-                  id="confirm-password"
-                  placeholder="••••••••"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="flex items-start">
-                <div className="flex items-center h-5">
-                  <input
-                    id="terms"
-                    aria-describedby="terms"
-                    type="checkbox"
-                    className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300"
-                    required
-                  />
-                </div>
-                <div className="ml-3 text-sm">
-                  <label htmlFor="terms" className="font-light text-gray-500">
-                    I accept the{" "}
-                    <a
-                      className="font-medium text-primary-600 hover:underline"
-                      href="#"
-                    >
-                      Terms and Conditions
-                    </a>
-                  </label>
-                </div>
-              </div>
-              <button
-                type="submit"
-                className="w-full text-white bg-blue-500 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                disabled={buttonClicked}
-              >
-                {buttonClicked ? "Creating..." : "Create an account"}
-              </button>
-              <div className="text-sm font-light text-gray-500">
-                Already have an account?{" "}
-                <a
-                  href="#"
-                  className="font-medium text-primary-600 hover:underline"
-                >
-                  Login here
-                </a>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+	const onSubmit = async (e: FormEvent) => {
+		e.preventDefault();
+		setButtonClicked(true);
+		if (password !== confirmPassword) {
+			setShowAlert(true);
+			setAlertProps({
+				type: "error",
+				heading: "Error",
+				description: "Passwords do not match",
+				alertHandler: setShowAlert,
+			});
+			setButtonClicked(false);
+			return;
+		}
+		const res = await registerUser({
+			username,
+			password,
+			confirmPassword,
+			email,
+		});
+		if (res.status === "error") {
+			setShowAlert(true);
+			setAlertProps({
+				type: "error",
+				heading: "Error occurred",
+				description: res.message ? res.message : "Something happened",
+				alertHandler: setShowAlert,
+			});
+		} else {
+			const response = await loginUser({ username, password });
+			if (response.status === "error") {
+				setShowAlert(true);
+				setAlertProps({
+					type: "error",
+					heading: "Error occurred",
+					description: response.message,
+					alertHandler: setShowAlert,
+				});
+			} else {
+				// dispatch(logIn(username, session?.user.is_payment_completed));
+				setShowAlert(true);
+				setAlertProps({
+					type: "success",
+					heading: "Success",
+					description: response.message,
+					alertHandler: setShowAlert,
+				});
+				setTimeout(() => {
+					window.location.href = "/apartment";
+				}, 1500);
+			}
+		}
+		setButtonClicked(false);
+	};
+	const [showAlert, setShowAlert] = useState<boolean>(false);
+	const [alertProps, setAlertProps] = useState<{
+		type: "success" | "error";
+		heading: string;
+		description: string;
+		alertHandler: Dispatch<SetStateAction<boolean>>;
+	}>({
+		type: "error",
+		heading: "",
+		description: "String",
+		alertHandler: setShowAlert,
+	});
+	return (
+		<section className="">
+			<div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+				<Link href="/">
+					<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
+						<Image
+							className="w-20 h-full object-contain"
+							src={logo1}
+							alt="logo1"
+						/>
+						<Image
+							className="w-40 object-scale-down h-full"
+							src={logo2}
+							alt="logo2"
+						/>
+					</div>
+				</Link>
+				<div className="w-full bg-white rounded-xl border shadow md:mt-0 sm:max-w-md xl:p-0">
+					<div className="p-6 space-y-4 md:space-y-6 sm:p-8">
+						<h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+							Create an account
+						</h1>
+						<form
+							className="space-y-4 md:space-y-6"
+							onSubmit={onSubmit}
+						>
+							{showAlert && (
+								<AlertWithType
+									type={alertProps.type}
+									heading={alertProps.heading}
+									description={alertProps.description}
+									alertHandler={alertProps.alertHandler}
+								/>
+							)}
+							<div>
+								<label
+									htmlFor="email"
+									className="block mb-2 text-sm font-medium text-gray-900"
+								>
+									Your email
+								</label>
+								<input
+									type="email"
+									name="email"
+									id="email"
+									className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+									placeholder="name@company.com"
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+								/>
+							</div>
+							<div>
+								<label
+									htmlFor="username"
+									className="block mb-2 text-sm font-medium text-gray-900"
+								>
+									Your username
+								</label>
+								<input
+									type="username"
+									name="username"
+									id="username"
+									className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+									placeholder="Enter your username.."
+									value={username}
+									onChange={(e) => setUsername(e.target.value)}
+								/>
+							</div>
+							<div>
+								<label
+									htmlFor="password"
+									className="block mb-2 text-sm font-medium text-gray-900"
+								>
+									Password
+								</label>
+								<input
+									type="password"
+									name="password"
+									id="password"
+									placeholder="••••••••"
+									className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+									value={password}
+									onChange={(e) => setPassword(e.target.value)}
+								/>
+							</div>
+							<div>
+								<label
+									htmlFor="confirm-password"
+									className="block mb-2 text-sm font-medium text-gray-900"
+								>
+									Confirm password
+								</label>
+								<input
+									type="password"
+									name="confirm-password"
+									id="confirm-password"
+									placeholder="••••••••"
+									className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+									value={confirmPassword}
+									onChange={(e) => setConfirmPassword(e.target.value)}
+								/>
+							</div>
+							<div className="flex items-start">
+								<div className="flex items-center h-5">
+									<input
+										id="terms"
+										aria-describedby="terms"
+										type="checkbox"
+										className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300"
+										required
+									/>
+								</div>
+								<div className="ml-3 text-sm">
+									<label
+										htmlFor="terms"
+										className="font-light text-gray-500"
+									>
+										I accept the
+										<a
+											className="font-medium text-primary-600 hover:underline"
+											href="#"
+										>
+											Terms and Conditions
+										</a>
+									</label>
+								</div>
+							</div>
+							{buttonClicked ? (
+								<LoadingButton
+									text={"Creating..."}
+									className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+								/>
+							) : (
+								<button
+									disabled={buttonClicked}
+									type="submit"
+									className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+								>
+									Create an account
+								</button>
+							)}
+							<div className="text-sm font-light text-gray-500">
+								Already have an account?{" "}
+								<a
+									href="#"
+									className="font-medium text-primary-600 hover:underline"
+								>
+									Login here
+								</a>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
 }

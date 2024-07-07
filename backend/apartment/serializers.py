@@ -11,6 +11,10 @@ class PossessionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Possession
         fields = ["possession"]
+class AparmtentNearbyArea(serializers.ModelSerializer):
+    class Meta:
+        model = Nearby
+        fields = ["area"]
 
 class ApartmentFeaturesSerializer(serializers.ModelSerializer):
     preferred_tenant = serializers.SerializerMethodField()
@@ -46,7 +50,6 @@ class ApartmentSerializer(serializers.ModelSerializer):
     apartmentfeatures = ApartmentFeaturesSerializer(read_only=True)
     apartmentoverview = ApartmentOverviewSerializer(read_only=True)
     amenities = serializers.SerializerMethodField()
-
     class Meta:
         model = Apartment
         fields = "__all__"

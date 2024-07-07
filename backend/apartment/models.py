@@ -40,6 +40,11 @@ class Apartment(models.Model):
     description = models.CharField(max_length=10000)
     def __str__(self) -> str:
         return self.name
+class Nearby(models.Model):
+    apartment_id = models.ForeignKey(to=Apartment,default=None, on_delete=models.CASCADE, related_name="apartmentnearby")
+    area = models.CharField(max_length=500)
+    def __str__(self):
+        return self.area
 
 class ApartmentFeatures(models.Model):
     apartment_id = models.OneToOneField(to=Apartment, on_delete=models.CASCADE, related_name="apartmentfeatures")

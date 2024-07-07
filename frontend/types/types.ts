@@ -62,6 +62,7 @@ export const newUserSchema = z
 		message: "Passwords must match",
 		path: ["confirmPassword"],
 	});
+export type newUser = z.infer<typeof newUserSchema>;
 
 export type apartment = {
 	id: number;

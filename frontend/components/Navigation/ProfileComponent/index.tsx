@@ -68,7 +68,7 @@ export default function ProfileComponent({
 								Login
 							</div>
 						</Link>
-						<Link href={"/auth/login"}>
+						<Link href={"/auth/register"}>
 							<button
 								className={
 									" text-black border transition-all duration-300 ease-in-out border-gray-500  hover:bg-black hover:text-white font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"

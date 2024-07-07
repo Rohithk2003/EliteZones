@@ -1,72 +1,89 @@
 "use server";
 
+import { backendUrl } from "@/constants/urls";
+import { newUser, newUserSchema } from "@/types/types";
 
 interface registerProps {
-    username: string,
-    password: string,
-    confirmPassword: string,
-    email: string
+	username: string;
+	password: string;
+	confirmPassword: string;
+	email: string;
 }
 
 interface RegisterActionResultProps {
-    message: string | null,
-    error: string | null,
+	status: string;
+	message: string | null;
 }
 
 export const registerUser = async (props: registerProps) => {
-    if (props.password !== props.confirmPassword) {
-        return {
-            message: null,
-            error: "Password does not match",
-        } as RegisterActionResultProps;
-    } else {
-        try {
-            const res = await fetch("http:localhost:3000/api/auth/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    email: props.email,
-                    password: props.password,
-                    username: props.username,
-                    confirmPassword: props.confirmPassword,
-                }),
-            });
-            const signUpResponse: {
-                details: string
-            } = await res.json();
-            if (signUpResponse?.details.toLowerCase() === "success") {
-                return {
-                    message:
-                        "Account has been created , you will be redirected please wait...",
-                    error: null,
-                } as RegisterActionResultProps;
-            }
-            if (signUpResponse?.details === "User already exists") {
-                return {
-                    message: null,
-                    error:
-                        "User already exists.If you have created an account using Google Sign In with the same email, please sign in using Google Sign In.",
-                } as RegisterActionResultProps;
-            } else if (
-                signUpResponse?.details?.includes("network") ||
-                signUpResponse?.details?.includes("fetch_message") ||
-                signUpResponse?.details?.includes("Server.requestListener") ||
-                signUpResponse?.details?.includes("could not")
-            ) {
-                return {
-                    message: null,
-                    error: "Network Error",
-                } as RegisterActionResultProps;
-            } else {
-                return {
-                    message: null,
-                    error: signUpResponse.details,
-                } as RegisterActionResultProps;
-            }
-        } catch (e) {
-            console.log(e);
-        }
-    }
+	const result = newUserSchema.safeParse(props);
+
+	if (!result.success) {
+		let errorMessage = "";
+		// result.error.issues.forEach((issue) => {
+		// 	errorMessage =
+		// 		errorMessage + issue.path[0] + " : " + issue.message + ".\n";
+		// });
+		errorMessage =
+			errorMessage +
+			result.error.issues[0].path[0] +
+			" : " +
+			result.error.issues[0].message +
+			".\n";
+		return {
+			status: "error",
+			message: errorMessage,
+		} as RegisterActionResultProps;
+	}
+	try {
+		const res = await fetch(`${backendUrl}/api/auth/register/`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({
+				email: props.email,
+				password: props.password,
+				username: props.username,
+				confirmPassword: props.confirmPassword,
+			}),
+		});
+		const signUpResponse: {
+			details: string;
+		} = await res.json();
+		if (signUpResponse?.details.toLowerCase() === "success") {
+            
+			return {
+				status: "success",
+				message:
+					"Account has been created , you will be redirected please wait...",
+			} as RegisterActionResultProps;
+		}
+		if (signUpResponse?.details === "User already exists") {
+			return {
+				status: "error",
+				message: "User with the given crentials already exists",
+			} as RegisterActionResultProps;
+		} else if (
+			signUpResponse?.details?.includes("network") ||
+			signUpResponse?.details?.includes("fetch_message") ||
+			signUpResponse?.details?.includes("Server.requestListener") ||
+			signUpResponse?.details?.includes("could not")
+		) {
+			return {
+				status: "error",
+				message: "Network Error",
+			} as RegisterActionResultProps;
+		} else {
+			return {
+				status: "error",
+				message: signUpResponse.details,
+			} as RegisterActionResultProps;
+		}
+	} catch (e) {
+		return {
+			status: "error",
+			message: e,
+		} as RegisterActionResultProps;
+	}
 };
