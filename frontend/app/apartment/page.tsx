@@ -79,6 +79,14 @@ const Apartment_list = () => {
 					);
 					setFilteredData(filtered);
 				}
+			} else if (searchParams.get("bed")) {
+				let search_query = searchParams.get("bed");
+				if (search_query) {
+					const filtered = data.results.filter(
+						(item) => item.no_of_bedrooms === parseInt(search_query)
+					);
+					setFilteredData(filtered);
+				}
 			} else {
 				setFilteredData(data.results);
 			}

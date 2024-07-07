@@ -14,6 +14,7 @@ export default function FilterItem({
 }) {
 	const searchParams = useSearchParams();
 	const pathname = usePathname();
+	const [value, setValue] = useState(filter.name);
 	const { replace } = useRouter();
 	const handleSearch = (filter: string, value: string) => {
 		const params = new URLSearchParams(searchParams);
@@ -34,7 +35,7 @@ export default function FilterItem({
 				}}
 				className={` ${filter.name !== "Featured" ? "md:flex hidden" : "flex"} font-inter max-w-44 test gap-2 h-10 border hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center  justify-center`}
 			>
-				{filter.name}
+				{value}
 				<MdOutlineKeyboardArrowDown />
 			</div>
 			<div
@@ -44,6 +45,7 @@ export default function FilterItem({
 					return (
 						<div
 							onClick={(e) => {
+								setValue(filterData);
 								setShowDropDown(!showDropDown);
 								handleSearch(filter.name, filterData);
 							}}

@@ -5,7 +5,8 @@ import { LuSettings2 } from "react-icons/lu";
 import { useDebouncedCallback } from "use-debounce";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SidebarFilters } from "@/components/sidebar-filters";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { MdClear } from "react-icons/md";
 
 const filterProps = [
 	{
@@ -35,8 +36,9 @@ export default function FilterComponent() {
 	const pathname = usePathname();
 	const [showFilterSidebar, setShowFilterSidebar] = useState(false);
 	const { replace } = useRouter();
+	const params = new URLSearchParams(searchParams);
+	const [filtersApplied, setFiltersApplied] = useState(false);
 	const handleSearch = useDebouncedCallback((term: string) => {
-		const params = new URLSearchParams(searchParams);
 		if (term) {
 			params.set("search", term);
 		} else {
@@ -44,6 +46,16 @@ export default function FilterComponent() {
 		}
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
+	const clearFilters = () => {
+		params.forEach((value, key) => {
+			params.delete(key);
+		});
+		replace(`${pathname}`);
+	};
+	useEffect(() => {
+		const hasFilters = Array.from(params.keys()).some((key) => key !== "page");
+		setFiltersApplied(hasFilters);
+	}, [params]);
 	return (
 		<div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
 			{filterProps.map((filterVal, index) => {
@@ -81,6 +93,15 @@ export default function FilterComponent() {
 				<LuSettings2 />
 				Filters
 			</div>
+			{filtersApplied && (
+				<div
+					onClick={clearFilters}
+					className="max-w-44 font-inter test gap-2 h-10 border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center"
+				>
+					<MdClear />
+					Clear Filters
+				</div>
+			)}
 			<div className="max-w-44  font-inter test gap-2 h-10  hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
 				<CiMap />
 				Map
