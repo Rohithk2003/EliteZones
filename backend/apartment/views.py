@@ -4,6 +4,7 @@ from .serializers import *
 from rest_framework.exceptions import NotFound
 from rest_framework import response
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.db.models import Q
 
 
 class ApartmentCreateListView(generics.ListCreateAPIView):
@@ -34,7 +35,26 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
 
         serializer = self.get_serializer(apartments, many=True)
         return self.get_paginated_response(serializer.data, paginator, apartments)
-
+    def get_queryset(self):
+            queryset = Apartment.objects.all()
+            search = self.request.query_params.get('search', None)
+            bed = self.request.query_params.get('bed', None)
+            cost_min = self.request.query_params.get('cost_min', None)
+            cost_max = self.request.query_params.get('cost_max', None)
+            if search:
+                queryset = queryset.filter(
+                    Q(name__icontains=search) |
+                    Q(location__icontains=search) |
+                    Q(nearby__area__icontains=search)
+                ).distinct()
+            
+            if bed:
+                queryset = queryset.filter(no_of_bedrooms=bed)
+            if cost_min:
+                        queryset = queryset.filter(cost__gte=cost_min)
+            if cost_max:
+                queryset = queryset.filter(cost__lte=cost_max)
+            return queryset
     def get_paginated_response(self, data, paginator, page):
         return response.Response({
            'count': paginator.count,

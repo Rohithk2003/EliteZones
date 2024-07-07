@@ -9,7 +9,6 @@ import { fetcher } from "@/constants/modules";
 import Spinner from "@/components/Loaders";
 import { apartment } from "@/types/types";
 import { NoDataFound } from "@/components/component/no-data-found";
-import { parseArgs } from "util";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
@@ -26,10 +25,28 @@ const Apartment_list = () => {
 	const [filteredData, setFilteredData] = useState<apartment[] | null>(null);
 	const searchParams = useSearchParams();
 	const [currentPageNumber, setCurrentPageNumber] = useState(1);
-	const [totalSeachResults, setTotalSearchResults] = useState(0);
+	const [totalSearchResults, setTotalSearchResults] = useState(0);
 	const pathname = usePathname();
 	const { replace } = useRouter();
 	const [lastPage, setLastPage] = useState(0);
+
+	const buildQuery = () => {
+		let query = `${backendUrl}${apartmentApi}${allApartment}?page=${currentPageNumber}`;
+		if (searchParams.get("search")) {
+			query += `&search=${searchParams.get("search")}`;
+		}
+		if (searchParams.get("bed")) {
+			query += `&bed=${searchParams.get("bed")}`;
+		}
+		if (searchParams.get("cost_min")) {
+			query += `&cost_min=${searchParams.get("cost_min")}`;
+		}
+		if (searchParams.get("cost_max")) {
+			query += `&cost_max=${searchParams.get("cost_max")}`;
+		}
+		return query;
+	};
+
 	const {
 		data,
 		error,
@@ -42,65 +59,69 @@ const Apartment_list = () => {
 		isLoading: boolean;
 		isValidating: boolean;
 		mutate: () => void;
-	} = useSWR(
-		`${backendUrl}${apartmentApi}${allApartment}?page=${currentPageNumber}`,
-		fetcher
-	);
+	} = useSWR(buildQuery, fetcher);
 
 	const goToNextPage = () => {
 		if (currentPageNumber <= lastPage) {
 			setCurrentPageNumber(currentPageNumber + 1);
 		}
 	};
-	const handleSearch = () => {
-		const params = new URLSearchParams(searchParams);
-		params.set("page", currentPageNumber.toString());
-		replace(`${pathname}?${params.toString()}`);
-	};
+
 	const goToPrevPage = () => {
 		if (currentPageNumber > 1) {
 			setCurrentPageNumber(currentPageNumber - 1);
 		}
 	};
+
 	useEffect(() => {
-		handleSearch();
+		const params = new URLSearchParams(searchParams);
+		params.set("page", currentPageNumber.toString());
+		replace(`${pathname}?${params.toString()}`);
 	}, [currentPageNumber]);
+
 	useEffect(() => {
 		if (data) {
 			setLastPage(data.total_pages);
 			setTotalSearchResults(data.count);
-			if (searchParams.get("search")) {
-				let search_query = searchParams.get("search");
-				if (search_query) {
-					const filtered = data.results.filter(
-						(item) =>
-							item.name.includes(search_query) ||
-							item.location.includes(search_query) ||
-							item.nearby?.includes(search_query)
-					);
-					setFilteredData(filtered);
+			const filteredResults = data.results.filter((item) => {
+				const search = searchParams.get("search");
+				const bed = searchParams.get("bed");
+				const cost_min = searchParams.get("cost_min");
+				const cost_max = searchParams.get("cost_max");
+
+				let matchesSearch: boolean | undefined = true;
+				let matchesBed = true;
+				let matchesCost = true;
+
+				if (search) {
+					matchesSearch =
+						item.name.includes(search) ||
+						item.location.includes(search) ||
+						item.nearby?.some((nearbyItem) => nearbyItem.includes(search));
 				}
-			} else if (searchParams.get("bed")) {
-				let search_query = searchParams.get("bed");
-				if (search_query) {
-					const filtered = data.results.filter(
-						(item) => item.no_of_bedrooms === parseInt(search_query)
-					);
-					setFilteredData(filtered);
+
+				if (bed) {
+					matchesBed = item.no_of_bedrooms === parseInt(bed);
 				}
-			} else if (searchParams.get("nearby")) {
-				let search_query = searchParams.get("nearby");
-				if (search_query) {
-					const filtered = data.results.filter((item) =>
-						item.nearby?.includes(search_query)
-					);
-					setFilteredData(filtered);
+
+				if (cost_min) {
+					matchesCost =
+						matchesCost && parseInt(item.cost) >= parseInt(cost_min);
 				}
-			} else {
-				setFilteredData(data.results);
-			}
+
+				if (cost_max) {
+					matchesCost =
+						matchesCost && parseInt(item.cost) <= parseInt(cost_max);
+				}
+
+				return matchesSearch && matchesBed && matchesCost;
+			});
+			setFilteredData(filteredResults);
 		}
 	}, [data, searchParams]);
+	useEffect(() => {
+		buildQuery();
+	}, [searchParams]);
 	if (error)
 		return (
 			<div
@@ -111,6 +132,7 @@ const Apartment_list = () => {
 				<NoDataFound mutate={mutate} />
 			</div>
 		);
+
 	if (!isLoading && isValidating) {
 		return (
 			<div
@@ -123,6 +145,7 @@ const Apartment_list = () => {
 			</div>
 		);
 	}
+
 	if (isLoading)
 		return (
 			<div
@@ -134,6 +157,7 @@ const Apartment_list = () => {
 				Loading
 			</div>
 		);
+
 	return (
 		<div
 			onClick={(e) => {
@@ -151,10 +175,9 @@ const Apartment_list = () => {
 			<QueryResultsHeading location={searchParams.get("search")} />
 			<QueryFilter
 				no_of_results_page={filteredData?.length}
-				total_results={totalSeachResults}
+				total_results={totalSearchResults}
 			/>
 			{filteredData && <ApartmentListing apartments={filteredData} />}
-
 			<div className="w-full p-5 flex justify-center gap-3 items-center">
 				<button
 					onClick={goToPrevPage}
