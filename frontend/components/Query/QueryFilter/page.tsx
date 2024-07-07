@@ -16,7 +16,13 @@ export default function QueryFilter({
 							1 - {no_of_results_page} of {total_results} results
 						</div>
 						<div className="flex flex-row gap-1 items-center justify-center">
-							Sort <FilterItem filter="Featured" />
+							Sort{" "}
+							<FilterItem
+								filter={{
+									name: "Type",
+									values: ["Featured", "Trending"],
+								}}
+							/>
 						</div>
 					</div>
 				))}
