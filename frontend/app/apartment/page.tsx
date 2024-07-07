@@ -87,6 +87,14 @@ const Apartment_list = () => {
 					);
 					setFilteredData(filtered);
 				}
+			} else if (searchParams.get("nearby")) {
+				let search_query = searchParams.get("nearby");
+				if (search_query) {
+					const filtered = data.results.filter((item) =>
+						item.nearby?.includes(search_query)
+					);
+					setFilteredData(filtered);
+				}
 			} else {
 				setFilteredData(data.results);
 			}
