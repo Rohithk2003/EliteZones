@@ -33,6 +33,7 @@ class Apartment(models.Model):
     no_of_bedrooms = models.IntegerField()
     no_of_toilets = models.IntegerField()
     square_feet = models.IntegerField()
+    image = models.ImageField(null=True,blank=True,upload_to="apartment/")
     sold_to = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="soldto", null=True, blank=True)
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
     date_posted = models.DateField(auto_created=True,auto_now=True)

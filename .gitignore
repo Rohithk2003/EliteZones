@@ -8,3 +8,4 @@ backend/apartment/__pycache__
 backend/api/__pycache__
 backend/elitezones/__pycache__
 backend/db.sqlite3
+backend/staticfiles

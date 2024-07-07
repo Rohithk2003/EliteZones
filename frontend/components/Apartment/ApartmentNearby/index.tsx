@@ -7,7 +7,13 @@ const amneties = [
 	"Max Fashion",
 	"Amruthahalli Police Station",
 ];
-export default function ApartmentNearby() {
+export default function ApartmentNearby({
+	props,
+}: {
+	props: {
+		image: string | null;
+	};
+}) {
 	return (
 		<div
 			className={
@@ -20,7 +26,7 @@ export default function ApartmentNearby() {
 				}
 			>
 				<Image
-					src={"/Apartment/test.jpg"}
+					src={props.image ? props.image : "/Apartment/card.png"}
 					alt={"apartment"}
 					width={2000}
 					height={2000}

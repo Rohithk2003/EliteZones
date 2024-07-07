@@ -1,9 +1,9 @@
 import axios from "axios";
-import {ACCESS_TOKEN} from "@/constants/vars";
-
+import { ACCESS_TOKEN } from "@/constants/vars";
+import { backendUrl } from "@/constants/urls";
 const api = axios.create({
-    // baseURL: import.meta.env.VITE_API_URL,
-    baseURL: process.env.DJANGO_AUTH_BASE_URL,
+	// baseURL: import.meta.env.VITE_API_URL,
+	baseURL: backendUrl,
 });
 //
 // api.interceptors.request.use(

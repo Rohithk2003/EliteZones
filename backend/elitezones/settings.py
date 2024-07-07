@@ -26,9 +26,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-e$23ght74@j_hc1anrk%70hk0u$krn5q5rvxk@n23cw_)z2p9m")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ["http://localhost:3000","reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
+ALLOWED_HOSTS = ["http://localhost:3000","*","reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
 
 # Application definition
 
@@ -164,3 +164,7 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
 }
+STATIC_URL = "/staticfiles/"
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
