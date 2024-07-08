@@ -83,10 +83,8 @@ export default function ApartmentListing({
 						<p className="mt-4 text-muted-foreground">
 							Sorry, we couldn't find any results for your search -{" "}
 							{`  "${searchParams.get("search")}"`}. Please try refining your
-							search or browsing our suggested content below.
+							search.
 						</p>
-						
-						
 					</div>
 				</div>
 			)}
