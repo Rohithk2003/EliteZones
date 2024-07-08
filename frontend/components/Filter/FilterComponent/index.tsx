@@ -1,12 +1,12 @@
 "use client";
-import FilterItem from "../FilterItem";
-import { CiMap, CiSearch } from "react-icons/ci";
-import { LuSettings2 } from "react-icons/lu";
 import { useDebouncedCallback } from "use-debounce";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SidebarFilters } from "@/components/sidebar-filters";
 import { useEffect, useState } from "react";
 import { MdClear } from "react-icons/md";
+import FilterItem from "../FilterItem";
+import { CiMap, CiSearch } from "react-icons/ci";
+import { LuSettings2 } from "react-icons/lu";
 
 const filterProps = [
 	{
@@ -48,6 +48,8 @@ export default function FilterComponent() {
 	const { replace } = useRouter();
 	const params = new URLSearchParams(searchParams);
 	const [filtersApplied, setFiltersApplied] = useState(false);
+	const [resetFilters, setResetFilters] = useState(false); // New state for resetting filters
+
 	const handleSearch = useDebouncedCallback((term: string) => {
 		if (term) {
 			params.set("search", term);
@@ -56,16 +58,20 @@ export default function FilterComponent() {
 		}
 		replace(`${pathname}?${params.toString()}`);
 	}, 200);
+
 	const clearFilters = () => {
 		params.forEach((value, key) => {
 			params.delete(key);
 		});
 		replace(`${pathname}`);
+		setResetFilters((prev) => !prev); // Toggle the reset state to trigger reset in FilterItem components
 	};
+
 	useEffect(() => {
 		const hasFilters = Array.from(params.keys()).some((key) => key !== "page");
 		setFiltersApplied(hasFilters);
 	}, [params]);
+
 	return (
 		<div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
 			{filterProps.map((filterVal, index) => {
@@ -74,7 +80,11 @@ export default function FilterComponent() {
 						key={index}
 						className="flex flex-row gap-4"
 					>
-						<FilterItem filter={filterVal} />
+						<FilterItem
+							index={index}
+							filter={filterVal}
+							reset={resetFilters}
+						/>
 						{index == 2 && (
 							<div className="relative">
 								<input

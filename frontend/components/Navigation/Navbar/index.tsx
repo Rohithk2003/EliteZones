@@ -60,13 +60,13 @@ const Navbar = async () => {
 				>
 					{navOptions.map((item, index) => {
 						return (
-							<Link
+							<a
 								key={index}
 								className={"text-center"}
 								href={item.link}
 							>
 								{item.name}
-							</Link>
+							</a>
 						);
 					})}
 				</ul>

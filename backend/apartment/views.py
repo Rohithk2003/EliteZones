@@ -43,9 +43,9 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
             cost_max = self.request.query_params.get('cost_max', None)
             if search:
                 queryset = queryset.filter(
-                    Q(name__icontains=search) |
-                    Q(location__icontains=search) |
-                    Q(nearby__area__icontains=search)
+                    Q(name__contains=search) |
+                    Q(location__contains=search) |
+                    Q(nearby__area__contains=search)
                 ).distinct()
             
             if bed:
