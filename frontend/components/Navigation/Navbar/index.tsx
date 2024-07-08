@@ -22,7 +22,7 @@ const navOptions = [
 	},
 	{
 		name: "IT PARKS",
-		link: "/apartment?search=itparks",
+		link: "/apartment?search=it park",
 	},
 	{
 		name: "WAREHOUSES",

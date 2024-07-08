@@ -4,6 +4,7 @@ import downIcon from "@/public/Icons/Image.svg";
 import { apartmentFeaturesType } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 import { CiLocationOn } from "react-icons/ci";
+import { IoIosPricetag } from "react-icons/io";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -14,10 +15,12 @@ function ApartmentFeatures({
 	props,
 	apartment_name,
 	apartment_location,
+	apartment_cost,
 }: {
 	props: apartmentFeaturesType;
 	apartment_name: string;
 	apartment_location: string;
+	apartment_cost: string;
 }) {
 	return (
 		<div
@@ -32,6 +35,9 @@ function ApartmentFeatures({
 					<CiLocationOn />
 					{apartment_location}
 				</a>
+				<p className="text-md text-gray-500 flex flex-row gap-2 justify-start items-center">
+					<IoIosPricetag /> ${apartment_cost}
+				</p>
 			</div>
 
 			<div className="h-max flex w-full items-end justify-end bg-gray-100">

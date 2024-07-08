@@ -185,14 +185,14 @@ const Apartment_list = () => {
 				<button
 					onClick={goToPrevPage}
 					disabled={currentPageNumber === 1}
-					className={` border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					className={`${filteredData?.length ===0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
 				>
 					Previous Page
 				</button>
 				<button
 					onClick={goToNextPage}
 					disabled={currentPageNumber === lastPage}
-					className={` border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					className={`${filteredData?.length ===0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
 				>
 					Next Page
 				</button>

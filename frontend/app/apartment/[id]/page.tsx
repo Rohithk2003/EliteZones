@@ -63,6 +63,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 						props={data.apartmentfeatures}
 						apartment_name={data.name}
 						apartment_location={data.location}
+						apartment_cost={data.cost}
 					/>
 				</div>
 				<div

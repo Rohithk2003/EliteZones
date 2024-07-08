@@ -38,6 +38,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
     def get_queryset(self):
             queryset = Apartment.objects.all()
             search = self.request.query_params.get('search', None)
+            print(search)
             bed = self.request.query_params.get('bed', None)
             cost_min = self.request.query_params.get('cost_min', None)
             cost_max = self.request.query_params.get('cost_max', None)

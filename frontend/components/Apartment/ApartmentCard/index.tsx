@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export default function ApartmentCard({ props }: { props: apartment }) {
 	return (
-		<Link
+		<a
 			href={`/apartment/${props.id.toString()}`}
 			className="max-w-screen-2xl lg:max-w-xl  w-full"
 		>
@@ -45,6 +45,6 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 					<div className="text-sm text-gray-500">Apartment</div>
 				</div>
 			</div>
-		</Link>
+		</a>
 	);
 }
