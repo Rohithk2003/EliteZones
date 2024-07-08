@@ -48,7 +48,7 @@ export default function FilterComponent() {
 	const { replace } = useRouter();
 	const params = new URLSearchParams(searchParams);
 	const [filtersApplied, setFiltersApplied] = useState(false);
-	const [resetFilters, setResetFilters] = useState(false); // New state for resetting filters
+	const [resetFilters, setResetFilters] = useState(false);
 
 	const handleSearch = useDebouncedCallback((term: string) => {
 		if (term) {
@@ -64,7 +64,7 @@ export default function FilterComponent() {
 			params.delete(key);
 		});
 		replace(`${pathname}`);
-		setResetFilters((prev) => !prev); // Toggle the reset state to trigger reset in FilterItem components
+		setResetFilters((prev) => !prev);
 	};
 
 	useEffect(() => {

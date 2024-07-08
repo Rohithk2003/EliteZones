@@ -59,7 +59,10 @@ const Apartment_list = () => {
 		isLoading: boolean;
 		isValidating: boolean;
 		mutate: () => void;
-	} = useSWR(buildQuery, fetcher);
+	} = useSWR(buildQuery, fetcher, {
+		revalidateOnFocus: false,
+		revalidateOnReconnect: true,
+	});
 
 	const goToNextPage = () => {
 		if (currentPageNumber <= lastPage) {

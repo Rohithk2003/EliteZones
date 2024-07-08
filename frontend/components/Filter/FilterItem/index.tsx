@@ -33,7 +33,6 @@ export default function FilterItem({
 
 	const [showDropDown, setShowDropDown] = useState(false);
 
-	// Reset the selected value when the reset prop changes
 	useEffect(() => {
 		setValue(filter.name);
 	}, [reset]);

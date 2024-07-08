@@ -26,7 +26,10 @@ export default function Apartment({ params }: { params: { id: string } }) {
 		isValidating: boolean;
 		mutate: any;
 		isLoading: boolean;
-	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {});
+	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {
+		revalidateOnFocus: false,
+		revalidateOnReconnect: true,
+	});
 	if (isLoading) {
 		return (
 			<div className="flex flex-col justify-center items-center w-full h-screen ">
