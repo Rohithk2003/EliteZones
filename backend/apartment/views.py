@@ -38,8 +38,8 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
     def get_queryset(self):
             queryset = Apartment.objects.all()
             search = self.request.query_params.get('search', None)
-            print(search)
             bed = self.request.query_params.get('bed', None)
+            city = self.request.query_params.get('city', None)
             cost_min = self.request.query_params.get('cost_min', None)
             cost_max = self.request.query_params.get('cost_max', None)
             if search:
@@ -55,6 +55,8 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
                         queryset = queryset.filter(cost__gte=cost_min)
             if cost_max:
                 queryset = queryset.filter(cost__lte=cost_max)
+            if city:
+                queryset = queryset.filter(city=city)
             return queryset
     def get_paginated_response(self, data, paginator, page):
         return response.Response({

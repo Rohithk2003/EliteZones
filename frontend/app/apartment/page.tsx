@@ -46,6 +46,9 @@ const Apartment_list = () => {
 		if (searchParams.get("cost_max")) {
 			query += `&cost_max=${searchParams.get("cost_max")}`;
 		}
+		if (searchParams.get("city")) {
+			query += `&city=${searchParams.get("city")}`;
+		}
 		return query;
 	};
 
