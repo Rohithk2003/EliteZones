@@ -89,7 +89,12 @@ export const authOptions: NextAuthOptions = {
 			if (Date.now() < token.exp * 100) {
 				return token;
 			}
-			return (await refreshAccessToken(token)) as JWT;
+			const result = (await refreshAccessToken(token)) as JWT;
+			if (result.error) {
+				throw Error("SessionExpiredError");
+			} else {
+				return result;
+			}
 		},
 		async session({ session, token }) {
 			session.access = token.access;

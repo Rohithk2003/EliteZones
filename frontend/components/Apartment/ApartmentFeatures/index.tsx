@@ -125,20 +125,22 @@ function ApartmentFeatures({
 				</div>
 			</div>
 			<div className={"flex flex-row gap-1 justify-center w-full "}>
-				<button
+				<a
+					href={"/contact-us"}
 					className={
-						"w-1/2 p-2 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
+						"w-1/2 p-2 hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
 					}
 				>
 					Contact
-				</button>
-				<button
+				</a>
+				<a
+					href={"/schedule-visit"}
 					className={
-						"w-1/2 p-2 rounded-sm font-source bg-main border border-main  hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
+						"w-1/2 p-2 rounded-sm hover:bg-orange-600 font-source bg-main border border-main  hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
 					}
 				>
 					Schedule Visit
-				</button>
+				</a>
 			</div>
 		</div>
 	);
