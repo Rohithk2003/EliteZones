@@ -11,7 +11,7 @@ export default function Contact() {
 						</h1>
 						<p className="text-muted-foreground mb-8">
 							Have a question or want to schedule a showing? Fill out the form
-							below and we'll get back to you as soon as possible.
+							below and we&apos;ll get back to you as soon as possible.
 						</p>
 						<form className="space-y-4">
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">

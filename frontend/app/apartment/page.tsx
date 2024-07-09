@@ -12,6 +12,7 @@ import { NoDataFound } from "@/components/component/no-data-found";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
+import CheckLoggedIn from "@/lib/handlers";
 
 interface apartmentQueryResults {
 	count: number;
@@ -22,6 +23,7 @@ interface apartmentQueryResults {
 }
 
 const Apartment_list = () => {
+	CheckLoggedIn();
 	const [filteredData, setFilteredData] = useState<apartment[] | null>(null);
 	const searchParams = useSearchParams();
 	const [currentPageNumber, setCurrentPageNumber] = useState(1);

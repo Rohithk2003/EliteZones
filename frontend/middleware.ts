@@ -5,15 +5,6 @@ import { NextResponse } from "next/server";
 export default withAuth(async function middleware(req) {
 	const token = await getToken({ req });
 	const isAuthenticated = !!token;
-	if (
-		req.nextUrl.pathname.startsWith("/auth/login") ||
-		req.nextUrl.pathname.startsWith("/auth/register") ||
-		req.nextUrl.pathname.startsWith("/logout")
-	) {
-		if (isAuthenticated) {
-			return NextResponse.redirect(new URL("/apartment", req.url));
-		}
-	}
 
 	if (req.nextUrl.pathname.includes("/apartment")) {
 		if (!isAuthenticated) {
@@ -22,5 +13,5 @@ export default withAuth(async function middleware(req) {
 	}
 });
 export const config = {
-	matcher: ["/apartment", "/auth/register", "/logout"],
+	matcher: ["/apartment"],
 };

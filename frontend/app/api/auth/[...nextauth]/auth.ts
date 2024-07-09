@@ -3,17 +3,16 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import api from "@/app/api";
 import { jwtDecode } from "jwt-decode";
 import type { DecodedJWT, JWT, RefreshedToken, Token } from "next-auth/jwt";
+import { backendUrl } from "@/constants/urls";
+import { signOut } from "next-auth/react";
 
 async function refreshAccessToken(token: JWT): Promise<JWT | null> {
 	try {
-		const res = await fetch(
-			`${process.env.DJANGO_AUTH_BASE_URL}/api/token/refresh/`,
-			{
-				method: "POST",
-				body: JSON.stringify({ refresh: token.refresh }),
-				headers: { "Content-Type": "application/json" },
-			}
-		);
+		const res = await fetch(`${backendUrl}/api/token/refresh/`, {
+			method: "POST",
+			body: JSON.stringify({ refresh: token.refresh }),
+			headers: { "Content-Type": "application/json" },
+		});
 		const refreshedToken: RefreshedToken = await res.json();
 
 		if (res.status !== 200) throw refreshedToken;
@@ -26,6 +25,7 @@ async function refreshAccessToken(token: JWT): Promise<JWT | null> {
 			exp,
 		};
 	} catch (error) {
+		await signOut();
 		return {
 			...token,
 			error: "RefreshAccessTokenError",

@@ -81,7 +81,7 @@ export default function ApartmentListing({
 							No results found
 						</h1>
 						<p className="mt-4 text-muted-foreground">
-							Sorry, we couldn't find any results for your search -{" "}
+							Sorry, we couldn&apos;t find any results for your search -{" "}
 							{`  "${searchParams.get("search")}"`}. Please try refining your
 							search.
 						</p>
