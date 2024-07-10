@@ -24,18 +24,21 @@ export default function ApartmentListing({
 	const searchParams = useSearchParams();
 	return (
 		<div
-			className={`flex flex-col justify-center items-center ${source.className}`}
+			className={`flex flex-col min-h-screen ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"} ${source.className}`}
 		>
-			<div className="flex flex-row justify-center items-center w-full flex-wrap gap-8">
-				{apartments.map((apartment, index) => {
-					if (index <= page)
-						return (
-							<ApartmentCard
-								props={apartment}
-								key={index}
-							/>
-						);
-				})}
+			<div
+				className={`flex flex-row ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full flex-wrap gap-8`}
+			>
+				{apartments &&
+					apartments.map((apartment, index) => {
+						if (index <= page)
+							return (
+								<ApartmentCard
+									props={apartment}
+									key={index}
+								/>
+							);
+					})}
 			</div>
 			{apartments && apartments.length == 0 && (
 				// <div

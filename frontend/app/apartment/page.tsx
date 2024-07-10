@@ -23,7 +23,6 @@ interface apartmentQueryResults {
 }
 
 const Apartment_list = () => {
-	CheckLoggedIn();
 	const [filteredData, setFilteredData] = useState<apartment[] | null>(null);
 	const searchParams = useSearchParams();
 	const [currentPageNumber, setCurrentPageNumber] = useState(1);

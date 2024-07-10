@@ -45,14 +45,12 @@ export const registerUser = async (props: registerProps) => {
 				email: props.email,
 				password: props.password,
 				username: props.username,
-				confirmPassword: props.confirmPassword,
 			}),
 		});
 		const signUpResponse: {
 			details: string;
 		} = await res.json();
 		if (signUpResponse?.details.toLowerCase() === "success") {
-            
 			return {
 				status: "success",
 				message:

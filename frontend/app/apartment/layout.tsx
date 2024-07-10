@@ -4,6 +4,7 @@ import AuthProvider from "@/app/context/AuthProvider";
 import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FilterComponent from "@/components/Filter/FilterComponent";
+import CheckLoggedIn from "@/lib/handlers";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,6 +18,7 @@ export default function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
+	CheckLoggedIn();
 	return (
 		<>
 			<FilterComponent />

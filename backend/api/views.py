@@ -5,14 +5,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework import response
 from django.contrib.auth.models import Group
 
-
-# Create your views here.
-
-
 class ExampleTokenObtainPairView(TokenObtainPairView):
-    # Replace the serializer with your custom
     serializer_class = ExampleTokenObtainPairSerializer
-
 
 class RegisterView(CreateAPIView):
     serializer_class = UserSerializer
