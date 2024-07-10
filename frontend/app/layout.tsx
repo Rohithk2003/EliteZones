@@ -9,8 +9,16 @@ import Footer from "@/components/Footer/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-	title: "Elite Zones",
-	description: "Website for apartments",
+	title: "Houses , plots, villas and flats for sale in bangalore",
+	description: "- Discover properties for sale in Bangalore - houses, plots, villas, and flats. Find your dream home with our extensive listings today!",
+	openGraph:{
+		title: "Houses , plots, villas and flats for sale in bangalore",
+		description: "- Discover properties for sale in Bangalore - houses, plots, villas, and flats",
+		// url: "https://www.bangaloreproperties.com", Add this url after deploying the website,
+		type: "website",
+		locale:"en_IN",
+		siteName:"Elite-Zones",
+	}
 };
 
 export default function RootLayout({
