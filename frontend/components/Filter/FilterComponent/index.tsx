@@ -127,7 +127,7 @@ export default function FilterComponent() {
 				Map
 			</div>
 			<div
-				className={`z-50 top-[15%] left-0 max-w-96 pt-10 px-2 min-h-44 font-inter border-0! fixed shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-100%]"} transition-all ease-in-out duration-500`}
+				className={`z-50 top-[15%] left-0 max-w-96 pt-10 px-2 min-h-44 font-inter border-0! fixed shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-130%]"} transition-all ease-in-out duration-500`}
 			>
 				<SidebarFilters />
 			</div>
