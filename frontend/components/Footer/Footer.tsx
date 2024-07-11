@@ -38,7 +38,7 @@ export default function Footer() {
 								<Image
 									className={styles.footer_logo}
 									src={footer_logo}
-									alt="logo1"
+									alt="elite-zones footer_logo | - House,plots,villas and flats for sale in bangalore "
 								/>
 							</div>
 							<div

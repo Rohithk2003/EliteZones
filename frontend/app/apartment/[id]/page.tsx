@@ -14,6 +14,10 @@ import Spinner from "@/components/Loaders";
 import { NoDataFound } from "@/components/component/no-data-found";
 import CheckLoggedIn from "@/lib/handlers";
 
+
+
+
+
 export default function Apartment({ params }: { params: { id: string } }) {
 	CheckLoggedIn();
 	const {

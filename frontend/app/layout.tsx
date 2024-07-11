@@ -9,7 +9,12 @@ import Footer from "@/components/Footer/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-	title: "Houses , plots, villas and flats for sale in bangalore",
+	// metadataBase: new URL(""),//add the link after deploying the website
+	// title: "Houses , plots, villas and flats for sale in bangalore",
+	title:{
+		default:"Houses , plots, villas and flats for sale in bangalore",
+		template: '%s | Houses , plots, villas and flats for sale in bangalore'
+	},
 	description: "- Discover properties for sale in Bangalore - houses, plots, villas, and flats. Find your dream home with our extensive listings today!",
 	openGraph:{
 		title: "Houses , plots, villas and flats for sale in bangalore",
