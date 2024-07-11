@@ -83,7 +83,7 @@ export default function Register() {
 		alertHandler: setShowAlert,
 	});
 	return (
-		<section className="">
+		<section className="min-h-[120vh]">
 			<div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
 				<Link href="/">
 					<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
