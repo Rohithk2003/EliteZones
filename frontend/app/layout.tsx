@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 	openGraph:{
 		title: "Houses , plots, villas and flats for sale in bangalore",
 		description: "- Discover properties for sale in Bangalore - houses, plots, villas, and flats",
-		// url: "https://www.bangaloreproperties.com", Add this url after deploying the website,
+		url: " https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app/ ", 
 		type: "website",
 		locale:"en_IN",
 		siteName:"Elite-Zones",
