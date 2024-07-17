@@ -59,6 +59,7 @@ export const authOptions: NextAuthOptions = {
 					email,
 					user_id,
 					exp,
+					credits,
 					gender,
 					is_payment_completed,
 				}: DecodedJWT = jwtDecode(token.access);
@@ -70,6 +71,7 @@ export const authOptions: NextAuthOptions = {
 						email,
 						user_id,
 						gender,
+						credits,
 						is_payment_completed,
 					},
 				} as User;
@@ -82,11 +84,15 @@ export const authOptions: NextAuthOptions = {
 				? Promise.resolve(url)
 				: Promise.resolve(baseUrl);
 		},
-		async jwt({ token, user, account }) {
+		async jwt({ token, user, trigger, account, session }) {
+			if (trigger === "update" && session) {
+				if (typeof session.credits === "number")
+					token.user.credits = session.credits;
+			}
 			if (user && account) {
 				return user as JWT;
 			}
-			if (Date.now() < token.exp * 100) {
+			if (Date.now() > token.exp * 100) {
 				return token;
 			}
 			const result = (await refreshAccessToken(token)) as JWT;

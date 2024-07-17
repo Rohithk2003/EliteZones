@@ -1,6 +1,7 @@
 import { getToken } from "next-auth/jwt";
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
+import { plans } from "./constants/urls";
 
 export default withAuth(async function middleware(req) {
 	const token = await getToken({ req });
@@ -9,6 +10,10 @@ export default withAuth(async function middleware(req) {
 	if (req.nextUrl.pathname.includes("/apartment")) {
 		if (!isAuthenticated) {
 			return NextResponse.redirect(new URL("/auth/login", req.url));
+		} else {
+			if (token.user.credits === 0) {
+				return NextResponse.redirect(new URL("/plans", req.url));
+			}
 		}
 	}
 });

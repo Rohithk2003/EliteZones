@@ -6,6 +6,7 @@ export interface CommonUser {
 	email: string;
 	user_id: string;
 	gender: string;
+	credits: number;
 	exp: number;
 	is_payment_completed: boolean;
 }

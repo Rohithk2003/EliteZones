@@ -1,6 +1,19 @@
+import { getServerSession } from "next-auth";
 import React from "react";
+import { authOptions } from "../api/auth/[...nextauth]/auth";
+import { redirect } from "next/navigation";
 
-export default function Contact() {
+export default async function Contact() {
+	const session = await getServerSession(authOptions);
+	if (!session) {
+		redirect("/auth/login");
+	} else {
+		if (session.user.credits <= 0) {
+			redirect(
+				"/plans?reason=You have no credits in your account.Please buy a plan"
+			);
+		}
+	}
 	return (
 		<div className="flex justify-center items-center w-full h-screen">
 			<div className="w-full max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
@@ -60,9 +73,9 @@ export default function Contact() {
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
+									strokeWidth="2"
+									strokeLinecap="round"
+									strokeLinejoin="round"
 									className="h-6 w-6 text-main
 "
 								>
@@ -81,9 +94,9 @@ export default function Contact() {
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
+									strokeWidth="2"
+									strokeLinecap="round"
+									strokeLinejoin="round"
 									className="h-6 w-6 text-main
 "
 								>

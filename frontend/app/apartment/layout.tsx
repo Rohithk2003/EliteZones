@@ -5,7 +5,8 @@ import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FilterComponent from "@/components/Filter/FilterComponent";
 import CheckLoggedIn from "@/lib/handlers";
-
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {

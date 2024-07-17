@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { RxAvatar } from "react-icons/rx";
 import { Ellipse_12 } from "@/components/Navigation/Icons/Profile";
-
+import { PiCoin } from "react-icons/pi";
 export default function ProfileComponent({
 	session,
 }: {
@@ -20,12 +20,13 @@ export default function ProfileComponent({
 							let el = document.getElementsByClassName("dropdown")[0];
 							if (el.classList.contains("opacity-0") && showDropDown) {
 								el.classList.remove("opacity-0");
+								el.classList.remove("z-[-100]");
 								el.classList.add("opacity-1");
 							} else {
 								setShowDropDown(!showDropDown);
 							}
 						}}
-						className={`flex flex-row justify-end items-center gap-5  transition-all ease-in-out duration-700`}
+						className={`flex font-sans flex-row justify-end items-center gap-5  transition-all ease-in-out duration-700`}
 					>
 						<span
 							className={`inline-flex items-center justify-center rounded-md  size-10 text-sm font-semibold leading-none 0  transition-all ease-in-out duration-700`}
@@ -62,7 +63,7 @@ export default function ProfileComponent({
 						<Link href={"/auth/login"}>
 							<div
 								className={
-									" hover:bg-black  text-black border transition-all duration-300 ease-in-out  hover:text-white border-gray-500 text-sm font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+									" hover:bg-black  text-black border transition-all duration-300 ease-in-out  hover:text-white border-gray-500 text-sm font-sans rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
 								}
 							>
 								Login
@@ -71,7 +72,7 @@ export default function ProfileComponent({
 						<Link href={"/auth/register"}>
 							<button
 								className={
-									" text-black border transition-all duration-300 ease-in-out border-gray-500  hover:bg-black hover:text-white font-inter rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+									" text-black border transition-all duration-300 ease-in-out border-gray-500  hover:bg-black hover:text-white font-sans rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
 								}
 							>
 								Register
@@ -81,10 +82,16 @@ export default function ProfileComponent({
 				)}
 			</div>
 			<div
-				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border absolute z-[1000] ${showDropDown ? "opacity-1" : "opacity-0 z-[-100]"}`}
+				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border  z-[1000] ${showDropDown ? "opacity-1 absolute" : "opacity-0 z-[-100] hidden"}`}
 			>
-				<div className="p-3.5 border-b flex flex-col gap-1.5">
-					<div className="">{session?.user.username}</div>
+				<div className="p-3.5 border-b font-sans flex flex-col gap-1.5">
+					<div className="flex flex-row justify-between items-center">
+						<p>{session?.user.username}</p>
+						<div className="font-mono text-md items-center justify-center flex-row gap-1 flex">
+							<PiCoin />
+							{session?.user.credits.toString()}
+						</div>
+					</div>
 					<div className="text-sm text-gray-500">{session?.user.email}</div>
 					<div className="text-sm text-gray-500">
 						{session?.user.is_payment_completed ? "Pro user" : "Basic user"}
