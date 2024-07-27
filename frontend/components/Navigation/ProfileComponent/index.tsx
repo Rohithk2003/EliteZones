@@ -31,10 +31,6 @@ export default function ProfileComponent({
 						<span
 							className={`inline-flex items-center justify-center rounded-md  size-10 text-sm font-semibold leading-none 0  transition-all ease-in-out duration-700`}
 						>
-							{/* <Ellipse_12
-								size={0}
-								className={`${showDropDown ? "rotate-180	" : "rotate-180	"} w-5 h-5 transition-all ease-in-out duration-700`}
-							/> */}
 							<div
 								tabIndex={0}
 								role="button"
@@ -82,14 +78,14 @@ export default function ProfileComponent({
 				)}
 			</div>
 			<div
-				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl w-64 h-max border  z-[1000] ${showDropDown ? "opacity-1 absolute" : "opacity-0 z-[-100] hidden"}`}
+				className={`dropdown top-10 right-0 bg-white transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl min-w-64 h-max border  z-[1000] ${showDropDown ? "opacity-1 absolute" : "opacity-0 z-[-100] hidden"}`}
 			>
 				<div className="p-3.5 border-b font-sans flex flex-col gap-1.5">
 					<div className="flex flex-row justify-between items-center">
 						<p>{session?.user.username}</p>
 						<div className="font-mono text-md items-center justify-center flex-row gap-1 flex">
 							<PiCoin />
-							{session?.user.credits.toString()}
+							{session?.user.credits}
 						</div>
 					</div>
 					<div className="text-sm text-gray-500">{session?.user.email}</div>
@@ -98,9 +94,6 @@ export default function ProfileComponent({
 					</div>
 				</div>
 				<ul className="p-2">
-					<li className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3">
-						Settings
-					</li>
 					<Link
 						href={"/logout"}
 						className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"

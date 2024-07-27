@@ -10,20 +10,20 @@ import "react-toastify/dist/ReactToastify.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-	title: "Apartments",
-	description: "List of apartments,villas, flats, plots available in Bangalore",
+  title: "Apartments",
+  description: "List of apartments,villas, flats, plots available in Bangalore",
 };
 
 export default function RootLayout({
-	children,
+  children,
 }: Readonly<{
-	children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-	CheckLoggedIn();
-	return (
-		<>
-			<FilterComponent />
-			{children}
-		</>
-	);
+  CheckLoggedIn().then((r) => {});
+  return (
+    <>
+      <FilterComponent />
+      {children}
+    </>
+  );
 }

@@ -37,7 +37,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${inter.className} ${GeistMono.variable} ${GeistSans.variable}`}
+				className={`${inter.className} ${GeistMono.variable} ${GeistSans.variable} relative`}
 			>
 				<AuthProvider>
 					<Navbar />

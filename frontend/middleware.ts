@@ -10,7 +10,10 @@ export default withAuth(async function middleware(req) {
 	if (req.nextUrl.pathname.includes("/apartment")) {
 		if (!isAuthenticated) {
 			return NextResponse.redirect(new URL("/auth/login", req.url));
-		} else {
+		}
+	}
+	if (req.nextUrl.pathname.includes("/contact-us")) {
+		if (isAuthenticated) {
 			if (token.user.credits === 0) {
 				return NextResponse.redirect(new URL("/plans", req.url));
 			}
@@ -18,5 +21,5 @@ export default withAuth(async function middleware(req) {
 	}
 });
 export const config = {
-	matcher: ["/apartment"],
+	matcher: ["/apartment", "/contact-us"],
 };

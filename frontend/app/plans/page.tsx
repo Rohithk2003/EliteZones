@@ -1,4 +1,5 @@
 "use client";
+import PopupModel from "@/components/Model";
 import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
 import React, { useEffect } from "react";
@@ -6,11 +7,26 @@ import { Bounce, toast, ToastContainer } from "react-toastify";
 
 export default function PaymentInterface() {
 	const params = useSearchParams();
-	useEffect(() => {
-		alert(params.get("reason"));
-	}, []);
+	const [title, setTitle] = React.useState(
+		params.get("reason") !== null ? "Info" : "Info"
+	);
+	const [message, setMessage] = React.useState(
+		params.get("reason")
+			? params.get("reason")
+			: "You dont have enough credits use contact feature"
+	);
+	const [showModel, setShowModel] = React.useState(true);
+
 	return (
 		<>
+			<PopupModel
+				showModel={showModel}
+				setShowModel={setShowModel}
+				confirmAction={() => {}}
+				cancelAction={() => {}}
+				title={title}
+				message={message ? message : ""}
+			/>
 			<div className="w-full min-h-screen flex justify-center gap-20 items-center">
 				<section className="">
 					<div className="container grid gap-12 px-4 md:px-6">
