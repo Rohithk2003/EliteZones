@@ -11,6 +11,7 @@ export default function ProfileComponent({
 	session: Session | null;
 }) {
 	const [showDropDown, setShowDropDown] = useState(false);
+	console.log(session);
 	return (
 		<div className="relative">
 			<div className={""}>
@@ -90,7 +91,11 @@ export default function ProfileComponent({
 					</div>
 					<div className="text-sm text-gray-500">{session?.user.email}</div>
 					<div className="text-sm text-gray-500">
-						{session?.user.is_payment_completed ? "Pro user" : "Basic user"}
+						{session?.user.is_admin
+							? "Admin"
+							: session?.user.is_payment_completed
+								? "Pro user"
+								: "Basic user"}
 					</div>
 				</div>
 				<ul className="p-2">

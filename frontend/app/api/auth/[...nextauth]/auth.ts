@@ -60,9 +60,11 @@ export const authOptions: NextAuthOptions = {
 					user_id,
 					exp,
 					credits,
+					is_admin,
 					gender,
 					is_payment_completed,
 				}: DecodedJWT = jwtDecode(token.access);
+				console.log(jwtDecode(token.access));
 				return {
 					...token,
 					exp,
@@ -71,6 +73,7 @@ export const authOptions: NextAuthOptions = {
 						email,
 						user_id,
 						gender,
+						is_admin,
 						credits,
 						is_payment_completed,
 					},
