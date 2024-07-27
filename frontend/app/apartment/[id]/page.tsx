@@ -65,7 +65,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 				{isEditMode ? "Save" : "Edit"}
 			</button>
 			<ApartmentDetails
-				{...data}
+				details={data}
 				isEditMode={isEditMode}
 			/>
 			<div
