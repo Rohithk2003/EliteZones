@@ -92,7 +92,7 @@ export const authOptions: NextAuthOptions = {
 			if (user && account) {
 				return user as JWT;
 			}
-			if (Date.now() > token.exp * 100) {
+			if (Date.now() < token.exp * 100) {
 				return token;
 			}
 			const result = (await refreshAccessToken(token)) as JWT;

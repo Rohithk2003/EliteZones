@@ -1,19 +1,41 @@
-import { getServerSession } from "next-auth";
-import React from "react";
+"use client";
+import React, { FormEvent } from "react";
 import { authOptions } from "../api/auth/[...nextauth]/auth";
-import { redirect } from "next/navigation";
+import { redirect, useSearchParams } from "next/navigation";
+import { SendContactRequest } from "@/actions/contact";
+import { useSession } from "next-auth/react";
+import LoadingButton from "@/components/LoadingButton";
 
-export default async function Contact() {
-	const session = await getServerSession(authOptions);
-	if (!session) {
-		redirect("/auth/login");
-	} else {
-		if (session.user.credits <= 0) {
-			redirect(
-				"/plans?reason=You have no credits in your account.Please buy a plan"
-			);
+export default function Contact() {
+	const { data: session } = useSession();
+	const [name, setName] = React.useState("");
+	const [email, setEmail] = React.useState("");
+	const [phone, setPhone] = React.useState("");
+	const [message, setMessage] = React.useState("");
+	const params = useSearchParams();
+	const [loading, setLoading] = React.useState(false);
+	const handleSubmit = async (e: FormEvent) => {
+		e.preventDefault();
+		const apartment_id = params.get("id");
+		if (session && apartment_id) {
+			const formdata = new FormData();
+			formdata.append("name", name);
+			formdata.append("email", email);
+			formdata.append("phone", phone);
+			formdata.append("message", message);
+			formdata.append("user_id", session?.user.user_id);
+			formdata.append("apartment_id", apartment_id);
+			setLoading(true);
+			const response = await SendContactRequest(formdata, session.access);
+			if (response.status === "success") {
+				window.location.href = "/apartment/" + apartment_id;
+			} else {
+				alert(response.message);
+			}
+			setLoading(false);
 		}
-	}
+	};
+
 	return (
 		<div className="flex justify-center items-center w-full h-screen">
 			<div className="w-full max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
@@ -26,16 +48,41 @@ export default async function Contact() {
 							Have a question or want to schedule a showing? Fill out the form
 							below and we&apos;ll get back to you as soon as possible.
 						</p>
-						<form className="space-y-4">
+						<form
+							onSubmit={(e) => {
+								handleSubmit(e);
+							}}
+							className="space-y-4"
+						>
+							{" "}
+							<input
+								type="user_id"
+								name="user_id"
+								value={session?.user.user_id}
+								hidden
+							/>
+							<input
+								type="text"
+								name="apartment_id"
+								// value={}
+								hidden
+							/>
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="name"
+									required
+									value={name}
+									onChange={(e) => setName(e.target.value)}
 									placeholder="Name"
 								/>
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="email"
+									required
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+									name="email"
 									placeholder="Email"
 									type="email"
 								/>
@@ -43,21 +90,36 @@ export default async function Contact() {
 							<input
 								className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 								id="phone"
+								name="phone"
+								required
+								value={phone}
+								onChange={(e) => setPhone(e.target.value)}
 								placeholder="Phone Number"
 								type="tel"
 							/>
 							<textarea
 								className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 								id="message"
+								name="message"
+								required
 								rows={5}
+								value={message}
+								onChange={(e) => setMessage(e.target.value)}
 								placeholder="Message"
 							></textarea>
-							<button
-								className="inline-flex text-white hover:bg-main/80 bg-main items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50  text-main-foreground  h-10 px-4 py-2 w-full"
-								type="submit"
-							>
-								Submit
-							</button>
+							{loading ? (
+								<LoadingButton
+									text={"Submitting"}
+									className="inline-flex text-white hover:bg-main/80 bg-main items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50  text-main-foreground  h-10 px-4 py-2 w-full"
+								/>
+							) : (
+								<button
+									className="inline-flex text-white hover:bg-main/80 bg-main items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50  text-main-foreground  h-10 px-4 py-2 w-full"
+									type="submit"
+								>
+									Submit
+								</button>
+							)}
 						</form>
 					</div>
 					<div className="bg-muted rounded-lg p-6 md:p-8 lg:p-10">

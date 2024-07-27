@@ -67,3 +67,9 @@ class ApartmentSerializer(serializers.ModelSerializer):
     def get_amenities(self, obj):
         amenities = obj.amenities.all()
         return list(amenity.amnety for amenity in amenities)
+
+class AppointmentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Appointment
+        fields = "__all__"
+        

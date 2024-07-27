@@ -66,6 +66,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 						apartment_name={data.name}
 						apartment_location={data.location}
 						apartment_cost={data.cost}
+						apartment_id={data.id.toString()}
 					/>
 				</div>
 				<div

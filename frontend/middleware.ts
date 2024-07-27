@@ -17,6 +17,8 @@ export default withAuth(async function middleware(req) {
 			if (token.user.credits === 0) {
 				return NextResponse.redirect(new URL("/plans", req.url));
 			}
+		} else {
+			return NextResponse.redirect(new URL("/auth/login", req.url));
 		}
 	}
 });
