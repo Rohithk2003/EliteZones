@@ -83,7 +83,7 @@ class ApartmentTrendingListView(generics.ListAPIView):
 
 class AppointmentListCreateView(generics.ListCreateAPIView):
     serializer_class=AppointmentSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.AllowAny]
     queryset = Appointment.objects.all()
     def perform_create(self, serializer):
         serializer.save(user_id=self.request.user)

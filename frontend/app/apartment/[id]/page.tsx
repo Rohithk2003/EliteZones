@@ -18,11 +18,14 @@ import { useState } from "react";
 
 
 export default function Apartment({ params }: { params: { id: string } }) {
+<<<<<<< HEAD
 	const [isEditMode, setIsEditMode] = useState(false);
   const handleEditClick = () => {
     setIsEditMode(!isEditMode);
   };
 	CheckLoggedIn();
+=======
+>>>>>>> da80fd2c5cf287951291ac1b1991c72953880081
 	const {
 		data,
 		mutate,

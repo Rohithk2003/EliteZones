@@ -11,7 +11,7 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 			href={`/apartment/${props.id.toString()}`}
 			className="max-w-screen-2xl lg:max-w-xl  w-full"
 		>
-			<div className="rounded-xl overflow-hidden w-full hover:scale-105 transition-all ease-in-out duration-300 h-56 shadow-md font-inter border grid grid-cols-2 place-items-center">
+			<div className="rounded-xl overflow-hidden w-full  h-56 shadow-md font-inter border grid grid-cols-2 place-items-center">
 				<div className="h-full w-full object-contain object-center">
 					<Image
 						src={props.image ? props.image : "/Apartment/card.png"}
