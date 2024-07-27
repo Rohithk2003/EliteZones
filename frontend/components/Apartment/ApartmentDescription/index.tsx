@@ -15,6 +15,7 @@ const sourceLight = Source_Sans_3({
 export default function ApartmentDescription({
 	description,
 }: {
+	isEditMode: boolean;
 	description: string;
 }) {
 	const [showViewMore, setShowViewMore] = React.useState(false);

@@ -1,5 +1,7 @@
+"use client";
 import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
+import React from "react";
 import { FC } from "react";
 
 const source = Source_Sans_3({
@@ -26,51 +28,79 @@ function formatIndianNumber(number: number | null) {
 interface ApartmentDetailsProps {
 	details: apartment;
 	isEditMode: boolean;
-  }
-  const ApartmentDetails: FC<ApartmentDetailsProps> = ({ details, isEditMode }) => {
-	const data = [
+}
+const ApartmentDetails: FC<ApartmentDetailsProps> = ({
+	details,
+	isEditMode,
+}) => {
+	const [inside, setInside] = React.useState(details.inside);
+	const [deposit, setDeposit] = React.useState(
+		details.deposit?.toString() ? details.deposit.toString() : ""
+	);
+	const [square_feet, setSquareFeet] = React.useState(
+		details.square_feet.toString()
+	);
+	const [per_month, setPerMonth] = React.useState(
+		details.per_month?.toString() ? details.per_month.toString() : ""
+	);
+
+	const data: {
+		text: string | null | undefined;
+		type: string;
+		value: string;
+		setValue: (value: string) => void;
+	}[] = [
 		{
 			text: details.inside,
 			type: "inside",
+			value: inside ? inside : "",
+			setValue: setInside,
 		},
 		{
-			text:  formatIndianNumber(details.deposit),
+			text: formatIndianNumber(details.deposit)?.toString(),
 			type: "Deposit",
+			value: deposit,
+			setValue: setDeposit,
 		},
 		{
-			text: formatIndianNumber(details.square_feet),
+			text: formatIndianNumber(details.square_feet)?.toString(),
 			type: "Sq.Ft",
+			value: square_feet,
+			setValue: setSquareFeet,
 		},
 		{
-			text: formatIndianNumber(details.per_month) + "/M",
+			text: formatIndianNumber(details.per_month)?.toString() + "/M",
 			type: "Non-negotiable",
+			value: per_month,
+			setValue: setPerMonth,
 		},
 	];
 	return (
 		<div className="w-full min-h-20 flex justify-center items-center lg:p-5 p-0">
-		<div className="bg-white lg:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
-		  {data &&
-			data.map((detail, index) => (
-			  <div
-				key={index}
-				className={`${index < data.length - 1 ? "border-r" : ""} ${index == 0 ? "lg:col-span-3 col-span-1" : "col-span-1"} ${source.className} w-full flex lg:p-3 lg:pt-2 items-center justify-center`}
-			  >
-				<div className="flex flex-col justify-center text-wrap whitespace-break-spaces items-center">
-				  {isEditMode ? (
-					<input
-					  type="text"
-					  value={detail.value}
-					  onChange={(e) => detail.setValue(e.target.value)}
-					  className="block w-full px-3 py-2 border rounded"
-					/>
-				  ) : (
-					<p>{detail.text}</p>
-				  )}
-				  <p className="text-gray-500">{detail.type}</p>
-				</div>
-			  </div>
-			))}
+			<div className="bg-white lg:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
+				{data &&
+					data.map((detail, index) => (
+						<div
+							key={index}
+							className={`${index < data.length - 1 ? "border-r" : ""} ${index == 0 ? "lg:col-span-3 col-span-1" : "col-span-1"} ${source.className} w-full flex lg:p-3 lg:pt-2 items-center justify-center`}
+						>
+							<div className="flex flex-col justify-center text-wrap whitespace-break-spaces items-center">
+								{isEditMode ? (
+									<input
+										type="text"
+										value={detail.value}
+										onChange={(e) => detail.setValue(e.target.value)}
+										className="block w-full px-3 py-2 border rounded"
+									/>
+								) : (
+									<p>{detail.text}</p>
+								)}
+								<p className="text-gray-500">{detail.type}</p>
+							</div>
+						</div>
+					))}
+			</div>
 		</div>
-	  </div>
 	);
-}
+};
+export default ApartmentDetails;

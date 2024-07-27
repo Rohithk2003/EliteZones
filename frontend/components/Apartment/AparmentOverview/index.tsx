@@ -12,6 +12,7 @@ const source = Source_Sans_3({
 export default function ApartmentOverview(props: {
 	props: ApartmentOverviewType;
 	bathroom: number;
+	isEditMode: boolean;
 }) {
 	return (
 		<div

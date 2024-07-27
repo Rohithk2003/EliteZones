@@ -15,17 +15,7 @@ import { NoDataFound } from "@/components/component/no-data-found";
 import CheckLoggedIn from "@/lib/handlers";
 import { useState } from "react";
 
-
-
 export default function Apartment({ params }: { params: { id: string } }) {
-<<<<<<< HEAD
-	const [isEditMode, setIsEditMode] = useState(false);
-  const handleEditClick = () => {
-    setIsEditMode(!isEditMode);
-  };
-	CheckLoggedIn();
-=======
->>>>>>> da80fd2c5cf287951291ac1b1991c72953880081
 	const {
 		data,
 		mutate,
@@ -61,22 +51,33 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	if (error) {
 		return <NoDataFound mutate={mutate} />;
 	}
+	const [isEditMode, setIsEditMode] = useState(false);
+	function handleEditClick(): void {
+		throw new Error("Function not implemented.");
+	}
+
 	return (
 		<div className={"min-h-screen"}>
 			<button
-					onClick={handleEditClick}
+				onClick={handleEditClick}
 				className="absolute top-15 right-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
 			>
-				{isEditMode ? 'Save' : 'Edit'}
+				{isEditMode ? "Save" : "Edit"}
 			</button>
-			<ApartmentDetails {...data} isEditMode={isEditMode}/>
+			<ApartmentDetails
+				{...data}
+				isEditMode={isEditMode}
+			/>
 			<div
 				className={" h-full flex justify-start flex-col xl:mx-44  items-center"}
 			>
 				<div
 					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
-					<ApartmentNearby {...data} isEditMode={isEditMode}/>
+					<ApartmentNearby
+						props={data}
+						isEditMode={isEditMode}
+					/>
 					<ApartmentFeatures
 						props={data.apartmentfeatures}
 						apartment_name={data.name}
@@ -102,11 +103,17 @@ export default function Apartment({ params }: { params: { id: string } }) {
 							isEditMode={isEditMode}
 						/>
 
-						<ApartmentDescription description={data.description} isEditMode={isEditMode}/>
-						<ApartmentAmenities amenities={data.amenities} isEditMode={isEditMode}/>
+						<ApartmentDescription
+							description={data.description}
+							isEditMode={isEditMode}
+						/>
+						<ApartmentAmenities
+							amenities={data.amenities}
+							isEditMode={isEditMode}
+						/>
 					</div>
 					<div className={"w-full"}>
-						<SimilarProperties isEditMode={isEditMode}/>
+						<SimilarProperties />
 					</div>
 				</div>
 			</div>

@@ -16,12 +16,14 @@ function ApartmentFeatures({
 	apartment_id,
 	apartment_name,
 	apartment_location,
+	isEditMode,
 	apartment_cost,
 }: {
 	props: apartmentFeaturesType;
 	apartment_id: string;
 	apartment_name: string;
 	apartment_location: string;
+	isEditMode: boolean;
 	apartment_cost: string;
 }) {
 	return (

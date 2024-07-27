@@ -13,7 +13,10 @@ const sourceLight = Source_Sans_3({
 	subsets: ["latin"],
 });
 
-export default function ApartmentAmenities(props: { amenities: string[] }) {
+export default function ApartmentAmenities(props: {
+	amenities: string[];
+	isEditMode: boolean;
+}) {
 	console.log(props);
 	return (
 		<div className={`w-full min-h-72 p-4 border shadow-xl bg-white `}>
