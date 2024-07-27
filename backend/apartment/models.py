@@ -73,3 +73,14 @@ class ApartmentOverview(models.Model):
     gated_security = models.CharField(max_length=500)  
     def __str__(self) -> str:
         return self.furnishing_status
+
+class Appointment(models.Model):
+    apartment_id = models.ForeignKey(to=Apartment, on_delete=models.CASCADE, related_name="appointment")
+    user_id = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="appointment")
+    name = models.CharField(max_length=300)
+    email = models.EmailField()
+    phone = models.CharField(max_length=300)
+    message = models.CharField(max_length=10000)
+        
+    def __str__(self) -> str:
+        return f"{self.apartment_id} : {self.user_id}"

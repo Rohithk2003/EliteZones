@@ -13,11 +13,13 @@ const source = Source_Sans_3({
 
 function ApartmentFeatures({
 	props,
+	apartment_id,
 	apartment_name,
 	apartment_location,
 	apartment_cost,
 }: {
 	props: apartmentFeaturesType;
+	apartment_id: string;
 	apartment_name: string;
 	apartment_location: string;
 	apartment_cost: string;
@@ -126,7 +128,7 @@ function ApartmentFeatures({
 			</div>
 			<div className={"flex flex-row gap-1 justify-center w-full "}>
 				<a
-					href={"/contact-us"}
+					href={"/contact-us?id=" + apartment_id}
 					className={
 						"w-1/2 p-2 hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
 					}

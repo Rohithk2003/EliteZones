@@ -80,3 +80,13 @@ class ApartmentTrendingListView(generics.ListAPIView):
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all().order_by("-date_posted")[:2]
+
+class AppointmentListCreateView(generics.ListCreateAPIView):
+    serializer_class=AppointmentSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = Appointment.objects.all()
+    def perform_create(self, serializer):
+        serializer.save(user_id=self.request.user)
+    def get_queryset(self):
+        user = self.request.user
+        return Appointment.objects.filter(user_id=user.id)
