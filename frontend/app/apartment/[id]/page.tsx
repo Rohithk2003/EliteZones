@@ -13,8 +13,15 @@ import { fetcher } from "@/constants/modules";
 import Spinner from "@/components/Loaders";
 import { NoDataFound } from "@/components/component/no-data-found";
 import CheckLoggedIn from "@/lib/handlers";
+import { useState } from "react";
+
+
 
 export default function Apartment({ params }: { params: { id: string } }) {
+	const [isEditMode, setIsEditMode] = useState(false);
+  const handleEditClick = () => {
+    setIsEditMode(!isEditMode);
+  };
 	CheckLoggedIn();
 	const {
 		data,
@@ -53,20 +60,27 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	}
 	return (
 		<div className={"min-h-screen"}>
-			<ApartmentDetails {...data} />
+			<button
+					onClick={handleEditClick}
+				className="absolute top-15 right-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
+			>
+				{isEditMode ? 'Save' : 'Edit'}
+			</button>
+			<ApartmentDetails {...data} isEditMode={isEditMode}/>
 			<div
 				className={" h-full flex justify-start flex-col xl:mx-44  items-center"}
 			>
 				<div
 					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
-					<ApartmentNearby {...data} />
+					<ApartmentNearby {...data} isEditMode={isEditMode}/>
 					<ApartmentFeatures
 						props={data.apartmentfeatures}
 						apartment_name={data.name}
 						apartment_location={data.location}
 						apartment_cost={data.cost}
 						apartment_id={data.id.toString()}
+						isEditMode={isEditMode}
 					/>
 				</div>
 				<div
@@ -82,13 +96,14 @@ export default function Apartment({ params }: { params: { id: string } }) {
 						<ApartmentOverview
 							bathroom={data.no_of_toilets}
 							props={data.apartmentoverview}
+							isEditMode={isEditMode}
 						/>
 
-						<ApartmentDescription description={data.description} />
-						<ApartmentAmenities amenities={data.amenities} />
+						<ApartmentDescription description={data.description} isEditMode={isEditMode}/>
+						<ApartmentAmenities amenities={data.amenities} isEditMode={isEditMode}/>
 					</div>
 					<div className={"w-full"}>
-						<SimilarProperties />
+						<SimilarProperties isEditMode={isEditMode}/>
 					</div>
 				</div>
 			</div>
