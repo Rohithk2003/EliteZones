@@ -16,6 +16,10 @@ import CheckLoggedIn from "@/lib/handlers";
 import { useState } from "react";
 
 export default function Apartment({ params }: { params: { id: string } }) {
+	const [isEditMode, setIsEditMode] = useState(false);
+	function handleEditClick(): void {
+		throw new Error("Function not implemented.");
+	}
 	const {
 		data,
 		mutate,
@@ -51,10 +55,7 @@ export default function Apartment({ params }: { params: { id: string } }) {
 	if (error) {
 		return <NoDataFound mutate={mutate} />;
 	}
-	const [isEditMode, setIsEditMode] = useState(false);
-	function handleEditClick(): void {
-		throw new Error("Function not implemented.");
-	}
+	
 
 	return (
 		<div className={"min-h-screen"}>
