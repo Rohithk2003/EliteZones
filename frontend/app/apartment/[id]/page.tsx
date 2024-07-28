@@ -1,4 +1,3 @@
-"use client";
 import ApartmentDetails from "@/components/Apartment/ApartmentDetails";
 import ApartmentNearby from "../../../components/Apartment/ApartmentNearby";
 import ApartmentFeatures from "@/components/Apartment/ApartmentFeatures";
@@ -8,67 +7,48 @@ import ApartmentDescription from "@/components/Apartment/ApartmentDescription";
 import ApartmentAmenities from "@/components/Apartment/ApartmentAmenities";
 import SimilarProperties from "@/components/Apartment/SimilarProperties";
 import { apartmentApi, backendUrl } from "@/constants/urls";
-import useSWR from "swr";
-import { fetcher } from "@/constants/modules";
-import Spinner from "@/components/Loaders";
-import { NoDataFound } from "@/components/component/no-data-found";
-import CheckLoggedIn from "@/lib/handlers";
-import { useState } from "react";
+import api from "@/app/api";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/app/api/auth/[...nextauth]/auth";
 
-export default function Apartment({ params }: { params: { id: string } }) {
+export default async function Apartment({
+	params,
+}: {
+	params: { id: string };
+}) {
 	const {
 		data,
-		mutate,
-		error,
-		isValidating,
-		isLoading,
 	}: {
 		data: ApartmentDataFetchType;
-		error: Error | undefined;
-		isValidating: boolean;
-		mutate: any;
-		isLoading: boolean;
-	} = useSWR(`${backendUrl}${apartmentApi}/${params.id}/`, fetcher, {
-		revalidateOnFocus: false,
-		revalidateOnReconnect: true,
-	});
-	if (isLoading) {
-		return (
-			<div className="flex flex-col justify-center items-center w-full h-screen ">
-				<Spinner />
-				Loading
-			</div>
-		);
+	} = await api.get(`${apartmentApi}/${params.id}/`);
+	console.log(data);
+	const session = await getServerSession(authOptions);
+	if (!session) {
+		redirect("/auth/login");
 	}
-	if (isValidating) {
-		return (
-			<div className="flex flex-col justify-center items-center w-full h-screen ">
-				<Spinner />
-				Refreshing
-			</div>
-		);
-	}
-	if (error) {
-		return <NoDataFound mutate={mutate} />;
-	}
-
 	return (
 		<div className={"min-h-screen"}>
-			<ApartmentDetails details={data} isEditMode={false} />
+			<ApartmentDetails
+				details={data}
+				isEditMode={false}
+				is_admin={session.user.is_admin}
+				apartment_id={data.id}
+			/>
 			<div
 				className={" h-full flex justify-start flex-col xl:mx-44  items-center"}
 			>
 				<div
 					className={`grid w-full xl:w-auto justify-center  lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
-					<ApartmentNearby props={data} isEditMode={false} />
+					<ApartmentNearby props={data} />
 					<ApartmentFeatures
 						props={data.apartmentfeatures}
 						apartment_name={data.name}
 						apartment_location={data.location}
 						apartment_cost={data.cost}
 						apartment_id={data.id.toString()}
-						isEditMode={false}
+						is_admin={session.user.is_admin}
 					/>
 				</div>
 				<div
@@ -84,14 +64,10 @@ export default function Apartment({ params }: { params: { id: string } }) {
 						<ApartmentOverview
 							bathroom={data.no_of_toilets}
 							props={data.apartmentoverview}
-							isEditMode={false}
 						/>
 
-						<ApartmentDescription
-							description={data.description}
-							isEditMode={false}
-						/>
-						<ApartmentAmenities amenities={data.amenities} isEditMode={false} />
+						<ApartmentDescription description={data.description} />
+						<ApartmentAmenities amenities={data.amenities} />
 					</div>
 					<div className={"w-full"}>
 						<SimilarProperties />
@@ -101,18 +77,6 @@ export default function Apartment({ params }: { params: { id: string } }) {
 		</div>
 	);
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 // "use client";//with edit button
 // import ApartmentDetails from "@/components/Apartment/ApartmentDetails";
@@ -171,7 +135,6 @@ export default function Apartment({ params }: { params: { id: string } }) {
 // 	if (error) {
 // 		return <NoDataFound mutate={mutate} />;
 // 	}
-	
 
 // 	return (
 // 		<div className={"min-h-screen"}>
@@ -237,7 +200,6 @@ export default function Apartment({ params }: { params: { id: string } }) {
 // 		</div>
 // 	);
 // }
-
 
 // "use client";//chatgpt prompt
 // import ApartmentDetails from "@/components/Apartment/ApartmentDetails";

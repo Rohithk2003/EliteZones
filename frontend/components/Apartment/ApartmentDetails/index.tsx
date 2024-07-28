@@ -1,136 +1,159 @@
 "use client";
+import api from "@/app/api";
+import OverlayLoading from "@/components/OverlayLoading";
 import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useState, useEffect, FC } from "react";
+import { set } from "zod";
 
 const source = Source_Sans_3({
-  weight: "500",
-  subsets: ["latin"],
+	weight: "500",
+	subsets: ["latin"],
 });
 
 function formatIndianNumber(number: number | null) {
-  if (!number) {
-    return;
-  }
-  let numStr = number.toString();
-  let [integerPart, fractionalPart] = numStr.split(".");
-  let lastThreeDigits = integerPart.slice(-3);
-  let otherDigits = integerPart.slice(0, -3);
-  if (otherDigits.length > 0) {
-    otherDigits = otherDigits.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
-    integerPart = otherDigits + "," + lastThreeDigits;
-  } else {
-    integerPart = lastThreeDigits;
-  }
-  return fractionalPart ? integerPart + "." + fractionalPart : integerPart;
+	if (!number) {
+		return;
+	}
+	let numStr = number.toString();
+	let [integerPart, fractionalPart] = numStr.split(".");
+	let lastThreeDigits = integerPart.slice(-3);
+	let otherDigits = integerPart.slice(0, -3);
+	if (otherDigits.length > 0) {
+		otherDigits = otherDigits.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+		integerPart = otherDigits + "," + lastThreeDigits;
+	} else {
+		integerPart = lastThreeDigits;
+	}
+	return fractionalPart ? integerPart + "." + fractionalPart : integerPart;
 }
 
 interface ApartmentDetailsProps {
-  details: apartment;
-  isEditMode: boolean;
+	details: apartment;
+	isEditMode: boolean;
+	is_admin: boolean;
+	apartment_id: number;
 }
 
-const ApartmentDetails: FC<ApartmentDetailsProps> = ({ details, isEditMode }) => {
-  const [editMode, setEditMode] = useState(isEditMode);
-  const [inside, setInside] = useState(details.inside);
-  const [deposit, setDeposit] = useState(details.deposit?.toString() || "");
-  const [squareFeet, setSquareFeet] = useState(details.square_feet.toString());
-  const [perMonth, setPerMonth] = useState(details.per_month?.toString() || "");
+const ApartmentDetails: FC<ApartmentDetailsProps> = ({
+	details,
+	isEditMode,
+	is_admin,
+	apartment_id,
+}) => {
+	const [editMode, setEditMode] = useState(isEditMode);
+	const [inside, setInside] = useState(details.inside);
+	const [deposit, setDeposit] = useState(details.deposit?.toString() || "");
+	const [squareFeet, setSquareFeet] = useState(details.square_feet.toString());
+	const [perMonth, setPerMonth] = useState(details.per_month?.toString() || "");
+	const [startLoading, setStartLoading] = useState(false);
+	useEffect(() => {
+		setEditMode(isEditMode);
+	}, [isEditMode]);
 
-  useEffect(() => {
-    setEditMode(isEditMode);
-  }, [isEditMode]);
+	const handleSave = async () => {
+		setEditMode(false);
+		const formdata = new FormData();
+		if (inside) formdata.append("inside", inside);
+		if (deposit) formdata.append("deposit", deposit);
+		if (squareFeet) formdata.append("square_feet", squareFeet);
+		if (perMonth) formdata.append("per_month", perMonth);
+		//
+		setStartLoading(true);
+		const res = await api.patch(
+			"/apartment/update/" + apartment_id.toString() + "/",
+			formdata
+		);
+		if (res.status == 200) {
+			setStartLoading(false);
+		} else {
+			setStartLoading(false);
+			alert("Failed to save reason - " + res.statusText);
+		}
+	};
 
-  const handleSave = () => {
-    setEditMode(false);
-    // Assuming you will update the details somewhere else
-  };
-
-  const data: {
-    text: string | null | undefined;
-    type: string;
-    value: string;
-    setValue: (value: string) => void;
-  }[] = [
-    {
-      text: inside,
-      type: "Inside",
-      value: inside || "",
-      setValue: setInside,
-    },
-    {
-      text: formatIndianNumber(details.deposit)?.toString(),
-      type: "Deposit",
-      value: deposit,
-      setValue: setDeposit,
-    },
-    {
-      text: formatIndianNumber(details.square_feet)?.toString(),
-      type: "Sq.Ft",
-      value: squareFeet,
-      setValue: setSquareFeet,
-    },
-    {
-      text: formatIndianNumber(details.per_month)?.toString() + "/M",
-      type: "Non-negotiable",
-      value: perMonth,
-      setValue: setPerMonth,
-    },
-  ];
-
-  return (
-    <div className="w-full min-h-20 flex flex-col justify-center items-center lg:p-5 p-0">
-      <div className="flex justify-end w-full lg:w-[80%] p-2">
-        <button
-          onClick={() => {
-            if (editMode) {
-              handleSave();
-            } else {
-              setEditMode(true);
-            }
-          }}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
-        >
-          {editMode ? "Save" : "Edit"}
-        </button>
-      </div>
-      <div className="bg-white lg:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
-        {data &&
-          data.map((detail, index) => (
-            <div
-              key={index}
-              className={`${index < data.length - 1 ? "border-r" : ""} ${
-                index === 0 ? "lg:col-span-3 col-span-1" : "col-span-1"
-              } ${source.className} w-full flex lg:p-3 lg:pt-2 items-center justify-center`}
-            >
-              <div className="flex flex-col justify-center text-wrap whitespace-break-spaces items-center">
-                {editMode ? (
-                  <input
-                    type="text"
-                    value={detail.value}
-                    onChange={(e) => detail.setValue(e.target.value)}
-                    className="block w-full px-3 py-2 border rounded"
-                  />
-                ) : (
-                  <p>{detail.text}</p>
-                )}
-                <p className="text-gray-500">{detail.type}</p>
-              </div>
-            </div>
-          ))}
-      </div>
-    </div>
-  );
+	const data: {
+		text: string | null | undefined;
+		type: string;
+		value: string;
+		setValue: (value: string) => void;
+	}[] = [
+		{
+			text: inside,
+			type: "Inside",
+			value: inside || "",
+			setValue: setInside,
+		},
+		{
+			text: formatIndianNumber(details.deposit)?.toString(),
+			type: "Deposit",
+			value: deposit,
+			setValue: setDeposit,
+		},
+		{
+			text: formatIndianNumber(details.square_feet)?.toString(),
+			type: "Sq.Ft",
+			value: squareFeet,
+			setValue: setSquareFeet,
+		},
+		{
+			text: formatIndianNumber(details.per_month)?.toString() + "/M",
+			type: "Non-negotiable",
+			value: perMonth,
+			setValue: setPerMonth,
+		},
+	];
+	return (
+		<>
+			{startLoading && <OverlayLoading />}
+			<div className="w-full min-h-20 flex flex-col justify-center items-center lg:p-5 p-0">
+				<div className="flex justify-end w-full xl:w-[80%] p-2">
+					{is_admin && (
+						<button
+							onClick={() => {
+								if (editMode) {
+									handleSave();
+								} else {
+									setEditMode(true);
+								}
+							}}
+							className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
+						>
+							{editMode ? "Save" : "Edit"}
+						</button>
+					)}
+				</div>
+				<div className="bg-white xl:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
+					{data &&
+						data.map((detail, index) => (
+							<div
+								key={index}
+								className={`${index < data.length - 1 ? "border-r" : ""} ${
+									index === 0 ? "lg:col-span-3 col-span-1" : "col-span-1"
+								} ${source.className} w-full flex lg:p-3 lg:pt-2 items-center justify-center`}
+							>
+								<div className="flex flex-col justify-center text-wrap whitespace-break-spaces items-center">
+									{editMode ? (
+										<input
+											type="text"
+											value={detail.value}
+											onChange={(e) => detail.setValue(e.target.value)}
+											className="block w-full px-3 py-2 border rounded"
+										/>
+									) : (
+										<p>{detail.text}</p>
+									)}
+									<p className="text-gray-500">{detail.type}</p>
+								</div>
+							</div>
+						))}
+				</div>
+			</div>
+		</>
+	);
 };
 
 export default ApartmentDetails;
-
-
-
-
-
-
-
 
 // "use client";//without save function
 // import { apartment } from "@/types/types";
@@ -250,14 +273,6 @@ export default ApartmentDetails;
 // };
 
 // export default ApartmentDetails;
-
-
-
-
-
-
-
-
 
 // "use client";//without button
 // import { apartment } from "@/types/types";

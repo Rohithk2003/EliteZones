@@ -1,3 +1,5 @@
+"use client";
+
 import { Source_Sans_3 } from "next/font/google";
 import { ApartmentOverviewType } from "@/types/types";
 import Image from "next/image";

@@ -38,16 +38,16 @@ class Apartment(models.Model):
     city = models.CharField(max_length=500)
     no_of_toilets = models.IntegerField()
     square_feet = models.IntegerField()
-    image = models.ImageField(null=True,blank=True,upload_to="apartment/")
+    image = models.ImageField(upload_to="apartment/")
     sold_to = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="soldto", null=True, blank=True)
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
     date_posted = models.DateField(auto_created=True,auto_now=True)
-    description = models.CharField(max_length=10000)
-    inside = models.CharField(max_length=300)
-    deposit = models.IntegerField()
-    per_month = models.IntegerField()
-    negotiable = models.BooleanField(default=False)
-    nearby = models.ManyToManyField(to=Nearby,default=None, related_name="apartmentnearby")
+    description = models.CharField(max_length=10000, null=True, blank=True)
+    inside = models.CharField(max_length=300, null=True, blank=True)
+    deposit = models.IntegerField(null=True, blank=True)
+    per_month = models.IntegerField(null=True, blank=True)
+    negotiable = models.BooleanField(default=False,null=True, blank=True)
+    nearby = models.ManyToManyField(to=Nearby,default=None, null=True, blank=True,related_name="apartmentnearby")
     def __str__(self) -> str:
         return self.name
 

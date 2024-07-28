@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import ApartmentCard from "@/components/Apartment/ApartmentCard";
 import { Source_Sans_3 } from "next/font/google";
@@ -58,7 +60,11 @@ export default function SimilarProperties() {
 			>
 				{data &&
 					data.results.map((apartment, index) => {
-						return <>{index <= 1 && <ApartmentCard props={apartment} />}</>;
+						return (
+							<div key={index}>
+								{index <= 1 && <ApartmentCard props={apartment} />}
+							</div>
+						);
 					})}
 			</div>
 			<div className={"w-full h-16 mt-5 flex justify-center items-center"}>

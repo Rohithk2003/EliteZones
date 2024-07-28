@@ -53,7 +53,7 @@ class ApartmentSerializer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
     apartmentfeatures = ApartmentFeaturesSerializer(read_only=True)
     apartmentoverview = ApartmentOverviewSerializer(read_only=True)
-    amenities = serializers.SerializerMethodField()
+    amenities = serializers.SerializerMethodField(read_only=True)
     nearby = serializers.SerializerMethodField()
     class Meta:
         model = Apartment

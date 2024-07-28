@@ -84,6 +84,7 @@ export type apartment = {
 };
 
 export type apartmentFeaturesType = {
+	id: number;
 	no_of_bedrooms: number;
 	property_type: string;
 	preferred_tenant: string;
