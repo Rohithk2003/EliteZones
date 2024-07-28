@@ -13,14 +13,11 @@ const sourceLight = Source_Sans_3({
 });
 
 interface ApartmentDescriptionProps {
-  isEditMode: boolean;
   description: string;
 }
 
-const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
-  isEditMode,
-  description,
-}) => {
+const ApartmentDescription: FC<ApartmentDescriptionProps> = ({ description }) => {
+  const [isEditMode, setIsEditMode] = useState(false);
   const [showViewMore, setShowViewMore] = useState(false);
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [editableDescription, setEditableDescription] = useState(description);
@@ -35,8 +32,14 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 
   return (
     <div className={`w-full min-h-72 p-4 border shadow-xl bg-white`}>
-      <div className={`w-full h-16 font-sans flex justify-start ${source.className}`}>
+      <div className={`w-full h-16 font-sans flex justify-between items-center ${source.className}`}>
         <p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>Description</p>
+        <button
+          onClick={() => setIsEditMode(!isEditMode)}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
+        >
+          {isEditMode ? "Save" : "Edit"}
+        </button>
       </div>
       <div
         className={`description overflow-hidden ${
@@ -73,3 +76,85 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 };
 
 export default ApartmentDescription;
+
+
+
+
+
+
+
+// "use client";//without button
+// import { Source_Sans_3 } from "next/font/google";
+// import React, { useEffect, useState, FC } from "react";
+// import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
+
+// const source = Source_Sans_3({
+//   weight: "500",
+//   subsets: ["latin"],
+// });
+// const sourceLight = Source_Sans_3({
+//   weight: "400",
+//   subsets: ["latin"],
+// });
+
+// interface ApartmentDescriptionProps {
+//   isEditMode: boolean;
+//   description: string;
+// }
+
+// const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
+//   isEditMode,
+//   description,
+// }) => {
+//   const [showViewMore, setShowViewMore] = useState(false);
+//   const [showFullDescription, setShowFullDescription] = useState(false);
+//   const [editableDescription, setEditableDescription] = useState(description);
+
+//   useEffect(() => {
+//     const element = document.querySelector(".description");
+//     if (element) {
+//       const isOverflowing = element.scrollHeight > element.clientHeight;
+//       if (isOverflowing) setShowViewMore(true);
+//     }
+//   }, []);
+
+//   return (
+//     <div className={`w-full min-h-72 p-4 border shadow-xl bg-white`}>
+//       <div className={`w-full h-16 font-sans flex justify-start ${source.className}`}>
+//         <p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>Description</p>
+//       </div>
+//       <div
+//         className={`description overflow-hidden ${
+//           showFullDescription ? "h-max" : "h-44"
+//         } text-justify ${sourceLight.className}`}
+//       >
+//         {isEditMode ? (
+//           <textarea
+//             value={editableDescription}
+//             onChange={(e) => setEditableDescription(e.target.value)}
+//             className="w-full h-full border rounded px-2 py-1"
+//           />
+//         ) : (
+//           editableDescription
+//         )}
+//       </div>
+//       <div
+//         onClick={() => {
+//           setShowFullDescription(!showFullDescription);
+//         }}
+//         className={`${
+//           showViewMore ? "flex" : "hidden"
+//         } hover:cursor-pointer text-red-500 justify-center items-center w-full border-t p-2`}
+//       >
+//         Show {showFullDescription ? "Less" : "More"}{" "}
+//         {!showFullDescription ? (
+//           <MdKeyboardArrowDown size={20} />
+//         ) : (
+//           <MdKeyboardArrowUp size={20} />
+//         )}
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default ApartmentDescription;

@@ -12,14 +12,22 @@ const source = Source_Sans_3({
 interface ApartmentOverviewProps {
   props: ApartmentOverviewType;
   bathroom: number;
-  isEditMode: boolean;
 }
 
+const defaultOverview: ApartmentOverviewType = {
+  furnishing_status: "",
+  facing: "",
+  water_supply: "",
+  floor: "",
+  non_veg_allowed: "",
+  gated_security: ""
+};
+
 const ApartmentOverview: FC<ApartmentOverviewProps> = ({
-  props,
+  props = defaultOverview,
   bathroom,
-  isEditMode,
 }) => {
+  const [isEditMode, setIsEditMode] = useState(false);
   const [overview, setOverview] = useState(props);
   const [bathroomCount, setBathroomCount] = useState(bathroom);
 
@@ -31,11 +39,15 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
   };
 
   return (
-    <div
-      className={`w-full min-h-56 p-4 border shadow-xl bg-white ${source.className}`}
-    >
-      <div className={"w-full h-16 font-sans flex justify-start"}>
+    <div className={`w-full min-h-56 p-4 border shadow-xl bg-white ${source.className}`}>
+      <div className={"w-full h-16 font-sans flex justify-between items-center"}>
         <p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>Overview</p>
+        <button
+          onClick={() => setIsEditMode(!isEditMode)}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
+        >
+          {isEditMode ? "Save" : "Edit"}
+        </button>
       </div>
       <div className="h-max flex w-full items-center justify-center bg-white">
         <div className="grid grid-cols-2 place-content-start w-full h-full">
@@ -46,7 +58,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.furnishing_status}
+                  value={overview.furnishing_status || ""}
                   onChange={(e) =>
                     handleOverviewChange("furnishing_status", e.target.value)
                   }
@@ -64,7 +76,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.facing}
+                  value={overview.facing || ""}
                   onChange={(e) =>
                     handleOverviewChange("facing", e.target.value)
                   }
@@ -82,7 +94,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.water_supply}
+                  value={overview.water_supply || ""}
                   onChange={(e) =>
                     handleOverviewChange("water_supply", e.target.value)
                   }
@@ -100,7 +112,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.floor}
+                  value={overview.floor || ""}
                   onChange={(e) => handleOverviewChange("floor", e.target.value)}
                   className="border rounded px-2 py-1"
                 />
@@ -132,7 +144,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.non_veg_allowed}
+                  value={overview.non_veg_allowed || ""}
                   onChange={(e) =>
                     handleOverviewChange("non_veg_allowed", e.target.value)
                   }
@@ -150,7 +162,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
               {isEditMode ? (
                 <input
                   type="text"
-                  value={overview.gated_security}
+                  value={overview.gated_security || ""}
                   onChange={(e) =>
                     handleOverviewChange("gated_security", e.target.value)
                   }
@@ -168,3 +180,186 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 };
 
 export default ApartmentOverview;
+
+
+
+
+
+// import { Source_Sans_3 } from "next/font/google";//without button
+// import { ApartmentOverviewType } from "@/types/types";
+// import Image from "next/image";
+// import downIcon from "@/public/Icons/Image.svg";
+// import React, { useState, FC } from "react";
+
+// const source = Source_Sans_3({
+//   weight: "500",
+//   subsets: ["latin"],
+// });
+
+// interface ApartmentOverviewProps {
+//   props: ApartmentOverviewType;
+//   bathroom: number;
+//   isEditMode: boolean;
+// }
+
+// // Define default values for the props
+// const defaultOverview: ApartmentOverviewType = {
+//   furnishing_status: "",
+//   facing: "",
+//   water_supply: "",
+//   floor: "",
+//   non_veg_allowed: "",
+//   gated_security: ""
+// };
+
+// const ApartmentOverview: FC<ApartmentOverviewProps> = ({
+//   props = defaultOverview,
+//   bathroom,
+//   isEditMode,
+// }) => {
+//   const [overview, setOverview] = useState(props);
+//   const [bathroomCount, setBathroomCount] = useState(bathroom);
+
+//   const handleOverviewChange = (key: keyof ApartmentOverviewType, value: any) => {
+//     setOverview((prev) => ({
+//       ...prev,
+//       [key]: value,
+//     }));
+//   };
+
+//   return (
+//     <div className={`w-full min-h-56 p-4 border shadow-xl bg-white ${source.className}`}>
+//       <div className={"w-full h-16 font-sans flex justify-start"}>
+//         <p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>Overview</p>
+//       </div>
+//       <div className="h-max flex w-full items-center justify-center bg-white">
+//         <div className="grid grid-cols-2 place-content-start w-full h-full">
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Furnishing Status</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.furnishing_status || ""}
+//                   onChange={(e) =>
+//                     handleOverviewChange("furnishing_status", e.target.value)
+//                   }
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.furnishing_status}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Facing</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.facing || ""}
+//                   onChange={(e) =>
+//                     handleOverviewChange("facing", e.target.value)
+//                   }
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.facing}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Water Supply</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.water_supply || ""}
+//                   onChange={(e) =>
+//                     handleOverviewChange("water_supply", e.target.value)
+//                   }
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.water_supply}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Floor</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.floor || ""}
+//                   onChange={(e) => handleOverviewChange("floor", e.target.value)}
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.floor}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Bathroom</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="number"
+//                   value={bathroomCount}
+//                   onChange={(e) => setBathroomCount(Number(e.target.value))}
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{bathroomCount}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Non-Veg Allowed</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.non_veg_allowed || ""}
+//                   onChange={(e) =>
+//                     handleOverviewChange("non_veg_allowed", e.target.value)
+//                   }
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.non_veg_allowed}</p>
+//               )}
+//             </div>
+//           </div>
+//           <div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
+//             <Image src={downIcon} alt={""} className="hidden md:block" />
+//             <div className={"flex flex-row gap-3"}>
+//               <p>Gated Security</p>
+//               {isEditMode ? (
+//                 <input
+//                   type="text"
+//                   value={overview.gated_security || ""}
+//                   onChange={(e) =>
+//                     handleOverviewChange("gated_security", e.target.value)
+//                   }
+//                   className="border rounded px-2 py-1"
+//                 />
+//               ) : (
+//                 <p>{overview.gated_security}</p>
+//               )}
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default ApartmentOverview;
