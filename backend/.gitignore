@@ -1,0 +1,6 @@
+db.sqlite3
+media/
+elitezones/__pycache__/
+apartment/__pycache__/
+.idea/
+.fleet/
