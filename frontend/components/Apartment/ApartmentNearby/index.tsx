@@ -97,7 +97,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 							setIsEditMode(!isEditMode);
 						}}
 						className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
-						>
+					>
 						{isEditMode ? "Save" : "Edit"}
 					</button>
 				</div>
@@ -120,7 +120,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 									}}
 									width={500}
 									height={500}
-									className="object-contain w-full h-full object-center"
+									className="object-contain hover:cursor-crosshair  w-full h-full object-center"
 								/>
 							))}
 						</Carousel>

@@ -38,3 +38,22 @@
 	margin-left: 100px;
 	margin-right: 100px;
 }
+.zoom-in-image {
+	/* the coordinate of the zoom */
+	--x: 50%;
+	--y: 50%;
+	/**/
+	transform: scale(var(--zoom));
+	transform-origin: var(--x) var(--y);
+	clip-path: inset(
+		calc((1 - 1 / var(--zoom)) * (var(--y)))
+			calc((1 - 1 / var(--zoom)) * (100% - var(--x)))
+			calc((1 - 1 / var(--zoom)) * (100% - var(--y)))
+			calc((1 - 1 / var(--zoom)) * (var(--x)))
+	);
+	cursor: zoom-in;
+}
+
+.zoom-in-image:hover {
+	--zoom: 2; /* control the zoom level */
+}
