@@ -166,7 +166,13 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 									<div>
 										{isEditMode ? (
 											<input
-												type="text"
+												type={
+													key === "balcony"
+														? "number"
+														: key === "posted_on"
+															? "date"
+															: "text"
+												}
 												value={value as string}
 												onChange={(e) =>
 													handleFeatureChange(
