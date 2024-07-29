@@ -13,6 +13,10 @@ import { CiMail, CiPhone } from "react-icons/ci";
 
 const navOptions = [
 	{
+		name: "ALL",
+		link: "/apartment",
+	},
+	{
 		name: "RESIDENTIAL",
 		link: "/apartment?search=residential",
 	},

@@ -11,21 +11,27 @@ import api from "@/app/api";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/app/api/auth/[...nextauth]/auth";
+import { NoDataFound } from "@/components/component/no-data-found";
+import { NoApartmentWithGivenId } from "@/components/component/no-apartment-with-id";
 
 export default async function Apartment({
 	params,
 }: {
 	params: { id: string };
 }) {
-	const {
-		data,
-	}: {
-		data: ApartmentDataFetchType;
-	} = await api.get(`${apartmentApi}/${params.id}/`);
-	console.log(data);
+	let data: ApartmentDataFetchType | null = null;
+	try {
+		const res = await api.get(`${apartmentApi}/${params.id}/`);
+		data = res.data;
+	} catch (e) {
+		console.log(e);
+	}
 	const session = await getServerSession(authOptions);
 	if (!session) {
 		redirect("/auth/login");
+	}
+	if (!data) {
+		return <NoApartmentWithGivenId />;
 	}
 	return (
 		<div className={"min-h-screen"}>

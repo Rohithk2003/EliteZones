@@ -51,11 +51,6 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 			if (overview.gated_security)
 				formdata.append("gated_security", overview.gated_security);
 
-			console.log(
-				"Form Data to be sent:",
-				Object.fromEntries(formdata.entries())
-			);
-
 			const res = await api.patch(
 				"/apartment/update/overview/" + props.id.toString() + "/",
 				formdata
@@ -69,7 +64,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 				console.error("Failed to save changes:", res.data);
 				alert("Failed to save changes: " + res.data);
 			}
-		} catch (error) {
+		} catch (error: any) {
 			setShowLoading(false);
 			console.error("Error while saving changes:", error);
 			alert("Error while saving changes: " + error.message);

@@ -8,9 +8,9 @@ export default withAuth(async function middleware(req) {
 	const isAuthenticated = !!token;
 
 	if (req.nextUrl.pathname.includes("/apartment")) {
-		if (!isAuthenticated) {
-			return NextResponse.redirect(new URL("/auth/login", req.url));
-		}
+		// if (!isAuthenticated) {
+		// 	return NextResponse.redirect(new URL("/auth/login", req.url));
+		// }
 	}
 	if (req.nextUrl.pathname.includes("/contact-us")) {
 		if (isAuthenticated) {

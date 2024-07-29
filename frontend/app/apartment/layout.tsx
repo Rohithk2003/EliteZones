@@ -20,10 +20,5 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	CheckLoggedIn().then((r) => {});
-	return (
-		<>
-			<FilterComponent />
-			{children}
-		</>
-	);
+	return <>{children}</>;
 }

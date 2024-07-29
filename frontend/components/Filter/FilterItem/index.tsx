@@ -47,6 +47,10 @@ export default function FilterItem({
 							el.classList.remove("hidden");
 							el.classList.add("absolute");
 							el.classList.add("opened");
+						} else {
+							el?.classList.remove("absolute");
+							el?.classList.remove("opened");
+							el?.classList.add("hidden");
 						}
 					} else {
 						setShowDropDown(!showDropDown);

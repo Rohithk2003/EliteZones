@@ -14,6 +14,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from "use-debounce";
 import CheckLoggedIn from "@/lib/handlers";
 import { useSession } from "next-auth/react";
+import FilterComponent from "@/components/Filter/FilterComponent";
 
 interface apartmentQueryResults {
 	count: number;
@@ -166,31 +167,35 @@ const Apartment_list = () => {
 		);
 
 	return (
-		<div className="flex flex-col gap-2 justify-center items-center">
-			<Path />
-			<QueryResultsHeading location={searchParams.get("search")} />
-			<QueryFilter
-				no_of_results_page={filteredData?.length}
-				total_results={totalSearchResults}
-			/>
-			{filteredData && <ApartmentListing apartments={filteredData} />}
-			<div className="w-full p-5 flex justify-center gap-3 items-center">
-				<button
-					onClick={goToPrevPage}
-					disabled={currentPageNumber === 1}
-					className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-				>
-					Previous Page
-				</button>
-				<button
-					onClick={goToNextPage}
-					disabled={currentPageNumber === lastPage}
-					className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-				>
-					Next Page
-				</button>
+		<>
+			<FilterComponent />
+
+			<div className="flex flex-col gap-2 justify-center items-center">
+				<Path />
+				<QueryResultsHeading location={searchParams.get("search")} />
+				<QueryFilter
+					no_of_results_page={filteredData?.length}
+					total_results={totalSearchResults}
+				/>
+				{filteredData && <ApartmentListing apartments={filteredData} />}
+				<div className="w-full p-5 flex justify-center gap-3 items-center">
+					<button
+						onClick={goToPrevPage}
+						disabled={currentPageNumber === 1}
+						className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					>
+						Previous Page
+					</button>
+					<button
+						onClick={goToNextPage}
+						disabled={currentPageNumber === lastPage}
+						className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					>
+						Next Page
+					</button>
+				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 
