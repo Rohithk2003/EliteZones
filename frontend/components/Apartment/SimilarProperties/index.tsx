@@ -8,6 +8,7 @@ import useSWR from "swr";
 import { allApartment, apartmentApi, backendUrl } from "@/constants/urls";
 import { fetcher } from "@/constants/modules";
 import Spinner from "@/components/Loaders";
+import Link from "next/link";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -71,13 +72,14 @@ export default function SimilarProperties({ city }: { city: string }) {
 					})}
 			</div>
 			<div className={"w-full h-16 mt-5 flex justify-center items-center"}>
-				<div
+				<Link
+					href={"/apartment?city=" + city}
 					className={
-						"w-full bg-main min-h-10 p-2  text-white flex justify-center items-center"
+						"w-full bg-main min-h-10 p-2 hover:scale-105 transition-all ease-in-out duration-200 text-white flex justify-center items-center"
 					}
 				>
 					More 3 BHK Properties for rent in {city}
-				</div>
+				</Link>
 			</div>
 		</div>
 	);
