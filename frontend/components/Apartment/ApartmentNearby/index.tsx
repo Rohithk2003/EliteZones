@@ -8,6 +8,7 @@ import OverlayLoading from "@/components/OverlayLoading";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import PopupImageModel from "@/components/ImageModel";
+import EditmageModel from "@/components/EditImageModel";
 interface ApartmentNearbyProps {
 	props: apartment;
 }
@@ -42,7 +43,9 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 	const [showModel, setShowModel] = useState(false);
 	const [confirmAction, setConfirmAction] = useState(() => () => {});
 	const [cancelAction, setCancelAction] = useState(() => () => {});
-
+	const [showModel2, setShowModel2] = useState(false);
+	const [confirmAction2, setConfirmAction2] = useState(() => () => {});
+	const [cancelAction2, setCancelAction2] = useState(() => () => {});
 	const handleNearbyChange = (index: number, value: string) => {
 		const newNearby = [...nearby];
 		newNearby[index] = value;
@@ -77,8 +80,13 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 				cancelAction={cancelAction}
 				image_url={imageUrl}
 			/>
-			<div className="flex flex-col items-center justify-center p-4 xl:max-w-2xl w-full">
-				<div className="flex justify-end w-full">
+			<EditmageModel
+				showModel={isEditMode}
+				setShowModel={setIsEditMode}
+				images={props.images}
+			/>
+			<div className="flex h-max flex-col items-center justify-center p-4 xl:max-w-2xl w-full">
+				<div className="flex justify-end  w-full">
 					<button
 						onClick={() => {
 							if (isEditMode) {
@@ -93,47 +101,30 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 						{isEditMode ? "Save" : "Edit"}
 					</button>
 				</div>
-				<div className="flex justify-start flex-wrap items-start w-full h-full object-fit">
-					{isEditMode ? (
-						<div className="w-full">
-							<input
-								type="file"
-								onChange={(e) => setImage(e.target.files[0])}
-								className="block w-full px-2 py-1 border rounded mb-2"
-							/>
-							<Image
-								src={image}
-								alt="apartment"
-								width={2000}
-								height={2000}
-								className="object-cover w-full h-full bg-cover object-center"
-							/>
-						</div>
-					) : (
-						<div className="w-full h-96">
-							<Carousel
-								className="h-full"
-								responsive={responsive}
-							>
-								{props.images.map((image, index) => (
-									<Image
-										src={image.image}
-										alt="apartment"
-										key={index}
-										onClick={() => {
-											setShowModel(true);
-											setConfirmAction(() => () => {});
-											setCancelAction(() => () => {});
-											setImageUrl(image.image);
-										}}
-										width={500}
-										height={500}
-										className="object-contain w-full h-full object-center"
-									/>
-								))}
-							</Carousel>
-						</div>
-					)}
+				<div className="flex justify-start flex-wrap items-start w-full h-max object-fit">
+					<div className="w-full h-96">
+						<Carousel
+							className="h-full"
+							responsive={responsive}
+						>
+							{props.images.map((image, index) => (
+								<Image
+									src={image.image}
+									alt="apartment"
+									key={index}
+									onClick={() => {
+										setShowModel(true);
+										setConfirmAction(() => () => {});
+										setCancelAction(() => () => {});
+										setImageUrl(image.image);
+									}}
+									width={500}
+									height={500}
+									className="object-contain w-full h-full object-center"
+								/>
+							))}
+						</Carousel>
+					</div>
 				</div>
 
 				<div className="flex justify-start flex-row text-sm items-center gap-2 p-2">

@@ -29,6 +29,8 @@ export default function RootLayout({
 				theme="dark"
 				autoClose={3000}
 				hideProgressBar={true}
+				className={" font-inter"}
+				bodyClassName={"font-inter"}
 				transition={Bounce}
 			/>
 		</>
