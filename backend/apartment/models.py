@@ -30,6 +30,10 @@ class Nearby(models.Model):
     def __str__(self):
         return self.area
 
+class ApartmentImage(models.Model):
+    image = models.ImageField(upload_to="apartment/")
+
+
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.CharField(max_length=300)
@@ -38,7 +42,7 @@ class Apartment(models.Model):
     city = models.CharField(max_length=500)
     no_of_toilets = models.IntegerField()
     square_feet = models.IntegerField()
-    image = models.ImageField(upload_to="apartment/")
+    images = models.ManyToManyField(to=ApartmentImage,related_name="apartmentimages")
     sold_to = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="soldto", null=True, blank=True)
     amenities = models.ManyToManyField(Amnety, related_name='apartmentsamneties')
     date_posted = models.DateField(auto_created=True,auto_now=True)

@@ -68,7 +68,9 @@ export type apartment = {
 	id: number;
 	name: string;
 	cost: string;
-	image: string | null;
+	images:{
+		id:number,image:string
+	}[];
 	location: string;
 	no_of_bedrooms: number;
 	description: string;

@@ -23,6 +23,7 @@ export default async function Apartment({
 	try {
 		const res = await api.get(`${apartmentApi}/${params.id}/`);
 		data = res.data;
+		console.log(data);
 	} catch (e) {
 		console.log(e);
 	}

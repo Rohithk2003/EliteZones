@@ -11,9 +11,10 @@ interface ApartmentNearbyProps {
 }
 
 const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
+  console.log(props)
   const [isEditMode, setIsEditMode] = useState(false);
   const [nearby, setNearby] = useState(props.nearby);
-  const [image, setImage] = useState(props.image || "/Apartment/test.jpg");
+  const [image, setImage] = useState(props.images[0].image || "/Apartment/test.jpg");
   const [startLoading, setStartLoading] = useState(false);
 
   const handleNearbyChange = (index: number, value: string) => {
