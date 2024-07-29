@@ -1,7 +1,21 @@
+"use client";
 import { addApartment } from "@/actions/addApartment";
+import LoadingButton from "@/components/LoadingButton";
 import React from "react";
+import { toast } from "react-toastify";
 
 export default function AddApartment() {
+	const [showLoading, setShowLoading] = React.useState(false);
+	const handleSubmit = async (formData: FormData) => {
+		const res: any = await addApartment(formData);
+		let message = "";
+		Object.keys(res.error).map((key: string, index) => {
+			if (index == 0)
+				message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${res.error[key]}\n`;
+		});
+		toast(message);
+		setShowLoading(false);
+	};
 	return (
 		<div className="w-full min-h-screen flex justify-center items-center">
 			<div
@@ -18,7 +32,7 @@ export default function AddApartment() {
 				</div>
 				<div className="p-6">
 					<form
-						action={addApartment}
+						action={handleSubmit}
 						className="grid grid-cols-1 md:grid-cols-2 gap-6"
 					>
 						<div className="flex flex-col gap-4">
@@ -64,21 +78,6 @@ export default function AddApartment() {
 									name="image"
 									type="file"
 								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="description"
-								>
-									Description
-								</label>
-								<textarea
-									className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="description"
-									name="description"
-									rows={5}
-									placeholder="Describe your apartment..."
-								></textarea>
 							</div>
 							<div className="grid gap-2">
 								<label
@@ -155,14 +154,35 @@ export default function AddApartment() {
 								/>
 							</div>
 						</div>
-						<div className="flex items-center p-6">
-							<div className="flex justify-end">
+						<div className="grid gap-2 col-span-2">
+							<label
+								className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+								htmlFor="description"
+							>
+								Description
+							</label>
+							<textarea
+								className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+								id="description"
+								name="description"
+								rows={5}
+								placeholder="Describe your apartment..."
+							></textarea>
+						</div>
+						<div className="flex justify-center items-center  col-span-2 w-full">
+							<div className="relative w-32 h-10">
 								<button
 									type="submit"
-									className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 h-10 px-4 py-2"
+									onClick={() => {
+										setShowLoading(true);
+									}}
+									className="inline-flex items-center w-32 h-10 justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 px-4 py-2"
 								>
-									List Apartment
+									{showLoading ? "Saving.." : "List Apartment"}
 								</button>
+								{showLoading && (
+									<div className="w-32 h-full bg-black opacity-[0.5] absolute top-0 left-0 z-10"></div>
+								)}
 							</div>
 						</div>
 					</form>
