@@ -2,6 +2,11 @@ from rest_framework import serializers
 from .models import *
 from api.serializers import UserSerializer
 
+class ApartmentImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ApartmentImage
+        fields = "__all__"
+
 class TenantSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tenant
@@ -51,6 +56,7 @@ class ApartmentNearbySerializer(serializers.ModelSerializer):
 
 class ApartmentSerializer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
+    images = ApartmentImageSerializer(many=True,read_only=True)
     apartmentfeatures = ApartmentFeaturesSerializer(read_only=True)
     apartmentoverview = ApartmentOverviewSerializer(read_only=True)
     amenities = serializers.SerializerMethodField(read_only=True)

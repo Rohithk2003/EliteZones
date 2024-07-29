@@ -183,16 +183,20 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 							<div className={"flex flex-row gap-3"}>
 								<p>Water Supply</p>
 								{isEditMode ? (
-									<input
-										type="text"
-										value={(overview && overview.water_supply) || ""}
+									<select
+										value={overview.water_supply || ""}
 										onChange={(e) =>
 											handleOverviewChange("water_supply", e.target.value)
 										}
 										className="border rounded px-2 py-1"
-									/>
+									>
+										<option value="">Select</option>
+										<option value="full">Full</option>
+										<option value="semi">Semi</option>
+										<option value="none">None</option>
+									</select>
 								) : (
-									<p>{overview && overview.water_supply}</p>
+									<p>{overview.water_supply}</p>
 								)}
 							</div>
 						</div>
