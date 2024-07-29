@@ -14,7 +14,13 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 			<div className="rounded-xl overflow-hidden w-full  h-56 shadow-md font-inter border grid grid-cols-2 place-items-center">
 				<div className="h-full w-full object-contain object-center">
 					<Image
-						src={props.image ? props.image : "/Apartment/card.png"}
+						src={
+							props.images
+								? props.images[0]
+									? props.images[0].image
+									: "/Apartment/card.png"
+								: "/Apartment/card.png"
+						}
 						alt="card"
 						width={320}
 						height={204}

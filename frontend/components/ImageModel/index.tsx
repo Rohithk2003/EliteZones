@@ -23,7 +23,7 @@ export default function PopupImageModel({
 				}}
 				className="bg-black absolute z-[10] top-0 left-0 w-screen h-screen opacity-[0.8]"
 			></div>
-			<div className="relative p-4  z-[11]  w-screen h-screen md:h-auto ">
+			<div className="relative p-4  z-[11]  w-max h-[50vh] md:h-auto ">
 				<div className="relative p-4 bg-white rounded-lg shadow  md:p-8">
 					<div className="mb-4 text-sm font-light  ">
 						<Image
@@ -31,7 +31,7 @@ export default function PopupImageModel({
 							alt="image"
 							width={2000}
 							height={2000}
-							className="object-cover w-screen h-screen  bg-cover object-center"
+							className="object-cover w-max h-[50vh]  bg-cover object-center"
 						/>
 					</div>
 					<div className="justify-between items-center pt-0 space-y-4 sm:flex sm:space-y-0">

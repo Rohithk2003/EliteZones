@@ -27,7 +27,7 @@ export default function ApartmentListing({
 			className={`flex flex-col h-max w-full p-12 ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"} ${source.className}`}
 		>
 			<div
-				className={`min-h-[50vh] flex flex-row ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full flex-wrap gap-8`}
+				className={`min-h-[50vh] ${apartments && apartments.length == 0 ? "hidden" : "flex"}  flex-row ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full flex-wrap gap-8`}
 			>
 				{apartments &&
 					apartments.map((apartment, index) => {
@@ -41,23 +41,10 @@ export default function ApartmentListing({
 					})}
 			</div>
 			{apartments && apartments.length == 0 && (
-				// <div
-				// 	className={`${inter.className} flex flex-col items-center justify-center h-[50vh] `}
-				// >
-				// 	<div className="text-center">
-				// 		<h2 className="text-2xl font-bold text-gray-700 mb-4">
-				// 			No Results Found
-				// 		</h2>
-				// 		<p className="text-gray-600">
-				// 			We couldn&apos;t find any results for
-				// 			{`  "${searchParams.get("search")}"`}
-				// 		</p>
-				// 	</div>
-				// </div>
-				<>
+				<div className="h-96">
 					{searchParams.get("search") ? (
 						<div
-							className={`flex min-h-[70dvh] flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8 ${inter.className}`}
+							className={`flex h-96 flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8 ${inter.className}`}
 						>
 							<div className="mx-auto max-w-md text-center">
 								<div className="mx-auto h-12 w-12 text-primary">
@@ -100,7 +87,7 @@ export default function ApartmentListing({
 							</div>
 						</div>
 					)}
-				</>
+				</div>
 			)}
 		</div>
 	);
