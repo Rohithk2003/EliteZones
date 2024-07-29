@@ -4,6 +4,7 @@ import OverlayLoading from "@/components/OverlayLoading";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useEffect, useState, FC } from "react";
 import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
+import { toast } from "react-toastify";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -38,7 +39,11 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 		);
 		if (res.status === 200) {
 			setShowLoading(false);
+
 			setIsEditMode(false);
+			toast(
+				"Description has been updated. Please refresh the page to view the updated results."
+			);
 		} else {
 			setShowLoading(false);
 			alert("Failed to save changes" + res.data);

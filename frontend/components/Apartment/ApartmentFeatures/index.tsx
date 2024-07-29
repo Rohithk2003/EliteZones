@@ -9,6 +9,7 @@ import { CiLocationOn } from "react-icons/ci";
 import { IoIosPricetag } from "react-icons/io";
 import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
+import { toast } from "react-toastify";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -22,6 +23,7 @@ interface ApartmentFeaturesProps {
 	apartment_location: string;
 	apartment_cost: string;
 	is_admin: boolean;
+	no_of_bedrooms: number;
 }
 
 const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
@@ -31,11 +33,13 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	apartment_location,
 	apartment_cost,
 	is_admin,
+	no_of_bedrooms,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [name, setName] = useState(apartment_name);
 	const [location, setLocation] = useState(apartment_location);
 	const [cost, setCost] = useState(apartment_cost);
+	const [bedroom, setBedroom] = useState(no_of_bedrooms);
 	const [features, setFeatures] = useState(props);
 	const [startLoading, setStartLoading] = useState(false);
 
@@ -74,6 +78,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		if (name) formdata.append("name", name);
 		if (location) formdata.append("location", location);
 		if (cost) formdata.append("cost", cost);
+		if (bedroom) formdata.append("no_of_bedrooms", bedroom.toString());
 		const res1 = await api.patch(
 			`/apartment/update/${apartment_id}/`,
 			formdata
@@ -81,6 +86,9 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		if (res.status == 200 && res1.status == 200) {
 			setIsEditMode(false);
 			setStartLoading(false);
+			toast(
+				"Features have been updated. Please refresh the page to view the updated results."
+			);
 		} else {
 			alert("Failed to save changes" + res.data.detail);
 			setStartLoading(false);
@@ -152,45 +160,67 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 
 				<div className="h-max flex w-full items-end justify-end bg-gray-100">
 					<div className="grid grid-cols-2 place-content-end justify-end items-end w-full h-full">
-						{Object.entries(features)
-							.filter(([key]) => key !== "apartment_id" && key !== "id")
-							.map(([key, value], index) => (
-								<div
-									key={index}
-									className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300"
-								>
-									<Image
-										src={downIcon}
-										alt={""}
+						<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
+							<Image
+								src={downIcon}
+								alt={""}
+							/>
+							<div>
+								{isEditMode ? (
+									<input
+										type={"number"}
+										defaultValue={no_of_bedrooms}
+										onChange={(e) => setBedroom(parseInt(e.target.value))}
+										className="text-black text-sm border rounded px-2 py-1"
 									/>
-									<div>
-										{isEditMode ? (
-											<input
-												type={
-													key === "balcony"
-														? "number"
-														: key === "posted_on"
-															? "date"
-															: "text"
-												}
-												value={value as string}
-												onChange={(e) =>
-													handleFeatureChange(
-														key as keyof apartmentFeaturesType,
-														e.target.value
-													)
-												}
-												className="text-black text-sm border rounded px-2 py-1"
-											/>
-										) : (
-											<p>{value.toString()}</p>
-										)}
-										<p className="text-gray-400 text-sm">
-											{key.replace(/_/g, " ")}
-										</p>
+								) : (
+									<p>{no_of_bedrooms.toString()}</p>
+								)}
+								<p className="text-gray-400 text-sm">
+									{"Bedrooms".replace(/_/g, " ")}
+								</p>
+							</div>
+						</div>
+						{features &&
+							Object.entries(features)
+								.filter(([key]) => key !== "apartment_id" && key !== "id")
+								.map(([key, value], index) => (
+									<div
+										key={index}
+										className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300"
+									>
+										<Image
+											src={downIcon}
+											alt={""}
+										/>
+										<div>
+											{isEditMode ? (
+												<input
+													type={
+														key === "balcony"
+															? "number"
+															: key === "posted_on"
+																? "date"
+																: "text"
+													}
+													value={value as string}
+													onChange={(e) =>
+														handleFeatureChange(
+															key as keyof apartmentFeaturesType,
+															e.target.value
+														)
+													}
+													className="text-black text-sm border rounded px-2 py-1"
+												/>
+											) : (
+												<p>{value.toString()}</p>
+											)}
+											<p className="text-gray-400 text-sm">
+												{key.replace(/_/g, " ")}
+											</p>
+										</div>
 									</div>
-								</div>
-							))}
+								))}
 					</div>
 				</div>
 

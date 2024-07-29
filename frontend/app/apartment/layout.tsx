@@ -5,7 +5,7 @@ import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 import FilterComponent from "@/components/Filter/FilterComponent";
 import CheckLoggedIn from "@/lib/handlers";
-import { toast, ToastContainer } from "react-toastify";
+import { Bounce, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 const inter = Inter({ subsets: ["latin"] });
 
@@ -20,5 +20,14 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	CheckLoggedIn().then((r) => {});
-	return <>{children}</>;
+	return (
+		<>
+			{children}{" "}
+			<ToastContainer
+				theme="dark"
+				hideProgressBar={true}
+				transition={Bounce}
+			/>
+		</>
+	);
 }

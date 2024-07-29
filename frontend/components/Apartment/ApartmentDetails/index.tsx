@@ -4,6 +4,7 @@ import OverlayLoading from "@/components/OverlayLoading";
 import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useState, useEffect, FC } from "react";
+import { toast } from "react-toastify";
 import { set } from "zod";
 
 const source = Source_Sans_3({
@@ -66,6 +67,9 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 		);
 		if (res.status == 200) {
 			setStartLoading(false);
+			toast(
+				"Details have been updated. Please refresh the page to view the updated results."
+			);
 		} else {
 			setStartLoading(false);
 			alert("Failed to save reason - " + res.statusText);

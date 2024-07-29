@@ -71,6 +71,7 @@ export type apartment = {
 	image: string | null;
 	location: string;
 	no_of_bedrooms: number;
+	city:string;
 	description: string;
 	no_of_toilets: number;
 	inside: string | null;

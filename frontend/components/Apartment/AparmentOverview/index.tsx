@@ -7,6 +7,7 @@ import downIcon from "@/public/Icons/Image.svg";
 import React, { useState, FC } from "react";
 import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
+import { toast } from "react-toastify";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -40,16 +41,24 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 	const handleSubmit = async () => {
 		try {
 			const formdata = new FormData();
-			if (overview.furnishing_status)
-				formdata.append("furnishing_status", overview.furnishing_status);
-			if (overview.facing) formdata.append("facing", overview.facing);
-			if (overview.water_supply)
-				formdata.append("water_supply", overview.water_supply);
-			if (overview.floor) formdata.append("floor", overview.floor);
-			if (overview.non_veg_allowed)
-				formdata.append("non_veg_allowed", overview.non_veg_allowed);
-			if (overview.gated_security)
-				formdata.append("gated_security", overview.gated_security);
+			if (overview && overview.furnishing_status)
+				formdata.append(
+					"furnishing_status",
+					overview && overview.furnishing_status
+				);
+			if (overview && overview.facing)
+				formdata.append("facing", overview && overview.facing);
+			if (overview && overview.water_supply)
+				formdata.append("water_supply", overview && overview.water_supply);
+			if (overview && overview.floor)
+				formdata.append("floor", overview && overview.floor);
+			if (overview && overview.non_veg_allowed)
+				formdata.append(
+					"non_veg_allowed",
+					overview && overview.non_veg_allowed
+				);
+			if (overview && overview.gated_security)
+				formdata.append("gated_security", overview && overview.gated_security);
 
 			const res = await api.patch(
 				"/apartment/update/overview/" + props.id.toString() + "/",
@@ -59,6 +68,9 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 			if (res.status === 200) {
 				setShowLoading(false);
 				setIsEditMode(false);
+				toast(
+					"Overview have been updated. Please refresh the page to view the updated results."
+				);
 			} else {
 				setShowLoading(false);
 				console.error("Failed to save changes:", res.data);
@@ -119,7 +131,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								<p>Furnishing Status</p>
 								{isEditMode ? (
 									<select
-										value={overview.furnishing_status || ""}
+										value={(overview && overview.furnishing_status) || ""}
 										onChange={(e) =>
 											handleOverviewChange("furnishing_status", e.target.value)
 										}
@@ -131,7 +143,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 										<option value="none">None</option>
 									</select>
 								) : (
-									<p>{overview.furnishing_status}</p>
+									<p>{overview && overview.furnishing_status}</p>
 								)}
 							</div>
 						</div>
@@ -145,7 +157,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								<p>Facing</p>
 								{isEditMode ? (
 									<select
-										value={overview.facing || ""}
+										value={(overview && overview.facing) || ""}
 										onChange={(e) =>
 											handleOverviewChange("facing", e.target.value)
 										}
@@ -158,7 +170,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 										<option value="south">South</option>
 									</select>
 								) : (
-									<p>{overview.facing}</p>
+									<p>{overview && overview.facing}</p>
 								)}
 							</div>
 						</div>
@@ -173,14 +185,14 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								{isEditMode ? (
 									<input
 										type="text"
-										value={overview.water_supply || ""}
+										value={(overview && overview.water_supply) || ""}
 										onChange={(e) =>
 											handleOverviewChange("water_supply", e.target.value)
 										}
 										className="border rounded px-2 py-1"
 									/>
 								) : (
-									<p>{overview.water_supply}</p>
+									<p>{overview && overview.water_supply}</p>
 								)}
 							</div>
 						</div>
@@ -195,14 +207,14 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								{isEditMode ? (
 									<input
 										type="text"
-										value={overview.floor || ""}
+										value={(overview && overview.floor) || ""}
 										onChange={(e) =>
 											handleOverviewChange("floor", e.target.value)
 										}
 										className="border rounded px-2 py-1"
 									/>
 								) : (
-									<p>{overview.floor}</p>
+									<p>{overview && overview.floor}</p>
 								)}
 							</div>
 						</div>
@@ -236,7 +248,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								<p>Non-Veg Allowed</p>
 								{isEditMode ? (
 									<select
-										value={overview.non_veg_allowed || ""}
+										value={(overview && overview.non_veg_allowed) || ""}
 										onChange={(e) =>
 											handleOverviewChange("non_veg_allowed", e.target.value)
 										}
@@ -247,7 +259,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 										<option value="no">No</option>
 									</select>
 								) : (
-									<p>{overview.non_veg_allowed}</p>
+									<p>{overview && overview.non_veg_allowed}</p>
 								)}
 							</div>
 						</div>
@@ -261,7 +273,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								<p>Gated Security</p>
 								{isEditMode ? (
 									<select
-										value={overview.gated_security || ""}
+										value={(overview && overview.gated_security) || ""}
 										onChange={(e) =>
 											handleOverviewChange("gated_security", e.target.value)
 										}
@@ -272,7 +284,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 										<option value="no">No</option>
 									</select>
 								) : (
-									<p>{overview.gated_security}</p>
+									<p>{overview && overview.gated_security}</p>
 								)}
 							</div>
 						</div>
@@ -341,14 +353,14 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.furnishing_status || ""}
+//                   value={overview && overview.furnishing_status || ""}
 //                   onChange={(e) =>
 //                     handleOverviewChange("furnishing_status", e.target.value)
 //                   }
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.furnishing_status}</p>
+//                 <p>{overview && overview.furnishing_status}</p>
 //               )}
 //             </div>
 //           </div>
@@ -359,14 +371,14 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.facing || ""}
+//                   value={overview && overview.facing || ""}
 //                   onChange={(e) =>
 //                     handleOverviewChange("facing", e.target.value)
 //                   }
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.facing}</p>
+//                 <p>{overview && overview.facing}</p>
 //               )}
 //             </div>
 //           </div>
@@ -377,14 +389,14 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.water_supply || ""}
+//                   value={overview && overview.water_supply || ""}
 //                   onChange={(e) =>
 //                     handleOverviewChange("water_supply", e.target.value)
 //                   }
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.water_supply}</p>
+//                 <p>{overview && overview.water_supply}</p>
 //               )}
 //             </div>
 //           </div>
@@ -395,12 +407,12 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.floor || ""}
+//                   value={overview && overview.floor || ""}
 //                   onChange={(e) => handleOverviewChange("floor", e.target.value)}
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.floor}</p>
+//                 <p>{overview && overview.floor}</p>
 //               )}
 //             </div>
 //           </div>
@@ -427,14 +439,14 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.non_veg_allowed || ""}
+//                   value={overview && overview.non_veg_allowed || ""}
 //                   onChange={(e) =>
 //                     handleOverviewChange("non_veg_allowed", e.target.value)
 //                   }
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.non_veg_allowed}</p>
+//                 <p>{overview && overview.non_veg_allowed}</p>
 //               )}
 //             </div>
 //           </div>
@@ -445,14 +457,14 @@ export default ApartmentOverview;
 //               {isEditMode ? (
 //                 <input
 //                   type="text"
-//                   value={overview.gated_security || ""}
+//                   value={overview && overview.gated_security || ""}
 //                   onChange={(e) =>
 //                     handleOverviewChange("gated_security", e.target.value)
 //                   }
 //                   className="border rounded px-2 py-1"
 //                 />
 //               ) : (
-//                 <p>{overview.gated_security}</p>
+//                 <p>{overview && overview.gated_security}</p>
 //               )}
 //             </div>
 //           </div>

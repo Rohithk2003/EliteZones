@@ -1,3 +1,4 @@
+import { addApartment } from "@/actions/addApartment";
 import React from "react";
 
 export default function AddApartment() {
@@ -16,7 +17,10 @@ export default function AddApartment() {
 					</p>
 				</div>
 				<div className="p-6">
-					<form className="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<form
+						action={addApartment}
+						className="grid grid-cols-1 md:grid-cols-2 gap-6"
+					>
 						<div className="flex flex-col gap-4">
 							<div className="grid gap-2">
 								<label
@@ -28,6 +32,7 @@ export default function AddApartment() {
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="name"
+									name="name"
 									placeholder="Luxury Loft Apartment"
 								/>
 							</div>
@@ -41,6 +46,7 @@ export default function AddApartment() {
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="square-footage"
+									name="square_feet"
 									placeholder="1,500 sq ft"
 									type="number"
 								/>
@@ -55,6 +61,7 @@ export default function AddApartment() {
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="image"
+									name="image"
 									type="file"
 								/>
 							</div>
@@ -68,6 +75,7 @@ export default function AddApartment() {
 								<textarea
 									className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="description"
+									name="description"
 									rows={5}
 									placeholder="Describe your apartment..."
 								></textarea>
@@ -77,11 +85,12 @@ export default function AddApartment() {
 									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
 									htmlFor="price"
 								>
-									Pric
+									Price
 								</label>
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="price"
+									name="cost"
 									placeholder="$2,500"
 									type="number"
 								/>
@@ -98,6 +107,7 @@ export default function AddApartment() {
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="location"
+									name="location"
 									placeholder="123 Main St"
 								/>
 							</div>
@@ -111,20 +121,23 @@ export default function AddApartment() {
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 									id="city"
+									name="city"
 									placeholder="San Francisco"
 								/>
 							</div>
+
 							<div className="grid gap-2">
 								<label
 									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="state"
+									htmlFor="zip"
 								>
-									State
+									No of toilets
 								</label>
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="state"
-									placeholder="CA"
+									id="toilet"
+									name="no_of_toilets"
+									placeholder="94101"
 								/>
 							</div>
 							<div className="grid gap-2">
@@ -132,23 +145,27 @@ export default function AddApartment() {
 									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
 									htmlFor="zip"
 								>
-									Zip Code
+									No of bedrooms
 								</label>
 								<input
 									className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="zip"
+									id="toilet"
+									name="no_of_bedrooms"
 									placeholder="94101"
 								/>
 							</div>
 						</div>
+						<div className="flex items-center p-6">
+							<div className="flex justify-end">
+								<button
+									type="submit"
+									className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 h-10 px-4 py-2"
+								>
+									List Apartment
+								</button>
+							</div>
+						</div>
 					</form>
-				</div>
-				<div className="flex items-center p-6">
-					<div className="flex justify-end">
-						<button className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 h-10 px-4 py-2">
-							List Apartment
-						</button>
-					</div>
 				</div>
 			</div>
 		</div>

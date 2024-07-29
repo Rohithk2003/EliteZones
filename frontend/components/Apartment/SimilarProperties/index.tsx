@@ -24,7 +24,7 @@ interface apartmentQueryResults {
 	apartments_on_current_page: number;
 	results: apartment[];
 }
-export default function SimilarProperties() {
+export default function SimilarProperties({ city }: { city: string }) {
 	let {
 		data,
 		error,
@@ -37,7 +37,10 @@ export default function SimilarProperties() {
 		isLoading: boolean;
 		isValidating: boolean;
 		mutate: () => void;
-	} = useSWR(`${backendUrl}${apartmentApi}${allApartment}`, fetcher);
+	} = useSWR(
+		`${backendUrl}${apartmentApi}${allApartment}?city=${city}`,
+		fetcher
+	);
 	return (
 		<div className={`w-full min-h-72 p-4 border shadow-xl bg-white `}>
 			<div
@@ -73,7 +76,7 @@ export default function SimilarProperties() {
 						"w-full bg-main min-h-10 p-2  text-white flex justify-center items-center"
 					}
 				>
-					More 3 BHK Properties for rent in Sahakar Nagar
+					More 3 BHK Properties for rent in {city}
 				</div>
 			</div>
 		</div>
