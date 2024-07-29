@@ -169,7 +169,6 @@ const Apartment_list = () => {
 	return (
 		<>
 			<FilterComponent />
-
 			<div className="flex flex-col gap-2 justify-center items-center">
 				<Path />
 				<QueryResultsHeading location={searchParams.get("search")} />

@@ -2,7 +2,7 @@ import React from "react";
 
 export default function AddApartment() {
 	return (
-		<div>
+		<div className="w-full min-h-screen flex justify-center items-center">
 			<div
 				className="rounded-lg border bg-card text-card-foreground shadow-sm max-w-4xl mx-auto p-6 sm:p-8 md:p-10"
 				data-v0-t="card"
@@ -11,7 +11,9 @@ export default function AddApartment() {
 					<h3 className="whitespace-nowrap tracking-tight text-3xl font-bold">
 						List Your Apartment
 					</h3>
-					<p className="text-sm text-muted-foreground">Enter t</p>
+					<p className="text-sm text-muted-foreground">
+						Enter the details below to advertise your property.
+					</p>
 				</div>
 				<div className="p-6">
 					<form className="grid grid-cols-1 md:grid-cols-2 gap-6">
