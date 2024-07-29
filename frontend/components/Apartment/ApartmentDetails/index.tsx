@@ -139,7 +139,13 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 								<div className="flex flex-col justify-center text-wrap whitespace-break-spaces items-center">
 									{editMode ? (
 										<input
-											type="text"
+											type={
+												detail.type === "Deposit" ||
+												detail.type === "Sq.Ft" ||
+												detail.type === "Non-negotiable"
+													? "number"
+													: "text"
+											}
 											value={detail.value}
 											onChange={(e) => detail.setValue(e.target.value)}
 											className="block w-full px-3 py-2 border rounded"
@@ -147,7 +153,10 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 									) : (
 										<p>{detail.text}</p>
 									)}
-									<p className="text-gray-500">{detail.type}</p>
+									<p className="text-gray-500">
+										{detail.type}{" "}
+										{detail.type === "Non-negotiable" ? "(per-month)" : ""}
+									</p>
 								</div>
 							</div>
 						))}

@@ -6,6 +6,8 @@ import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 // import { ReduxProvider } from "@/app/redux/provider";
 import { GeistSans } from "geist/font/sans";
+import "react-multi-carousel/lib/styles.css";
+
 const inter = Inter({ subsets: ["latin"] });
 import { GeistMono } from "geist/font/mono";
 export const metadata: Metadata = {

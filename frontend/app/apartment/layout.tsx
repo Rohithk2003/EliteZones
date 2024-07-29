@@ -7,6 +7,8 @@ import FilterComponent from "@/components/Filter/FilterComponent";
 import CheckLoggedIn from "@/lib/handlers";
 import { Bounce, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import "react-multi-carousel/lib/styles.css";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ export default function RootLayout({
 			{children}{" "}
 			<ToastContainer
 				theme="dark"
+				autoClose={3000}
 				hideProgressBar={true}
 				transition={Bounce}
 			/>
