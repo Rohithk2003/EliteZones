@@ -84,23 +84,26 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 				<div className="flex justify-center flex-row text-sm items-center gap-2 p-2">
 					<p className="text-sm w-14">Nearby: </p>
 					<ul className="flex flex-row flex-wrap gap-2 w-full">
-						{nearby.map((amenity, index) => (
-							<li
-								key={index}
-								className="bg-[#F2F2F2] text-black w-max text-xs flex justify-end rounded-md p-1 items-center"
-							>
-								{isEditMode ? (
-									<input
-										type="text"
-										value={amenity}
-										onChange={(e) => handleNearbyChange(index, e.target.value)}
-										className="block w-full px-2 py-1 border rounded"
-									/>
-								) : (
-									amenity
-								)}
-							</li>
-						))}
+						{nearby &&
+							nearby.map((amenity, index) => (
+								<li
+									key={index}
+									className="bg-[#F2F2F2] text-black w-max text-xs flex justify-end rounded-md p-1 items-center"
+								>
+									{isEditMode ? (
+										<input
+											type="text"
+											value={amenity}
+											onChange={(e) =>
+												handleNearbyChange(index, e.target.value)
+											}
+											className="block w-full px-2 py-1 border rounded"
+										/>
+									) : (
+										amenity
+									)}
+								</li>
+							))}
 					</ul>
 				</div>
 			</div>

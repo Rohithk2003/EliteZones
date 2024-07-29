@@ -34,7 +34,7 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<nav
-			className={`${styles["navbar-con"]}  relative lg:mx-10 mx-2 h-20 py-5 font-imfell flex justify-between items-center`}
+			className={` lg:mx-10 relative mx-2 h-20 py-5 font-inter flex justify-between items-center`}
 		>
 			<div
 				className={"min-w-1/2 flex  flex-row gap-10 items-center justify-start"}

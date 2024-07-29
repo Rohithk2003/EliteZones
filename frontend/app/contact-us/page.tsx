@@ -7,7 +7,7 @@ import { useSession } from "next-auth/react";
 import LoadingButton from "@/components/LoadingButton";
 
 export default function Contact() {
-	const { data: session } = useSession();
+	const { data: session, update } = useSession();
 	const [name, setName] = React.useState("");
 	const [email, setEmail] = React.useState("");
 	const [phone, setPhone] = React.useState("");
@@ -28,6 +28,9 @@ export default function Contact() {
 			setLoading(true);
 			const response = await SendContactRequest(formdata, session.access);
 			if (response.status === "success") {
+				await update({
+					credits: session.user.credits - 1,
+				});
 				window.location.href = "/apartment/" + apartment_id;
 			} else {
 				alert(response.message);

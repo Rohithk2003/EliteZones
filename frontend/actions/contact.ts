@@ -7,7 +7,7 @@ export async function SendContactRequest(formdata: FormData, access: string) {
 			"Content-Type": "multipart/form-data",
 		},
 	});
-	if (response.status === 200) {
+	if (response.status === 200 || response.status === 201) {
 		return {
 			status: "success",
 			message: "Your message has been sent",

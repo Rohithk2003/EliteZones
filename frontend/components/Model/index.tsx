@@ -17,13 +17,13 @@ export default function PopupModel({
 }) {
 	return (
 		<div
-			className={`overflow-y-auto  overflow-x-hidden flex justify-center items-center fixed ${showModel ? "z-[5000] opacity-1 translate-y-0" : "opacity-0 z-[-10] translate-y-1"} transform transition-all ease-in-out duration-300    w-full h-screen`}
+			className={`overflow-y-auto  overflow-x-hidden flex justify-center top-0 items-center fixed ${showModel ? "z-[5000] opacity-1 translate-y-0" : "opacity-0 z-[-10] translate-y-1"} transform transition-all ease-in-out duration-300    w-full h-screen`}
 		>
 			<div
 				onClick={() => {
 					setShowModel(false);
 				}}
-				className="bg-black absolute z-[10] top-0 left-0 w-full h-screen opacity-[0.2]"
+				className="bg-black absolute z-[10] top-0 left-0 w-full h-screen opacity-[0.8]"
 			></div>
 			<div className="relative p-4 w-full z-[11] max-w-lg h-full md:h-auto ">
 				<div className="relative p-4 bg-white rounded-lg shadow  md:p-8">

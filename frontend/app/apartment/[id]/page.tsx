@@ -66,7 +66,10 @@ export default async function Apartment({
 							props={data.apartmentoverview}
 						/>
 
-						<ApartmentDescription description={data.description} />
+						<ApartmentDescription
+							description={data.description}
+							apartment_id={data.id}
+						/>
 						<ApartmentAmenities amenities={data.amenities} />
 					</div>
 					<div className={"w-full"}>
