@@ -9,4 +9,5 @@ urlpatterns = [
     path("add/",views.ApartmentCreateView.as_view(),name="apartmentcreate"),
     path("update/<int:id>/",views.ApartmentUpdateView.as_view(),name="apartmentupdate"),
     path("update/features/<int:id>/",views.ApartmentFeaturesUpdateView.as_view(),name="apartmentfeaturesupdate"),
+    path("update/overview/<int:id>/",views.ApartmentOverviewUpdateView.as_view(),name="apartmentoverviewupdate"),
 ]

@@ -145,3 +145,11 @@ class ApartmentFeaturesUpdateView(generics.UpdateAPIView):
         instance.possession = possession_data
         instance.save()
         return super().update(request, *args, **kwargs)
+    
+class ApartmentOverviewUpdateView(generics.UpdateAPIView):
+    serializer_class = ApartmentOverviewSerializer
+    permission_classes = [permissions.AllowAny]
+    queryset = ApartmentOverview.objects.all()
+    lookup_field = "id"
+    def update(self, request, *args, **kwargs):
+        return super().update(request, *args, **kwargs)

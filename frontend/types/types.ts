@@ -96,6 +96,7 @@ export type apartmentFeaturesType = {
 };
 
 export type ApartmentOverviewType = {
+	id: number;
 	furnishing_status: string;
 	water_supply: string;
 	facing: string;
