@@ -110,7 +110,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								}
 								setIsEditMode(!isEditMode);
 							}}
-							className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
+							className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
 						>
 							{isEditMode ? "Save" : "Edit"}
 						</button>

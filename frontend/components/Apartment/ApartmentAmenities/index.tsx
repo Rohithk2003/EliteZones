@@ -37,8 +37,8 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({ amenities }) => {
         <p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>Amenities</p>
         <button
           onClick={() => setIsEditMode(!isEditMode)}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-700 focus:outline-none"
-        >
+          className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
+          >
           {isEditMode ? "Save" : "Edit"}
         </button>
       </div>
