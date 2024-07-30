@@ -12,6 +12,7 @@ import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import { MdEdit } from "react-icons/md";
+import { convertDateToRequiredFormat } from "@/lib/helpers";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -317,7 +318,9 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 												<p>
 													{value
 														? value.toString()
-															? value.toString()
+															? key === "posted_on"
+																? convertDateToRequiredFormat(value.toString())
+																: value.toString()
 															: "Null"
 														: "Null"}
 												</p>

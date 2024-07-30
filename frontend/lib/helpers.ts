@@ -14,3 +14,23 @@ export function formatIndianNumber(number: number | null) {
 	}
 	return fractionalPart ? integerPart + "." + fractionalPart : integerPart;
 }
+export function convertDateToRequiredFormat(date: string) {
+	const months: {
+		[key: number]: string;
+	} = {
+		1: "Jan",
+		2: "Feb",
+		3: "Mar",
+		4: "Apr",
+		5: "May",
+		6: "Jun",
+		7: "Jul",
+		8: "Aug",
+		9: "Sep",
+		0: "Oct",
+		11: "Nov",
+		12: "Dec",
+	};
+	const [year, month, day] = date.split("-");
+	return `${day} ${months[parseInt(month)]} ${year}`;
+}
