@@ -10,6 +10,7 @@ import "react-multi-carousel/lib/styles.css";
 import PopupImageModel from "@/components/ImageModel";
 import EditmageModel from "@/components/EditImageModel";
 import { MdEdit } from "react-icons/md";
+import { toast } from "react-toastify";
 
 interface ApartmentNearbyProps {
 	props: apartment;
@@ -68,9 +69,10 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 			setIsEditMode(false);
 			setIsNearbyEditMode(false);
 			setStartLoading(false);
+			toast.success("Changes saved successfully");
 		} else {
 			setStartLoading(false);
-			alert("Failed to save changes" + res.data);
+			toast.error("Failed to save changes");
 		}
 	};
 
