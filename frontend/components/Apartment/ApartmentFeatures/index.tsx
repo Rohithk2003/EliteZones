@@ -115,12 +115,11 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			} else {
 				message = "Please fill in all fields";
 			}
-			toast(message);
+			toast.error(message);
 			return;
 		}
 
 		formdata.forEach((value, key) => {
-			console.log(key, value);
 			formdata.delete(key);
 		});
 
@@ -141,11 +140,11 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		) {
 			setIsEditMode(false);
 			setStartLoading(false);
-			toast(
+			toast.success(
 				"Features have been updated. Please refresh the page to view the updated results."
 			);
 		} else {
-			alert("Failed to save changes" + res.data.detail);
+			toast.error("Failed to save changes" + res.data.detail);
 			setStartLoading(false);
 		}
 	};

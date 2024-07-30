@@ -45,12 +45,12 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 			setShowLoading(false);
 
 			setIsEditMode(false);
-			toast(
+			toast.success(
 				"Description has been updated. Please refresh the page to view the updated results."
 			);
 		} else {
 			setShowLoading(false);
-			alert("Failed to save changes" + res.data);
+			toast.error("Failed to save changes" + res.data);
 		}
 	};
 	useEffect(() => {

@@ -4,6 +4,7 @@ import { Source_Sans_3 } from "next/font/google";
 import React, { useState, FC } from "react";
 import { FaCloudShowersWater } from "react-icons/fa6";
 import { MdDelete, MdEdit } from "react-icons/md";
+import { toast } from "react-toastify";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -46,10 +47,15 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 		setShowLoading(true);
 		const formdata = new FormData();
 		formdata.append("amenities", JSON.stringify(editableAmenities));
-		const response = await api.patch(
-			"/apartment/update/" + apartment_id + "/",
-			formdata
-		);
+		try {
+			const response = await api.patch(
+				"/apartment/update/" + apartment_id + "/",
+				formdata
+			);
+			toast.success("Amenities Updated Successfully");
+		} catch (e: any) {
+			toast.error("Failed to update Amenities" + e.message);
+		}
 		setShowLoading(false);
 	};
 	return (

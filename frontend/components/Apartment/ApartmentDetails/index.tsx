@@ -42,7 +42,6 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 		if (deposit) formdata.append("deposit", deposit);
 		if (squareFeet) formdata.append("square_feet", squareFeet);
 		if (perMonth) formdata.append("per_month", perMonth);
-		//
 		setStartLoading(true);
 		const res = await api.patch(
 			"/apartment/update/" + apartment_id.toString() + "/",
@@ -50,12 +49,12 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 		);
 		if (res.status == 200) {
 			setStartLoading(false);
-			toast(
+			toast.success(
 				"Details have been updated. Please refresh the page to view the updated results."
 			);
 		} else {
 			setStartLoading(false);
-			alert("Failed to save reason - " + res.statusText);
+			toast.error("Failed to save reason - " + res.statusText);
 		}
 	};
 

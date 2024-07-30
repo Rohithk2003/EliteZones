@@ -92,7 +92,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 				} else {
 					message = "Please fill in all fields";
 				}
-				toast(message);
+				toast.error(message);
 				setShowLoading(false);
 				return;
 			}
@@ -100,18 +100,16 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 			if (res.status >= 200 && res.status < 300) {
 				setShowLoading(false);
 				setIsEditMode(false);
-				toast(
+				toast.success(
 					"Overview have been updated. Please refresh the page to view the updated results."
 				);
 			} else {
 				setShowLoading(false);
-				console.error("Failed to save changes:", res.data);
-				alert("Failed to save changes: " + res.data);
+				toast.error("Failed to save changes: " + res.data);
 			}
 		} catch (error: any) {
 			setShowLoading(false);
-			console.error("Error while saving changes:", error);
-			alert("Error while saving changes: " + error.message);
+			toast.error("Error while saving changes: " + error.message);
 		}
 	};
 
