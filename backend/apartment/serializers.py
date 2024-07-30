@@ -65,7 +65,6 @@ class ApartmentSerializer(serializers.ModelSerializer):
         model = Apartment
         fields = "__all__"
     def get_nearby(self,obj):
-        print(obj,obj.nearby)
         if not obj.nearby:
             return None
         nearbyareas = obj.nearby.all()

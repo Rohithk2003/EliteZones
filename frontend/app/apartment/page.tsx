@@ -88,16 +88,16 @@ const Apartment_list = () => {
 	}, [currentPageNumber]);
 
 	useEffect(() => {
-		if (data) {
+		if (data && !error) {
 			setLastPage(data.total_pages);
 			setTotalSearchResults(data.count);
-
 			setFilteredData(data.results);
 		}
 	}, [data, searchParams]);
 	useEffect(() => {
 		buildQuery();
 	}, [searchParams]);
+
 	if (error)
 		return (
 			<div
@@ -133,37 +133,37 @@ const Apartment_list = () => {
 				Loading
 			</div>
 		);
-
-	return (
-		<>
-			<FilterComponent />
-			<div className="flex flex-col gap-2 justify-center items-center">
-				{/* <Path /> */}
-				<QueryResultsHeading location={searchParams.get("search")} />
-				<QueryFilter
-					no_of_results_page={filteredData?.length}
-					total_results={totalSearchResults}
-				/>
-				{filteredData && <ApartmentListing apartments={filteredData} />}
-				<div className="w-full p-5 flex justify-center gap-3 items-center">
-					<button
-						onClick={goToPrevPage}
-						disabled={currentPageNumber === 1}
-						className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-					>
-						Previous Page
-					</button>
-					<button
-						onClick={goToNextPage}
-						disabled={currentPageNumber === lastPage}
-						className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-					>
-						Next Page
-					</button>
+	if (!error)
+		return (
+			<>
+				<FilterComponent />
+				<div className="flex flex-col gap-2 justify-center items-center">
+					{/* <Path /> */}
+					<QueryResultsHeading location={searchParams.get("search")} />
+					<QueryFilter
+						no_of_results_page={filteredData?.length}
+						total_results={totalSearchResults}
+					/>
+					{filteredData && <ApartmentListing apartments={filteredData} />}
+					<div className="w-full p-5 flex justify-center gap-3 items-center">
+						<button
+							onClick={goToPrevPage}
+							disabled={currentPageNumber === 1}
+							className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+						>
+							Previous Page
+						</button>
+						<button
+							onClick={goToNextPage}
+							disabled={currentPageNumber === lastPage}
+							className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+						>
+							Next Page
+						</button>
+					</div>
 				</div>
-			</div>
-		</>
-	);
+			</>
+		);
 };
 
 export default Apartment_list;

@@ -38,7 +38,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
         serializer = self.get_serializer(apartments, many=True)
         return self.get_paginated_response(serializer.data, paginator, apartments)
     def get_queryset(self):
-            queryset = Apartment.objects.all()
+            queryset = Apartment.objects.all().order_by("-date_posted")
             search = self.request.query_params.get('search', None)
             bed = self.request.query_params.get('bed', None)
             city = self.request.query_params.get('city', None)
@@ -50,13 +50,21 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
                     Q(location__contains=search) |
                     Q(nearby__area__contains=search)
                 ).distinct()
-            
+            try:
+                if cost_max:
+                    cost_max = int(cost_max)
+                if cost_min:
+                    cost_min = int(cost_min)
+            except Exception as e:
+                raise ValidationError({"Error":"Cost should be an integer"})
             if bed:
                 queryset = queryset.filter(no_of_bedrooms=bed)
+                print("######################")
             if cost_min:
-                        queryset = queryset.filter(cost__gte=cost_min)
+                queryset = queryset.filter(cost__gte=int(cost_min))
             if cost_max:
-                queryset = queryset.filter(cost__lte=cost_max)
+                queryset = queryset.filter(cost__lte=int(cost_max))
+                print(queryset)
             if city:
                 queryset = queryset.filter(city=city)
             return queryset

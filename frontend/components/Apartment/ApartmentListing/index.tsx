@@ -27,7 +27,7 @@ export default function ApartmentListing({
 			className={`flex flex-col h-max w-full md:p-12 p-2 ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"} ${source.className}`}
 		>
 			<div
-				className={`min-h-[50vh] ${apartments && apartments.length == 0 ? "hidden" : "flex"}  flex-row ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full flex-wrap gap-8`}
+				className={`min-h-[50vh] ${apartments && apartments.length == 0 ? "hidden" : "grid"}  xl:grid-cols-3 sm:grid-cols-2 ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full  gap-4 xl:gap-8`}
 			>
 				{apartments &&
 					apartments.map((apartment, index) => {

@@ -36,7 +36,7 @@ class ApartmentImage(models.Model):
 
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
-    cost = models.CharField(max_length=300)
+    cost = models.IntegerField(max_length=300)
     location = models.CharField(max_length=300)
     no_of_bedrooms = models.IntegerField()
     city = models.CharField(max_length=500)
