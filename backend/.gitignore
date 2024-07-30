@@ -7,3 +7,4 @@ apartment/__pycache__/
 api/migrations
 apartment/migrations
 elitezones/migrations
+.fleet

@@ -114,29 +114,33 @@ class ApartmentUpdateView(generics.UpdateAPIView):
     lookup_field = "id"
     def update(self,request,*args,**kwargs):
         amneties_data = request.data.get("amenities")
-        if (amneties_data):
+        nearby_data = request.data.get("nearby")
+        instance: Apartment = self.get_object()
+
+        if amneties_data:
             amneties_data = json.loads(amneties_data)
-            instance : Apartment = self.get_object()
             instance.amenities.clear()
             for amnety_data in amneties_data:
                 amnety, created = Amnety.objects.get_or_create(amnety=amnety_data)
                 if not instance.amenities.filter(id=amnety.id).exists():
                     instance.amenities.add(amnety)
             instance.save()
-            serializer = self.get_serializer(instance)
-            return super().update(request,*args,**kwargs)
-        elif request.data.get("nearby"):
-            instance : Apartment = self.get_object()
-            nearby_data  = json.loads(request.data.get("nearby"))
-            for nearby_data in nearby_data:
-                nearby, created = Nearby.objects.get_or_create(area=nearby_data)
+
+        if nearby_data:
+            nearby_data = json.loads(nearby_data)
+            for nearby_info in nearby_data:
+                nearby, created = Nearby.objects.get_or_create(area=nearby_info)
                 if not instance.nearby.filter(id=nearby.id).exists():
                     instance.nearby.add(nearby)
-                instance.save()
-            serializer = self.get_serializer(instance)
-            return super().update(request,*args,**kwargs)
-        else:
-            return super().update(request,*args,**kwargs)
+            instance.save()
+
+        images = request.FILES.getlist("images")
+        if images:
+            for image in images:
+                apartment_image = ApartmentImage.objects.create(image=image)
+                instance.images.add(apartment_image)
+            instance.save()
+        return super().update(request,*args,**kwargs)
 class ApartmentFeaturesUpdateView(generics.UpdateAPIView):
     serializer_class = ApartmentFeaturesSerializer
     permission_classes = [permissions.AllowAny]
