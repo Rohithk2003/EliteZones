@@ -99,12 +99,23 @@ export default function ProfileComponent({
 					</div>
 				</div>
 				<ul className="p-2">
-					<Link
-						href={"/add-apartment"}
-						className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
-					>
-						Add Apartment
-					</Link>
+					{session?.user.is_admin && (
+						<>
+							<Link
+								href={"/add-apartment"}
+								className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+							>
+								Add Apartment
+							</Link>
+							<Link
+								href={"/contact-requests"}
+								className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+							>
+								Contact Requests
+							</Link>
+						</>
+					)}
+
 					<Link
 						href={"/logout"}
 						className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"

@@ -91,7 +91,7 @@ class AppointmentListCreateView(generics.ListCreateAPIView):
         serializer.save(user_id=self.request.user)
     def get_queryset(self):
         user = self.request.user
-        return Appointment.objects.filter(user_id=user.id)
+        return Appointment.objects.filter()
     
     
 class ApartmentCreateView(generics.CreateAPIView):
