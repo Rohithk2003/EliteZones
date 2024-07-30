@@ -64,7 +64,6 @@ export const authOptions: NextAuthOptions = {
 					gender,
 					is_payment_completed,
 				}: DecodedJWT = jwtDecode(token.access);
-				console.log(jwtDecode(token.access));
 				return {
 					...token,
 					exp,

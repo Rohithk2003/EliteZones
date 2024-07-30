@@ -7,6 +7,7 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Q
 from rest_framework import status
 import json
+from rest_framework.exceptions import ValidationError
 
 class ApartmentCreateListView(generics.ListCreateAPIView):
     serializer_class = ApartmentSerializer
@@ -154,3 +155,20 @@ class ApartmentOverviewUpdateView(generics.UpdateAPIView):
     lookup_field = "id"
     def update(self, request, *args, **kwargs):
         return super().update(request, *args, **kwargs)
+class ApartmentFeaturesCreateView(generics.CreateAPIView):
+    serializer_class = ApartmentFeaturesSerializer
+    permission_classes = [permissions.AllowAny]
+    queryset = ApartmentFeatures.objects.all()
+    def perform_create(self, serializer):
+        preferred_tenant_data = self.request.data.get("preferred_tenant",None)
+        possession_data = self.request.data.get("possession",None)
+        if preferred_tenant_data:
+            preferred_tenant, created = Tenant.objects.get_or_create(tenant=preferred_tenant_data)
+        else:
+            raise ValidationError({"Error":"Preferred tenant is required"})
+        if possession_data:
+            possession_data,created = Possession.objects.get_or_create(possession=possession_data)
+        else:
+            raise ValidationError({"Error":"Possession is required"})
+        if serializer.is_valid(raise_exception=True):
+            serializer.save(preferred_tenant=preferred_tenant,possession=possession_data)

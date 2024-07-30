@@ -95,7 +95,7 @@ export type apartmentFeaturesType = {
 	parking: string;
 	age_of_building: string;
 	balcony: number;
-	posted_on: Date;
+	posted_on: Date | null;
 };
 
 export type ApartmentOverviewType = {

@@ -79,7 +79,7 @@ export default function ApartmentListing({
 							</div>
 						</div>
 					) : (
-						<div>
+						<div className="h-[50vh]">
 							<div className="w-full h-screen flex justify-center items-center">
 								<p className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
 									We could not get any apartments.

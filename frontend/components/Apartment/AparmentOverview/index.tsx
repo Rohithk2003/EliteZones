@@ -184,7 +184,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								<p>Water Supply</p>
 								{isEditMode ? (
 									<select
-										value={overview.water_supply || ""}
+										value={(overview && overview.water_supply) || ""}
 										onChange={(e) =>
 											handleOverviewChange("water_supply", e.target.value)
 										}
@@ -196,7 +196,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 										<option value="none">None</option>
 									</select>
 								) : (
-									<p>{overview.water_supply}</p>
+									<p>{overview && overview.water_supply}</p>
 								)}
 							</div>
 						</div>

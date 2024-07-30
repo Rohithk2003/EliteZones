@@ -8,6 +8,7 @@ urlpatterns = [
     path("appointment/",views.AppointmentListCreateView.as_view(),name="appointment"),
     path("add/",views.ApartmentCreateView.as_view(),name="apartmentcreate"),
     path("update/<int:id>/",views.ApartmentUpdateView.as_view(),name="apartmentupdate"),
+      path("add/features/",views.ApartmentFeaturesCreateView.as_view(),name="apartmentfeaturesupdate"),
     path("update/features/<int:id>/",views.ApartmentFeaturesUpdateView.as_view(),name="apartmentfeaturesupdate"),
     path("update/overview/<int:id>/",views.ApartmentOverviewUpdateView.as_view(),name="apartmentoverviewupdate"),
 ]

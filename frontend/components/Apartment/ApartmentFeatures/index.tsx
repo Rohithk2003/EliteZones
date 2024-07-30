@@ -10,6 +10,7 @@ import { IoIosPricetag } from "react-icons/io";
 import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
+import { AxiosError } from "axios";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -26,6 +27,18 @@ interface ApartmentFeaturesProps {
 	no_of_bedrooms: number;
 }
 
+const featuresData: apartmentFeaturesType = {
+	age_of_building: "",
+	parking: "",
+	possession: "",
+	preferred_tenant: "",
+	property_type: "",
+	balcony: 0,
+	id: 0,
+	no_of_bedrooms: 0,
+	posted_on: null,
+};
+
 const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	props,
 	apartment_id,
@@ -40,9 +53,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [location, setLocation] = useState(apartment_location);
 	const [cost, setCost] = useState(apartment_cost);
 	const [bedroom, setBedroom] = useState(no_of_bedrooms);
-	const [features, setFeatures] = useState(props);
+	const [features, setFeatures] = useState(props ? props : featuresData);
 	const [startLoading, setStartLoading] = useState(false);
-
 	const handleFeatureChange = (
 		key: keyof apartmentFeaturesType,
 		value: any
@@ -53,8 +65,9 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		}));
 	};
 	const handleSave = async () => {
-		setStartLoading(true);
+		// setStartLoading(true);
 		const formdata = new FormData();
+
 		if (features.age_of_building)
 			formdata.append("age_of_building", features.age_of_building);
 		if (features.no_of_bedrooms)
@@ -67,14 +80,37 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			formdata.append("property_type", features.property_type);
 		if (features.balcony)
 			formdata.append("balcony", features.balcony.toString());
-		const res = await api.patch(
-			`/apartment/update/features/${props.id.toString()}/`,
-			formdata
-		);
+		let res;
+		try {
+			if (!props) {
+				formdata.append("apartment_id", apartment_id);
+				res = await api.post(`/apartment/add/features/`, formdata);
+			} else {
+				res = await api.patch(
+					`/apartment/update/features/${props.id.toString()}/`,
+					formdata
+				);
+			}
+		} catch (e) {
+			const error: AxiosError = e;
+			let message = "";
+			if (error.response?.data)
+				Object.keys(error.response?.data).map((key: string, index) => {
+					if (index == 0)
+						message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${error.response?.data[key]}\n`;
+				});
+			else {
+				message = "Please fill in all fields";
+			}
+			toast(message);
+			return;
+		}
+
 		formdata.forEach((value, key) => {
 			console.log(key, value);
 			formdata.delete(key);
 		});
+
 		if (name) formdata.append("name", name);
 		if (location) formdata.append("location", location);
 		if (cost) formdata.append("cost", cost);
@@ -83,7 +119,12 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			`/apartment/update/${apartment_id}/`,
 			formdata
 		);
-		if (res.status == 200 && res1.status == 200) {
+		if (
+			res.status >= 200 &&
+			res.status < 300 &&
+			res1.status >= 200 &&
+			res1.status < 300
+		) {
 			setIsEditMode(false);
 			setStartLoading(false);
 			toast(
@@ -181,6 +222,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								</p>
 							</div>
 						</div>
+
 						{features &&
 							Object.entries(features)
 								.filter(([key]) => key !== "apartment_id" && key !== "id")
@@ -213,7 +255,13 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 													className="text-black text-sm border rounded px-2 py-1"
 												/>
 											) : (
-												<p>{value.toString()}</p>
+												<p>
+													{value
+														? value.toString()
+															? value.toString()
+															: "Null"
+														: "Null"}
+												</p>
 											)}
 											<p className="text-gray-400 text-sm">
 												{key.replace(/_/g, " ")}

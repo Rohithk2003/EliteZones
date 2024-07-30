@@ -9,6 +9,12 @@ export default function AddApartment() {
 	const handleSubmit = async (formData: FormData) => {
 		const res: any = await addApartment(formData);
 		let message = "";
+		if (!res.error) {
+			message = "Apartment listed successfully";
+			toast(message);
+			setShowLoading(false);
+			return;
+		}
 		Object.keys(res.error).map((key: string, index) => {
 			if (index == 0)
 				message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${res.error[key]}\n`;
