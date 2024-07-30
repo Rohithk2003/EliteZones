@@ -3,18 +3,25 @@ import PopupModel from "@/components/Model";
 import { useSession } from "next-auth/react";
 import { redirect, useRouter } from "next/navigation";
 import React from "react";
+import api from "../api";
 
 export default function Payment() {
 	const router = useRouter();
-	const { update } = useSession();
+	const { data: session, update } = useSession();
 	const [title, setTitle] = React.useState("");
 	const [message, setMessage] = React.useState("");
 	const [showModel, setShowModel] = React.useState(false);
 	const [confirmAction, setConfirmAction] = React.useState(() => () => {});
 	const handlePayment = async () => {
-		if (true) {
+		if (session) {
 			const res = await update({ credits: 50 });
-			if (res) {
+			const formdata = new FormData();
+			formdata.append("credits", "50");
+			const updateCredits = await api.patch(
+				"/api/update/credits/" + session?.user.user_id + "/",
+				formdata
+			);
+			if (res && updateCredits) {
 				setTitle("Payment Success");
 				setMessage("Payment was successful");
 				setShowModel(true);

@@ -12,4 +12,5 @@ urlpatterns = [
     path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("token/verify/", TokenVerifyView.as_view(), name="token_verify"),
     path("auth/register/", RegisterView.as_view(), name="auth_register"),
+    path("update/credits/<int:id>/", UpdateCredits.as_view(), name="update_credits"),
 ]
