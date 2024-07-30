@@ -18,20 +18,22 @@ export default function EditmageModel({
 	}[];
 	apartment_id: number;
 }) {
-	const [localImages, setLocalImages] = useState(images);
+	const [localImages, setLocalImages] = useState<any>(images);
 
 	const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const files = e.target.files[0];
-		setLocalImages((prevImages) => [...prevImages, files]);
+		const files = e.target.files && e.target.files[0];
+		setLocalImages((prevImages: any) => [...prevImages, files]);
 	};
 
 	const handleDeleteImage = (id: number) => {
-		setLocalImages((prevImages) => prevImages.filter((img) => img.id !== id));
+		setLocalImages((prevImages: any) =>
+			prevImages.filter((img: any) => img.id !== id)
+		);
 	};
 
 	const handleSaveChanges = async () => {
 		const formData = new FormData();
-		localImages.forEach((image) => {
+		localImages.forEach((image: any) => {
 			formData.append("images", image);
 		});
 
@@ -67,7 +69,7 @@ export default function EditmageModel({
 							<div className="font-bold text-xl">No Images were added</div>
 						)}
 						{localImages &&
-							localImages.map((image, index) => (
+							localImages.map((image: any, index: number) => (
 								<div
 									key={index}
 									className="relative group"
