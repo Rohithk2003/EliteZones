@@ -78,7 +78,9 @@ class ApartmentSerializer(serializers.ModelSerializer):
         amenities = obj.amenities.all()
         return list(amenity.amnety for amenity in amenities)
     def get_cityObject(self,obj):
-        return obj.cityObject.city
+        if obj.cityObject:
+            return obj.cityObject.city
+        return None
 
 class AppointmentSerializer(serializers.ModelSerializer):
     
