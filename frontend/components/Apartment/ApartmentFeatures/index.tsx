@@ -259,7 +259,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 					</div>
 				)}
 				<div className="h-max flex w-full items-end justify-end bg-gray-100">
-					<div className="grid grid-cols-2 place-content-end justify-end items-end w-full h-full">
+					<div className="grid grid-cols-1 md:grid-cols-2 place-content-end justify-end items-end w-full h-full">
 						<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
 							<Image
 								src={downIcon}
