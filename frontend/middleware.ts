@@ -23,5 +23,5 @@ export default withAuth(async function middleware(req) {
 	}
 });
 export const config = {
-	matcher: ["/apartment", "/contact-us"],
+	matcher: [ "/contact-us"],
 };

@@ -28,9 +28,9 @@ export default async function Apartment({
 		console.log(e);
 	}
 	const session = await getServerSession(authOptions);
-	if (!session) {
-		redirect("/auth/login");
-	}
+	// if (!session) {
+	// 	redirect("/auth/login");
+	// }
 	if (!data) {
 		return <NoApartmentWithGivenId />;
 	}
@@ -39,7 +39,7 @@ export default async function Apartment({
 			<ApartmentDetails
 				details={data}
 				isEditMode={false}
-				is_admin={session.user.is_admin}
+				is_admin={session ? session.user.is_admin : false}
 				apartment_id={data.id}
 			/>
 			<div className={" h-full flex justify-start flex-col xl:mx-20  items-center"}>
@@ -54,7 +54,7 @@ export default async function Apartment({
 						apartment_location={data.location}
 						apartment_cost={data.cost}
 						apartment_id={data.id.toString()}
-						is_admin={session.user.is_admin}
+						is_admin={session ? session.user.is_admin : false}
 					/>
 				</div>
 				<div
@@ -71,19 +71,19 @@ export default async function Apartment({
 							bathroom={data.no_of_toilets}
 							props={data.apartmentoverview}
 							apartment_id={data.id}
-							is_admin={session.user.is_admin}
-						/>
+						is_admin={session && session.user ? session.user.is_admin : false}
+ 								/>
 
 						<ApartmentDescription
 							description={data.description}
 							apartment_id={data.id}
-							is_admin={session.user.is_admin}
-						/>
+						is_admin={session && session.user ? session.user.is_admin : false}
+ 								/>
 						<ApartmentAmenities
 							amenities={data.amenities}
 							apartment_id={data.id}
-							is_admin={session.user.is_admin}
-						/>
+						is_admin={session && session.user ? session.user.is_admin : false}
+ 								/>
 					</div>
 					<div className={"w-full"}>
 						<SimilarProperties city={data.city} />
