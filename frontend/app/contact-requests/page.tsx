@@ -1,9 +1,7 @@
 import React from "react";
 import api from "../api";
-import { toast } from "react-toastify";
-import { NoDataFound } from "@/components/component/no-data-found";
+
 import { NoDataFoundWithoutButton } from "@/components/component/no-data-found-without-button";
-import { apartment } from "@/types/types";
 interface appointment {
 	id: number;
 	name: string;
@@ -54,8 +52,11 @@ export default async function ContactRequests() {
 
 						<tbody className="divide-y x divide-gray-200">
 							{res.data &&
-								res.data.map((appointment: appointment) => (
-									<tr className="p-5 divide-x-2">
+								res.data.map((appointment: appointment, index: number) => (
+									<tr
+										key={index}
+										className="p-5 divide-x-2"
+									>
 										<td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">
 											{appointment.id}
 										</td>
