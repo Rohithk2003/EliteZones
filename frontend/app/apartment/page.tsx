@@ -1,6 +1,6 @@
 "use client";
+import { useInView } from "react-intersection-observer";
 import ApartmentListing from "@/components/Apartment/ApartmentListing";
-import Path from "@/components/Query/Path";
 import QueryFilter from "@/components/Query/QueryFilter/page";
 import QueryResultsHeading from "@/components/Query/QueryResult";
 import useSWR from "swr";
@@ -11,9 +11,6 @@ import { apartment } from "@/types/types";
 import { NoDataFound } from "@/components/component/no-data-found";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useDebouncedCallback } from "use-debounce";
-import CheckLoggedIn from "@/lib/handlers";
-import { useSession } from "next-auth/react";
 import FilterComponent from "@/components/Filter/FilterComponent";
 
 interface apartmentQueryResults {
@@ -32,6 +29,17 @@ const Apartment_list = () => {
 	const pathname = usePathname();
 	const { replace } = useRouter();
 	const [lastPage, setLastPage] = useState(0);
+
+	// Intersection Observer hooks
+	const { ref: filterRef, inView: filterInView } = useInView({
+		threshold: 0.1,
+	});
+	const { ref: resultsRef, inView: resultsInView } = useInView({
+		threshold: 0.1,
+	});
+	const { ref: listingRef, inView: listingInView } = useInView({
+		threshold: 0.1,
+	});
 
 	const buildQuery = () => {
 		let query = `${backendUrl}${apartmentApi}${allApartment}?page=${currentPageNumber}`;
@@ -53,28 +61,21 @@ const Apartment_list = () => {
 		return query;
 	};
 
-	const {
-		data,
-		error,
-		isLoading,
-		isValidating,
-		mutate,
-	}: {
-		data: apartmentQueryResults;
-		error: Error | undefined;
-		isLoading: boolean;
-		isValidating: boolean;
-		mutate: () => void;
-	} = useSWR(buildQuery, fetcher, {
-		revalidateOnFocus: false,
-		revalidateOnReconnect: true,
-	});
+	const { data, error, isLoading, isValidating, mutate } = useSWR(
+		buildQuery,
+		fetcher,
+		{
+			revalidateOnFocus: false,
+			revalidateOnReconnect: true,
+		}
+	);
 
 	const goToNextPage = () => {
-		if (currentPageNumber <= lastPage) {
+		if (currentPageNumber < lastPage) {
 			setCurrentPageNumber(currentPageNumber + 1);
 		}
 	};
+
 	const goToPrevPage = () => {
 		if (currentPageNumber > 1) {
 			setCurrentPageNumber(currentPageNumber - 1);
@@ -94,76 +95,66 @@ const Apartment_list = () => {
 			setFilteredData(data.results);
 		}
 	}, [data, searchParams]);
-	useEffect(() => {
-		buildQuery();
-	}, [searchParams]);
 
 	if (error)
 		return (
-			<div
-				className={
-					"flex w-full flex-row gap-3 h-screen justify-center items-center"
-				}
-			>
+			<div className="flex w-full flex-row gap-3 h-screen justify-center items-center">
 				<NoDataFound mutate={mutate} />
 			</div>
 		);
 
-	if (!isLoading && isValidating) {
+	if (isLoading || isValidating)
 		return (
-			<div
-				className={
-					"flex w-full flex-row gap-3 h-screen justify-center items-center"
-				}
-			>
+			<div className="flex w-full flex-row gap-3 h-screen justify-center items-center">
 				<Spinner />
-				Refreshing
+				{isLoading ? "Loading" : "Refreshing"}
 			</div>
 		);
-	}
 
-	if (isLoading)
-		return (
+	return (
+		<>
 			<div
-				className={
-					"flex w-full flex-row gap-3 h-screen justify-center items-center"
-				}
+				ref={filterRef}
+				className={`transition-opacity duration-700 ${filterInView ? "opacity-100" : "opacity-0"}`}
 			>
-				<Spinner />
-				Loading
-			</div>
-		);
-	if (!error)
-		return (
-			<>
 				<FilterComponent />
-				<div className="flex flex-col gap-2 justify-center items-center">
-					{/* <Path /> */}
+			</div>
+			<div className="flex flex-col gap-2 justify-center items-center">
+				<div
+					ref={resultsRef}
+					className={`transition-opacity duration-700 ${resultsInView ? "opacity-100" : "opacity-0"}`}
+				>
 					<QueryResultsHeading location={searchParams.get("search")} />
 					<QueryFilter
 						no_of_results_page={filteredData?.length}
 						total_results={totalSearchResults}
 					/>
-					{filteredData && <ApartmentListing apartments={filteredData} />}
-					<div className="w-full p-5 flex justify-center gap-3 items-center">
-						<button
-							onClick={goToPrevPage}
-							disabled={currentPageNumber === 1}
-							className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-						>
-							Previous Page
-						</button>
-						<button
-							onClick={goToNextPage}
-							disabled={currentPageNumber === lastPage}
-							className={`${filteredData?.length === 0 && "hidden"} border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
-						>
-							Next Page
-						</button>
-					</div>
 				</div>
-			</>
-		);
+				<div
+					ref={listingRef}
+					className={`transition-opacity duration-700 ${listingInView ? "opacity-100" : "opacity-0"}`}
+				>
+					{filteredData && <ApartmentListing apartments={filteredData} />}
+				</div>
+				<div className="w-full p-5 flex justify-center gap-3 items-center">
+					<button
+						onClick={goToPrevPage}
+						disabled={currentPageNumber === 1}
+						className={`border hover:bg-main transition-all duration-300 ${currentPageNumber === 1 ? "bg-main text-white" : "bg-transparent text-black"} ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					>
+						Previous Page
+					</button>
+					<button
+						onClick={goToNextPage}
+						disabled={currentPageNumber === lastPage}
+						className={`border hover:bg-main ${currentPageNumber === lastPage ? "bg-main text-white" : "bg-transparent text-black"} transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-inter rounded-md min-w-20 w-32 h-10 p-3 flex items-center justify-center`}
+					>
+						Next Page
+					</button>
+				</div>
+			</div>
+		</>
+	);
 };
 
 export default Apartment_list;

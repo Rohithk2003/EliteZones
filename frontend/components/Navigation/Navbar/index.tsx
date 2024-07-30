@@ -37,7 +37,7 @@ const navOptions = [
 const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
-		<nav className={`border-b shadow-md`}>
+		<nav className={`border-b fade-in shadow-md`}>
 			<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 				<div
 					className={

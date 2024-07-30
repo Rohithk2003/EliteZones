@@ -60,3 +60,15 @@
 .source-sans {
 	font-family: "Source Sans 3", "serif";
 }
+
+@keyframes fadein {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.fade-in {
+	animation: fadein 1s ease-in-out;
+}
