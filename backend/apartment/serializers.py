@@ -53,9 +53,14 @@ class ApartmentNearbySerializer(serializers.ModelSerializer):
     class Meta:
         model = Nearby
         fields = ["area"]
+class CitySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = City
+        fields = ["city"]
 
 class ApartmentSerializer(serializers.ModelSerializer):
     sold_to = UserSerializer(read_only=True)
+    cityObject=serializers.SerializerMethodField()
     images = ApartmentImageSerializer(many=True,read_only=True)
     apartmentfeatures = ApartmentFeaturesSerializer(read_only=True)
     apartmentoverview = ApartmentOverviewSerializer(read_only=True)
@@ -72,8 +77,11 @@ class ApartmentSerializer(serializers.ModelSerializer):
     def get_amenities(self, obj):
         amenities = obj.amenities.all()
         return list(amenity.amnety for amenity in amenities)
+    def get_cityObject(self,obj):
+        return obj.cityObject.city
 
 class AppointmentSerializer(serializers.ModelSerializer):
+    
     apartment_id = serializers.SerializerMethodField()
     class Meta:
         model = Appointment

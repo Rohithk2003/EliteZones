@@ -59,7 +59,6 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
                 raise ValidationError({"Error":"Cost should be an integer"})
             if bed:
                 queryset = queryset.filter(no_of_bedrooms=bed)
-                print("######################")
             if cost_min:
                 queryset = queryset.filter(cost__gte=int(cost_min))
             if cost_max:

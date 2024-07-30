@@ -6,10 +6,10 @@ class Country(models.Model):
     def __str__(self):
         return self.country
 class City(models.Model):
-    country = models.OneToOneField(to=Country,on_delete=models.CASCADE,related_name="city_country")
+    id = models.AutoField(primary_key=True)
     city = models.CharField(max_length=1000)
     def __str__(self):
-        return f"{self.country.country} : {self.city}"
+        return  self.city
 
 class Possession(models.Model):
     possession = models.CharField(max_length=300)
@@ -34,12 +34,14 @@ class ApartmentImage(models.Model):
     image = models.ImageField(upload_to="apartment/")
 
 
+
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.IntegerField(max_length=300)
     location = models.CharField(max_length=300)
     no_of_bedrooms = models.IntegerField()
     city = models.CharField(max_length=500)
+    cityObject = models.ForeignKey(to=City, on_delete=models.CASCADE,null=True,blank=True, related_name="apartmentcity")
     no_of_toilets = models.IntegerField()
     square_feet = models.IntegerField()
     images = models.ManyToManyField(to=ApartmentImage,related_name="apartmentimages")
