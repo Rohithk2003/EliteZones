@@ -38,7 +38,7 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<nav className={`border-b shadow-md`}>
-			<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-inter flex justify-between items-center">
+			<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 				<div
 					className={
 						"min-w-1/2 flex  flex-row gap-10 items-center justify-start"
@@ -60,14 +60,14 @@ const Navbar = async () => {
 					</Link>
 					<ul
 						className={
-							"lg:flex hidden flex-grow flex-row gap-5 items-center h-full font-inter text-[14px] leading-[21px]"
+							"lg:flex hidden flex-grow flex-row gap-5 items-center h-full font-source text-[14px] leading-[21px]"
 						}
 					>
 						{navOptions.map((item, index) => {
 							return (
 								<a
 									key={index}
-									className={"text-center"}
+									className={"text-center font-source"}
 									href={item.link}
 								>
 									{item.name}
@@ -76,9 +76,9 @@ const Navbar = async () => {
 						})}
 					</ul>
 				</div>
-				<div className="max-w-1/2 lg:flex hidden justify-end  font-inter  items-center">
+				<div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
 					<div className="xl:flex flex-row pr-5 hidden">
-						<div className="flex flex-row font-inter justify-center items-center p-[6px] gap-3 ">
+						<div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
 							<CiPhone
 								className="text-primary"
 								size={22}
@@ -90,7 +90,7 @@ const Navbar = async () => {
 								+91 98765 43210
 							</a>
 						</div>
-						<div className="flex flex-row font-inter justify-center items-center p-[6px] gap-3 ">
+						<div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
 							<CiMail
 								className="text-primary"
 								size={22}

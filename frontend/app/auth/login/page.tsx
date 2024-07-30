@@ -51,7 +51,7 @@ export default function Login() {
 					"You have successfully logged in, redirecting you please wait...",
 				alertHandler: setShowAlert,
 			});
-			window.location.href = "/creditscheck";
+			window.location.href = "/apartment";
 		}
 		setbuttonClicked(false);
 	};
