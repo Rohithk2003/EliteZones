@@ -1,8 +1,6 @@
 .hero {
-	
 	min-height: 100vh;
-	background: linear-gradient(rgba(251, 133, 0, 0.7), rgba(251, 133, 0, 0.7)),
-		url("../../public/HomePage/hero.jpeg");
+	background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
