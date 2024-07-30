@@ -72,6 +72,7 @@ export default async function Apartment({
 						<ApartmentOverview
 							bathroom={data.no_of_toilets}
 							props={data.apartmentoverview}
+							apartment_id={data.id}
 						/>
 
 						<ApartmentDescription

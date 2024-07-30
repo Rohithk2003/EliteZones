@@ -8,6 +8,8 @@ import React, { useState, FC } from "react";
 import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
+import { AxiosError } from "axios";
+import { set } from "zod";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -17,6 +19,7 @@ const source = Source_Sans_3({
 interface ApartmentOverviewProps {
 	props: ApartmentOverviewType;
 	bathroom: number;
+	apartment_id: number;
 }
 
 const defaultOverview: ApartmentOverviewType = {
@@ -32,6 +35,7 @@ const defaultOverview: ApartmentOverviewType = {
 const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 	props = defaultOverview,
 	bathroom,
+	apartment_id,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [overview, setOverview] = useState(props);
@@ -59,13 +63,35 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 				);
 			if (overview && overview.gated_security)
 				formdata.append("gated_security", overview && overview.gated_security);
+			let res;
+			try {
+				if (!props) {
+					formdata.append("apartment_id", apartment_id.toString());
+					res = await api.post("/apartment/add/overview/", formdata);
+				} else {
+					res = await api.patch(
+						"/apartment/update/overview/" + props.id.toString() + "/",
+						formdata
+					);
+				}
+			} catch (e: any) {
+				const error: AxiosError = e;
+				let message = "";
+				if (error.response?.data) {
+					const errormessage: any = error.response?.data;
+					Object.keys(errormessage as any).map((key: string, index) => {
+						if (index == 0)
+							message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${errormessage[key]}\n`;
+					});
+				} else {
+					message = "Please fill in all fields";
+				}
+				toast(message);
+				setShowLoading(false);
+				return;
+			}
 
-			const res = await api.patch(
-				"/apartment/update/overview/" + props.id.toString() + "/",
-				formdata
-			);
-
-			if (res.status === 200) {
+			if (res.status >= 200 && res.status < 300) {
 				setShowLoading(false);
 				setIsEditMode(false);
 				toast(

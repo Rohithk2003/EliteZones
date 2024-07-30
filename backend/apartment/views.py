@@ -172,3 +172,10 @@ class ApartmentFeaturesCreateView(generics.CreateAPIView):
             raise ValidationError({"Error":"Possession is required"})
         if serializer.is_valid(raise_exception=True):
             serializer.save(preferred_tenant=preferred_tenant,possession=possession_data)
+class ApartmentOverviewCreateView(generics.CreateAPIView):
+    serializer_class = ApartmentOverviewSerializer
+    permission_classes = [permissions.AllowAny]
+    queryset = ApartmentOverview.objects.all()
+    def perform_create(self, serializer):
+        if serializer.is_valid(raise_exception=True):
+            serializer.save()
