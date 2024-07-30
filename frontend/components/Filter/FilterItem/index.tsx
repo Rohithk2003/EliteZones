@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { formatIndianNumber } from "@/lib/helpers";
 
 export default function FilterItem({
 	filter,
@@ -22,11 +23,15 @@ export default function FilterItem({
 
 	const handleSearch = (filter: string, value: string) => {
 		const params = new URLSearchParams(searchParams);
+		const data =
+			filter === "cost_min" || filter === "cost_max"
+				? value.replaceAll(",", "")
+				: value;
 		if (!params.get(filter.toLocaleLowerCase())) {
-			params.set(filter.toLocaleLowerCase(), value);
+			params.set(filter.toLocaleLowerCase(), data);
 		} else {
 			params.delete(filter.toLocaleLowerCase());
-			params.set(filter.toLocaleLowerCase(), value);
+			params.set(filter.toLocaleLowerCase(), data);
 		}
 		replace(`${pathname}?${params.toString()}`);
 	};
@@ -59,28 +64,40 @@ export default function FilterItem({
 					if (dropdownElement.length > 0) {
 						Array.from(dropdownElement).forEach((item) => {
 							if (item.getAttribute("data-index") != index.toString()) {
-								item.classList.remove("absolute");
-								item.classList.remove("opened");
-								item.classList.add("hidden");
+								if (!item.classList.contains("opened")) {
+									item.classList.remove("absolute");
+									item.classList.remove("opened");
+									item.classList.add("hidden");
+								} else {
+									item.classList.add("absolute");
+									item.classList.add("opened");
+									item.classList.remove("hidden");
+								}
 							}
 						});
 					}
 				}}
 				className={`${
 					filter.name !== "Featured" ? "md:flex hidden" : "flex"
-				} font-inter max-w-44 test gap-2 h-10 border hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center justify-center`}
+				} font-inter w-44 test gap-2 h-10 border hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center justify-center`}
 			>
 				{(filter.path === "cost_max" || filter.path === "cost_min") &&
 				value !== filter.name
-					? "$"
+					? "₹"
 					: ""}
-				{value}
+				{value === filter.name
+					? searchParams.get(filter.path)
+						? filter.path === "cost_min" || filter.path === "cost_max"
+							? `₹${formatIndianNumber(parseInt(searchParams.get(filter.path) as string))}`
+							: searchParams.get(filter.path)
+						: filter.name
+					: value}
 				<MdOutlineKeyboardArrowDown />
 			</div>
 			<div
 				data-index={index}
-				className={`z-[4000] top-10 drop shadow-xl border bg-white rounded-xl w-44 mh-max flex flex-col p-3 ${
-					showDropDown ? "absolute opened" : "hidden"
+				className={`z-[4000] top-10 drop shadow-xl border bg-white rounded-xl max-w-44 h-max flex flex-col p-3 ${
+					showDropDown ? "absolute  opened" : "hidden"
 				}`}
 			>
 				{filter.values.map((filterData, idx) => (
@@ -94,7 +111,7 @@ export default function FilterItem({
 						key={idx}
 					>
 						{filter.path === "cost_max" || filter.path === "cost_min"
-							? "$ "
+							? "₹"
 							: ""}
 						{filterData}
 					</div>

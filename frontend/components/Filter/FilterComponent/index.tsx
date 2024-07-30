@@ -27,12 +27,12 @@ const filterProps = [
 	{
 		name: "Min Price",
 		path: "cost_min",
-		values: ["100000", "300000"],
+		values: ["0", "50,000", "1,00,000", "2,00,000", "5,00,000"],
 	},
 	{
 		name: "Max Price",
 		path: "cost_max",
-		values: ["200000", "400000"],
+		values: ["1,00,000", "2,00,000", "5,00,000", "10,00,000", "20,00,000"],
 	},
 	{
 		name: "Bed",
@@ -73,12 +73,12 @@ export default function FilterComponent() {
 	}, [params]);
 
 	return (
-		<div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-start">
+		<div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-end">
 			{filterProps.map((filterVal, index) => {
 				return (
 					<div
 						key={index}
-						className="flex flex-row gap-4"
+						className="flex flex-row md:gap-4 w-full md:w-auto"
 					>
 						<FilterItem
 							index={index}
@@ -86,13 +86,13 @@ export default function FilterComponent() {
 							reset={resetFilters}
 						/>
 						{index == 2 && (
-							<div className="relative">
+							<div className="relative w-full">
 								<input
 									onChange={(e) => {
 										handleSearch(e.target.value);
 									}}
 									defaultValue={searchParams.get("search")?.toString()}
-									className="border pl-10 border-gray-400 z-9 placeholder:text-gray-300 p-2 rounded-md w-96"
+									className="border pl-10 border-gray-400 z-9 placeholder:text-gray-300 p-2 rounded-md w-full md:w-96"
 									placeholder="Country, State, City, Postal code"
 								/>
 								<CiSearch
@@ -108,10 +108,10 @@ export default function FilterComponent() {
 				onClick={() => {
 					setShowFilterSidebar(!showFilterSidebar);
 				}}
-				className="max-w-44 font-inter test gap-2 h-10 border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center flex justify-center"
+				className=" w-28 font-inter test text-sm h-10 border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 md:rounded-full p-4 text-center items-center flex justify-center"
 			>
 				<LuSettings2 />
-				Filters
+				{showFilterSidebar ? "Hide Filters" : "Show Filters"}
 			</div>
 			{filtersApplied && (
 				<div
@@ -127,7 +127,7 @@ export default function FilterComponent() {
 				Map
 			</div>
 			<div
-				className={`z-50 top-[15%] left-0 max-w-96 pt-10 px-2 min-h-44 font-inter border-0! fixed shadow-xl border rounded-xl bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-130%]"} transition-all ease-in-out duration-500`}
+				className={`z-50 top-0 left-0 max-w-96 pt-2 px-2 min-h-44 font-inter border-0! fixed shadow-xl border  bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-130%]"} transition-all ease-in-out duration-500`}
 			>
 				<SidebarFilters />
 			</div>

@@ -91,39 +91,7 @@ const Apartment_list = () => {
 		if (data) {
 			setLastPage(data.total_pages);
 			setTotalSearchResults(data.count);
-			// const filteredResults = data.results.filter((item) => {
-			// 	const search = searchParams.get("search");
-			// 	const bed = searchParams.get("bed");
-			// 	const cost_min = searchParams.get("cost_min");
-			// 	const cost_max = searchParams.get("cost_max");
 
-			// 	let matchesSearch: boolean | undefined = true;
-			// 	let matchesBed = true;
-			// 	let matchesCost = true;
-
-			// 	if (search) {
-			// 		matchesSearch =
-			// 			item.name.includes(search) ||
-			// 			item.location.includes(search) ||
-			// 			item.nearby?.some((nearbyItem) => nearbyItem.includes(search));
-			// 	}
-
-			// 	if (bed) {
-			// 		matchesBed = item.no_of_bedrooms === parseInt(bed);
-			// 	}
-
-			// 	if (cost_min) {
-			// 		matchesCost =
-			// 			matchesCost && parseInt(item.cost) >= parseInt(cost_min);
-			// 	}
-
-			// 	if (cost_max) {
-			// 		matchesCost =
-			// 			matchesCost && parseInt(item.cost) <= parseInt(cost_max);
-			// 	}
-
-			// 	return matchesSearch && matchesBed && matchesCost;
-			// });
 			setFilteredData(data.results);
 		}
 	}, [data, searchParams]);
@@ -170,7 +138,7 @@ const Apartment_list = () => {
 		<>
 			<FilterComponent />
 			<div className="flex flex-col gap-2 justify-center items-center">
-				<Path />
+				{/* <Path /> */}
 				<QueryResultsHeading location={searchParams.get("search")} />
 				<QueryFilter
 					no_of_results_page={filteredData?.length}

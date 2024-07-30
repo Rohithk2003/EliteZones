@@ -1,4 +1,7 @@
 import { Input } from "@/components/ui/input";
+import Image from "next/image";
+import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo2 from "@/public/HomePage/logo2.png";
 import {
 	Accordion,
 	AccordionItem,
@@ -21,6 +24,20 @@ export function SidebarFilters() {
 	return (
 		<div className="flex md:hidden min-h-screen w-full">
 			<aside className="bg-background  w-full flex flex-col gap-6">
+				<Link href="/">
+					<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
+						<Image
+							className="w-20 h-full object-contain"
+							src={logo1}
+							alt="logo1"
+						/>
+						<Image
+							className="w-40 object-scale-down h-full"
+							src={logo2}
+							alt="logo2"
+						/>
+					</div>
+				</Link>
 				<div className="flex items-center gap-2">
 					<SearchIcon className="w-5 h-5 text-muted-foreground" />
 					<Input
@@ -144,7 +161,7 @@ export function SidebarFilters() {
 										<SelectTrigger className="w-full">
 											<SelectValue placeholder="Select" />
 										</SelectTrigger>
-										<SelectContent>
+										<SelectContent className="bg-white">
 											<SelectItem value="0">₹0</SelectItem>
 											<SelectItem value="50000">₹50,000</SelectItem>
 											<SelectItem value="100000">₹1,00,000</SelectItem>
@@ -160,13 +177,11 @@ export function SidebarFilters() {
 									>
 										Max Price
 									</Label>
-									<Select
-										defaultValue="1000000"
-									>
+									<Select defaultValue="1000000">
 										<SelectTrigger className="w-full">
 											<SelectValue placeholder="Select" />
 										</SelectTrigger>
-										<SelectContent>
+										<SelectContent className="bg-white">
 											<SelectItem value="100000">₹1,00,000</SelectItem>
 											<SelectItem value="200000">₹2,00,000</SelectItem>
 											<SelectItem value="500000">₹5,00,000</SelectItem>

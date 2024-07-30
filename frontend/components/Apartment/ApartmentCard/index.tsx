@@ -4,6 +4,7 @@ import { IoBedOutline } from "react-icons/io5";
 import { PiBathtub } from "react-icons/pi";
 import { apartment } from "@/types/types";
 import Link from "next/link";
+import { formatIndianNumber } from "@/lib/helpers";
 
 export default function ApartmentCard({ props }: { props: apartment }) {
 	return (
@@ -29,7 +30,9 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 				</div>
 				<div className="w-full h-full flex flex-col gap-3 p-4 pt-4">
 					<p className="text-xl ">{props.name}</p>
-					<p className="text-sm text-gray-500">INR ₹ {props.cost}</p>
+					<p className="text-sm text-gray-500">
+						INR ₹ {formatIndianNumber(parseInt(props.cost))}
+					</p>
 					<p className="text-gray-500 text-sm">{props.location}</p>
 					<ul className="flex  text-sm flex-row flex-wrap gap-3">
 						<li className="flex flex-row gap-1 justify-center items-center text-gray-500">

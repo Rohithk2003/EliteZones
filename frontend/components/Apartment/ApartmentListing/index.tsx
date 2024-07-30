@@ -24,7 +24,7 @@ export default function ApartmentListing({
 	const searchParams = useSearchParams();
 	return (
 		<div
-			className={`flex flex-col h-max w-full p-12 ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"} ${source.className}`}
+			className={`flex flex-col h-max w-full md:p-12 p-2 ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"} ${source.className}`}
 		>
 			<div
 				className={`min-h-[50vh] ${apartments && apartments.length == 0 ? "hidden" : "flex"}  flex-row ${apartments && apartments.length == 1 ? " justify-start items-start" : " justify-center items-center"}  w-full flex-wrap gap-8`}
@@ -42,7 +42,9 @@ export default function ApartmentListing({
 			</div>
 			{apartments && apartments.length == 0 && (
 				<div className="h-96">
-					{searchParams.get("search") ? (
+					{searchParams.get("search") ||
+					searchParams.get("cost_min") ||
+					searchParams.get("cost_max") ? (
 						<div
 							className={`flex h-96 flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 lg:px-8 ${inter.className}`}
 						>
@@ -72,15 +74,14 @@ export default function ApartmentListing({
 									No results found
 								</h1>
 								<p className="mt-4 text-muted-foreground">
-									Sorry, we couldn&apos;t find any results for your search -{" "}
-									{`"${searchParams.get("search")}"`}. Please try refining your
-									search.
+									Sorry, we couldn&apos;t find any results for your search .
+									Please try refining your search.
 								</p>
 							</div>
 						</div>
 					) : (
-						<div className="h-[50vh]">
-							<div className="w-full h-screen flex justify-center items-center">
+						<div className="max-h-[50vh]">
+							<div className="w-full  flex justify-center items-center">
 								<p className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
 									We could not get any apartments.
 								</p>

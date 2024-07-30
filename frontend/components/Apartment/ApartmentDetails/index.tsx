@@ -1,6 +1,7 @@
 "use client";
 import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
+import { formatIndianNumber } from "@/lib/helpers";
 import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useState, useEffect, FC } from "react";
@@ -12,23 +13,6 @@ const source = Source_Sans_3({
 	weight: "500",
 	subsets: ["latin"],
 });
-
-function formatIndianNumber(number: number | null) {
-	if (!number) {
-		return;
-	}
-	let numStr = number.toString();
-	let [integerPart, fractionalPart] = numStr.split(".");
-	let lastThreeDigits = integerPart.slice(-3);
-	let otherDigits = integerPart.slice(0, -3);
-	if (otherDigits.length > 0) {
-		otherDigits = otherDigits.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
-		integerPart = otherDigits + "," + lastThreeDigits;
-	} else {
-		integerPart = lastThreeDigits;
-	}
-	return fractionalPart ? integerPart + "." + fractionalPart : integerPart;
-}
 
 interface ApartmentDetailsProps {
 	details: apartment;
@@ -148,7 +132,9 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 									{editMode ? (
 										<div className="flex flex-row justify-center items-center">
 											{(detail.type === "Deposit" ||
-												detail.type === "Non-negotiable") && <p className="text-xl pr-2">₹</p>}
+												detail.type === "Non-negotiable") && (
+												<p className="text-xl pr-2">₹</p>
+											)}
 											<input
 												type={
 													detail.type === "Deposit" ||
