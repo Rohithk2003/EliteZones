@@ -175,7 +175,7 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 			</div>
 			{!isEditMode && is_admin && (
 				<div
-					className={`absolute top-0 left-0  flex justify-center items-center ${showEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+					className={`absolute transition-all ease-in-out duration-300 top-0 left-0  flex justify-center items-center ${showEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
 				>
 					<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
 					<button
