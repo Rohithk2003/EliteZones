@@ -105,10 +105,11 @@ class ApartmentUpdateView(generics.UpdateAPIView):
     queryset = Apartment.objects.all()
     lookup_field = "id"
     def update(self,request,*args,**kwargs):
-        amneties_data = request.data.get("amnety")
+        amneties_data = request.data.get("amenities")
         if (amneties_data):
             amneties_data = json.loads(amneties_data)
             instance : Apartment = self.get_object()
+            instance.amenities.clear()
             for amnety_data in amneties_data:
                 amnety, created = Amnety.objects.get_or_create(amnety=amnety_data)
                 if not instance.amenities.filter(id=amnety.id).exists():

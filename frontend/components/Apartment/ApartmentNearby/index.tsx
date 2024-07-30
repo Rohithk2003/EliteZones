@@ -47,13 +47,13 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 	const [confirmAction2, setConfirmAction2] = useState(() => () => {});
 	const [cancelAction2, setCancelAction2] = useState(() => () => {});
 	const handleNearbyChange = (index: number, value: string) => {
-		const newNearby = [...nearby];
+		const newNearby = [...(nearby ? nearby : [])];
 		newNearby[index] = value;
 		setNearby(newNearby);
 	};
 
 	const handleAddNearby = () => {
-		setNearby([...nearby, ""]);
+		setNearby([...(nearby ? nearby : []), ""]);
 	};
 
 	const handleSave = async () => {

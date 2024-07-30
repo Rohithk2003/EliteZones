@@ -115,7 +115,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 							}
 						}}
 						className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
-						>
+					>
 						{isEditMode ? "Save" : "Edit"}
 					</button>
 				</div>
@@ -207,7 +207,7 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 								className="hidden md:block"
 							/>
 							<div className={"flex flex-row gap-3"}>
-								<p>Floor</p>
+								<p>Floor{isEditMode ? " (current floor / max floor )" : ""}</p>
 								{isEditMode ? (
 									<input
 										type="text"

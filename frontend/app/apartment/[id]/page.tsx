@@ -78,7 +78,10 @@ export default async function Apartment({
 							description={data.description}
 							apartment_id={data.id}
 						/>
-						<ApartmentAmenities amenities={data.amenities} />
+						<ApartmentAmenities
+							amenities={data.amenities}
+							apartment_id={data.id}
+						/>
 					</div>
 					<div className={"w-full"}>
 						<SimilarProperties city={data.city} />

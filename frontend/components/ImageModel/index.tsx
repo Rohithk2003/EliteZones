@@ -16,10 +16,10 @@ export default function PopupImageModel({
 	image_url: string;
 }) {
 	useEffect(() => {
-		let img: HTMLElement = document.querySelector(".zoom-in-image");
+		let img: HTMLImageElement | null = document.querySelector(".zoom-in-image");
 		console.log(img);
 		if (img)
-			img.onmousemove = function (e) {
+			img.onmousemove = function (e: any) {
 				e.target.style.setProperty(
 					"--x",
 					(100 * e.offsetX) / e.target.offsetWidth + "%"
@@ -40,15 +40,15 @@ export default function PopupImageModel({
 				}}
 				className="bg-black absolute z-[10] top-0 left-0 w-screen h-screen opacity-[0.8]"
 			></div>
-			<div className="relative p-4  z-[11]  w-full h-[50vh] md:h-auto ">
-				<div className="relative p-4 bg-white rounded-lg shadow  md:p-8">
-					<div className="mb-4 text-sm font-light  ">
+			<div className="relative p-4  z-[11]  w-max ">
+				<div className="relative p-4 bg-white w-max rounded-lg shadow  md:p-8">
+					<div className="mb-4 text-sm font-light w-max h-[50vh]  ">
 						<Image
 							src={image_url}
 							alt="image"
 							width={2000}
-							height={2000}
-							className="object-cover w-full h-full zoom-in-image  bg-cover object-center"
+							height={1000}
+							className="object-cover  zoom-in-image h-full w-full bg-cover object-center"
 						/>
 					</div>
 					<div className="justify-between items-center pt-0 space-y-4 sm:flex sm:space-y-0">

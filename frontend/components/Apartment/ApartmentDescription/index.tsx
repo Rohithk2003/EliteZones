@@ -89,7 +89,7 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 						<textarea
 							value={editableDescription}
 							onChange={(e) => setEditableDescription(e.target.value)}
-							className="w-full h-full border rounded px-2 py-1"
+							className="w-full h-full border rounded p-3"
 						/>
 					) : (
 						editableDescription

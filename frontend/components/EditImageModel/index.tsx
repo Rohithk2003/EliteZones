@@ -25,22 +25,25 @@ export default function EditmageModel({
 			<div className="relative p-4  z-[11]  md:h-auto ">
 				<div className="relative p-4 bg-white rounded-lg shadow  md:p-8">
 					<div className="mb-4 text-sm grid grid-cols-2 gap-10 font-light  ">
-						{images.map((image, index) => (
-							<div key={index}>
-								<Image
-									src={image.image}
-									alt="image"
-									width={2000}
-									className="object-cover size-60  bg-cover object-center"
-									height={2000}
-								/>
-								<div className="w-full flex justify-center items-center p-5">
-                                    <button className="border bg-main text-white p-5 min-w-32 h-2 text-center flex justify-center items-center font-bold font-source rounded-xl">
-                                        Delete
-                                    </button>
-                                </div>
-							</div>
-						))}
+						{!images ||
+							(images.length === 0 && <div className="font-bold text-xl">No Images were added</div>)}
+						{images &&
+							images.map((image, index) => (
+								<div key={index}>
+									<Image
+										src={image.image}
+										alt="image"
+										width={2000}
+										className="object-cover size-60  bg-cover object-center"
+										height={2000}
+									/>
+									<div className="w-full flex justify-center items-center p-5">
+										<button className="border bg-main text-white p-5 min-w-32 h-2 text-center flex justify-center items-center font-bold font-source rounded-xl">
+											Delete
+										</button>
+									</div>
+								</div>
+							))}
 					</div>
 					<div className="justify-between items-center pt-0 space-y-4 sm:flex sm:space-y-0">
 						<div className="items-center space-y-4 sm:space-x-4 sm:flex sm:space-y-0">
