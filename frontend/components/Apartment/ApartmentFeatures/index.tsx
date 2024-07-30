@@ -176,24 +176,40 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 					</div>
 				)}
 
-				<div className="flex flex-col gap-1">
+				<div className="flex flex-col gap-4">
 					{isEditMode ? (
-						<input
-							type="text"
-							value={name}
-							onChange={(e) => setName(e.target.value)}
-							className="text-xl border rounded px-2 py-1"
-						/>
+						<div className="flex justify-start items-center gap-2 flex-row">
+							<label
+								htmlFor="name"
+								className="text-xl"
+							>
+								Name :
+							</label>
+							<input
+								type="text"
+								value={name}
+								onChange={(e) => setName(e.target.value)}
+								className="text-lg border placeholder:text-gray-50 rounded px-2 py-1"
+							/>
+						</div>
 					) : (
 						<p className="text-xl">{name}</p>
 					)}
 					{isEditMode ? (
-						<input
-							type="text"
-							value={location}
-							onChange={(e) => setLocation(e.target.value)}
-							className="text-md text-gray-500 border rounded px-2 py-1"
-						/>
+						<div className="flex justify-start items-center gap-4 flex-row">
+							<label
+								htmlFor="location"
+								className="text-xl"
+							>
+								Location :
+							</label>
+							<input
+								type="text"
+								value={location}
+								onChange={(e) => setLocation(e.target.value)}
+								className="text-md text-gray-500 border rounded px-2 py-1"
+							/>
+						</div>
 					) : (
 						<a
 							href={`https://www.google.com/maps/search/?api=1&query=${location}`}
@@ -204,15 +220,23 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						</a>
 					)}
 					{isEditMode ? (
-						<input
-							type="text"
-							value={cost}
-							onChange={(e) => setCost(e.target.value)}
-							className="text-md text-gray-500 border rounded px-2 py-1"
-						/>
+						<div className="flex justify-start items-center flex-row">
+							<label
+								htmlFor="price"
+								className="text-xl"
+							>
+								Price : <span>₹</span>
+							</label>
+							<input
+								type="text"
+								value={cost}
+								onChange={(e) => setCost(e.target.value)}
+								className="text-md text-gray-500 border rounded px-2 py-1"
+							/>
+						</div>
 					) : (
 						<p className="text-md text-gray-500 flex flex-row gap-2 justify-start items-center">
-							<IoIosPricetag /> ${cost}
+							<IoIosPricetag /> ₹{cost}
 						</p>
 					)}
 				</div>
