@@ -185,7 +185,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 								className="z-20 hover:cursor-pointer"
 							>
 								<MdEdit
-									color="black"
+									color="white"
 									size={32}
 								/>
 							</button>
