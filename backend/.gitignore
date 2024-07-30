@@ -4,3 +4,6 @@ elitezones/__pycache__/
 apartment/__pycache__/
 .idea/
 .fleet/
+api/migrations
+apartment/migrations
+elitezones/migrations
