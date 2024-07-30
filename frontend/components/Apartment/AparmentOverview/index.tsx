@@ -9,7 +9,7 @@ import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
-import { set } from "zod";
+import { MdDelete, MdEdit } from "react-icons/md";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -19,6 +19,7 @@ const source = Source_Sans_3({
 interface ApartmentOverviewProps {
 	props: ApartmentOverviewType;
 	bathroom: number;
+	is_admin: boolean;
 	apartment_id: number;
 }
 
@@ -36,11 +37,13 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 	props = defaultOverview,
 	bathroom,
 	apartment_id,
+	is_admin,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [overview, setOverview] = useState(props);
 	const [bathroomCount, setBathroomCount] = useState(bathroom);
 	const [showLoading, setShowLoading] = useState(false);
+	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
 
 	const handleSubmit = async () => {
 		try {
@@ -126,7 +129,17 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 		<>
 			{showLoading && <OverlayLoading />}
 			<div
-				className={`w-full min-h-56 p-4 border shadow-xl bg-white ${source.className}`}
+				onMouseEnter={() => {
+					if (!showDeleteDiv) {
+						setShowDeleteDiv(true);
+					}
+				}}
+				onMouseLeave={() => {
+					if (showDeleteDiv) {
+						setShowDeleteDiv(false);
+					}
+				}}
+				className={`w-full relative min-h-56 p-4 border shadow-xl bg-white ${source.className}`}
 			>
 				<div
 					className={"w-full h-16 font-sans flex justify-between items-center"}
@@ -134,22 +147,24 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 					<p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>
 						Overview
 					</p>
-					<button
-						onClick={() => {
-							if (isEditMode) {
-								setShowLoading(true);
-								handleSubmit();
-							} else {
-								setIsEditMode(true);
-							}
-						}}
-						className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
-					>
-						{isEditMode ? "Save" : "Edit"}
-					</button>
+					{isEditMode && is_admin && (
+						<button
+							onClick={() => {
+								if (isEditMode) {
+									setShowLoading(true);
+									handleSubmit();
+								} else {
+									setIsEditMode(true);
+								}
+							}}
+							className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
+						>
+							{isEditMode ? "Save" : "Edit"}
+						</button>
+					)}
 				</div>
 				<div className="h-max flex w-full items-center justify-center bg-white">
-					<div className="grid grid-cols-2 place-content-start w-full h-full">
+					<div className="grid md:grid-cols-2 grid-cols-1 place-content-start w-full h-full">
 						<div className="bg-white lg:p-4 p-1 md:border-r-0 border-r col-span-1 border-b flex-row md:gap-2 gap-0 flex justify-start items-center min-h-14 rounded">
 							<Image
 								src={downIcon}
@@ -323,6 +338,24 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 						</div>
 					</div>
 				</div>
+				{!isEditMode && is_admin && (
+					<div
+						className={`absolute top-0 left-0  flex justify-center items-center ${showDeleteDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+					>
+						<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
+						<button
+							onClick={() => {
+								setIsEditMode(true);
+							}}
+							className="z-20 hover:cursor-pointer"
+						>
+							<MdEdit
+								color="white"
+								size={32}
+							/>
+						</button>
+					</div>
+				)}
 			</div>
 		</>
 	);

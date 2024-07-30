@@ -73,15 +73,18 @@ export default async function Apartment({
 							bathroom={data.no_of_toilets}
 							props={data.apartmentoverview}
 							apartment_id={data.id}
+							is_admin={session.user.is_admin}
 						/>
 
 						<ApartmentDescription
 							description={data.description}
 							apartment_id={data.id}
+							is_admin={session.user.is_admin}
 						/>
 						<ApartmentAmenities
 							amenities={data.amenities}
 							apartment_id={data.id}
+							is_admin={session.user.is_admin}
 						/>
 					</div>
 					<div className={"w-full"}>

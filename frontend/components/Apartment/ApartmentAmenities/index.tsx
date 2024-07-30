@@ -3,7 +3,7 @@ import api from "@/app/api";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useState, FC } from "react";
 import { FaCloudShowersWater } from "react-icons/fa6";
-import { MdDelete } from "react-icons/md";
+import { MdDelete, MdEdit } from "react-icons/md";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -17,11 +17,13 @@ const sourceLight = Source_Sans_3({
 interface ApartmentAmenitiesProps {
 	amenities: string[];
 	apartment_id: number;
+	is_admin: boolean;
 }
 
 const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 	amenities,
 	apartment_id,
+	is_admin,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [editableAmenities, setEditableAmenities] =
@@ -33,6 +35,7 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 		newAmenities[index] = value;
 		setEditableAmenities(newAmenities);
 	};
+	const [showEditDiv, setShowEditDiv] = useState(false);
 	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
 	const [showIndex, setShowIndex] = useState(-1);
 	const handleAddAmenity = () => {
@@ -50,28 +53,42 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 		setShowLoading(false);
 	};
 	return (
-		<div className={`w-full min-h-72 p-4 border shadow-xl bg-white `}>
+		<div
+			onMouseEnter={() => {
+				if (!showEditDiv) {
+					setShowEditDiv(true);
+				}
+			}}
+			onMouseLeave={() => {
+				if (showEditDiv) {
+					setShowEditDiv(false);
+				}
+			}}
+			className={`w-full relative min-h-72 p-4 border shadow-xl bg-white `}
+		>
 			<div
 				className={`w-full h-16 font-sans flex justify-between items-center ${source.className}`}
 			>
 				<p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>
 					Amenities
 				</p>
-				<button
-					onClick={() => {
-						if (isEditMode) {
-							setNonDeletableIndexes([]);
-							setShowLoading(true);
-							setIsEditMode(false);
-							handleSubmit();
-							return;
-						}
-						setIsEditMode(!isEditMode);
-					}}
-					className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
-				>
-					{isEditMode ? "Save" : "Edit"}
-				</button>
+				{isEditMode && is_admin && (
+					<button
+						onClick={() => {
+							if (isEditMode) {
+								setNonDeletableIndexes([]);
+								setShowLoading(true);
+								setIsEditMode(false);
+								handleSubmit();
+								return;
+							}
+							setIsEditMode(!isEditMode);
+						}}
+						className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
+					>
+						{isEditMode ? "Save" : "Edit"}
+					</button>
+				)}
 			</div>
 			<div
 				className={
@@ -156,6 +173,24 @@ const ApartmentAmenities: FC<ApartmentAmenitiesProps> = ({
 					))
 				)}
 			</div>
+			{!isEditMode && is_admin && (
+				<div
+					className={`absolute top-0 left-0  flex justify-center items-center ${showEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+				>
+					<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
+					<button
+						onClick={() => {
+							setIsEditMode(true);
+						}}
+						className="z-20 hover:cursor-pointer"
+					>
+						<MdEdit
+							color="white"
+							size={32}
+						/>
+					</button>
+				</div>
+			)}
 		</div>
 	);
 };

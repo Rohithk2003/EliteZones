@@ -11,6 +11,7 @@ import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
+import { MdEdit } from "react-icons/md";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -64,6 +65,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			[key]: value,
 		}));
 	};
+	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
+
 	const handleSave = async () => {
 		// setStartLoading(true);
 		const formdata = new FormData();
@@ -144,9 +147,19 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		<>
 			{startLoading && <OverlayLoading />}
 			<div
+				onMouseEnter={() => {
+					if (!showDeleteDiv) {
+						setShowDeleteDiv(true);
+					}
+				}}
+				onMouseLeave={() => {
+					if (showDeleteDiv) {
+						setShowDeleteDiv(false);
+					}
+				}}
 				className={`border bg-white p-5 relative flex flex-col flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
 			>
-				{is_admin && (
+				{is_admin && isEditMode && (
 					<div className="absolute right-5">
 						<button
 							onClick={() => {
@@ -203,7 +216,24 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						</p>
 					)}
 				</div>
-
+				{!isEditMode && is_admin && (
+					<div
+						className={`absolute top-0 left-0  flex justify-center items-center ${showDeleteDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+					>
+						<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
+						<button
+							onClick={() => {
+								setIsEditMode(true);
+							}}
+							className="z-20 hover:cursor-pointer"
+						>
+							<MdEdit
+								color="white"
+								size={32}
+							/>
+						</button>
+					</div>
+				)}
 				<div className="h-max flex w-full items-end justify-end bg-gray-100">
 					<div className="grid grid-cols-2 place-content-end justify-end items-end w-full h-full">
 						<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">

@@ -4,6 +4,7 @@ import OverlayLoading from "@/components/OverlayLoading";
 import { apartment } from "@/types/types";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useState, useEffect, FC } from "react";
+import { MdDelete, MdEdit } from "react-icons/md";
 import { toast } from "react-toastify";
 import { set } from "zod";
 
@@ -48,9 +49,7 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 	const [squareFeet, setSquareFeet] = useState(details.square_feet.toString());
 	const [perMonth, setPerMonth] = useState(details.per_month?.toString() || "");
 	const [startLoading, setStartLoading] = useState(false);
-	useEffect(() => {
-		setEditMode(isEditMode);
-	}, [isEditMode]);
+	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
 
 	const handleSave = async () => {
 		setEditMode(false);
@@ -110,24 +109,33 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 	return (
 		<>
 			{startLoading && <OverlayLoading />}
-			<div className="w-full min-h-20 flex flex-col justify-center items-center lg:p-5 p-0">
-				<div className="flex justify-end w-full xl:w-[80%] p-2">
-					{is_admin && (
+			<div
+				onMouseEnter={() => {
+					if (!showDeleteDiv) {
+						setShowDeleteDiv(true);
+					}
+				}}
+				onMouseLeave={() => {
+					if (showDeleteDiv) {
+						setShowDeleteDiv(false);
+					}
+				}}
+				className="w-full min-h-32 flex flex-col  justify-center items-center lg:p-5 p-0"
+			>
+				{editMode && (
+					<div className="flex justify-end w-full xl:w-[80%] p-2">
 						<button
 							onClick={() => {
-								if (editMode) {
-									handleSave();
-								} else {
-									setEditMode(true);
-								}
+								handleSave();
 							}}
 							className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
 						>
-							{editMode ? "Save" : "Edit"}
+							{"Save"}
 						</button>
-					)}
-				</div>
-				<div className="bg-white xl:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
+					</div>
+				)}
+
+				<div className="bg-white relative xl:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
 					{data &&
 						data.map((detail, index) => (
 							<div
@@ -160,6 +168,24 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 								</div>
 							</div>
 						))}
+					{!editMode && is_admin && (
+						<div
+							className={`absolute top-0 left-0  flex justify-center items-center ${showDeleteDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+						>
+							<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
+							<button
+								onClick={() => {
+									setEditMode(true);
+								}}
+								className="z-20 hover:cursor-pointer"
+							>
+								<MdEdit
+									color="white"
+									size={32}
+								/>
+							</button>
+						</div>
+					)}
 				</div>
 			</div>
 		</>

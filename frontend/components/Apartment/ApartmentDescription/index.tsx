@@ -3,7 +3,7 @@ import api from "@/app/api";
 import OverlayLoading from "@/components/OverlayLoading";
 import { Source_Sans_3 } from "next/font/google";
 import React, { useEffect, useState, FC } from "react";
-import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
+import { MdEdit, MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
 import { toast } from "react-toastify";
 
 const source = Source_Sans_3({
@@ -18,17 +18,21 @@ const sourceLight = Source_Sans_3({
 interface ApartmentDescriptionProps {
 	description: string;
 	apartment_id: number;
+	is_admin: boolean;
 }
 
 const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 	description,
 	apartment_id,
+	is_admin,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [showViewMore, setShowViewMore] = useState(false);
 	const [showFullDescription, setShowFullDescription] = useState(false);
 	const [editableDescription, setEditableDescription] = useState(description);
 	const [showLoading, setShowLoading] = useState(false);
+	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
+
 	const handleSubmit = async () => {
 		const formdata = new FormData();
 		formdata.append("description", editableDescription);
@@ -60,25 +64,39 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 	return (
 		<>
 			{showLoading && <OverlayLoading />}
-			<div className={`w-full min-h-72 p-4 border shadow-xl bg-white`}>
+			<div
+				onMouseEnter={() => {
+					if (!showDeleteDiv) {
+						setShowDeleteDiv(true);
+					}
+				}}
+				onMouseLeave={() => {
+					if (showDeleteDiv) {
+						setShowDeleteDiv(false);
+					}
+				}}
+				className={`relative w-full min-h-72 p-4 border shadow-xl bg-white`}
+			>
 				<div
 					className={`w-full h-16 font-sans flex justify-between items-center ${source.className}`}
 				>
 					<p className={"h-8 border-b-2 text-xl border-red-500 px-3"}>
 						Description
 					</p>
-					<button
-						onClick={() => {
-							if (isEditMode) {
-								handleSubmit();
-								return;
-							}
-							setIsEditMode(!isEditMode);
-						}}
-						className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
+					{isEditMode && is_admin && (
+						<button
+							onClick={() => {
+								if (isEditMode) {
+									handleSubmit();
+									return;
+								}
+								setIsEditMode(!isEditMode);
+							}}
+							className="px-4 py-2 bg-main  text-white rounded focus:outline-none"
 						>
-						{isEditMode ? "Save" : "Edit"}
-					</button>
+							{isEditMode ? "Save" : "Edit"}
+						</button>
+					)}
 				</div>
 				<div
 					className={`description overflow-hidden ${
@@ -110,6 +128,24 @@ const ApartmentDescription: FC<ApartmentDescriptionProps> = ({
 						<MdKeyboardArrowUp size={20} />
 					)}
 				</div>
+				{!isEditMode && is_admin && (
+					<div
+						className={`absolute top-0 left-0  flex justify-center items-center ${showDeleteDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"} w-full  h-full`}
+					>
+						<div className="bg-black opacity-[0.5]  absolute z-11 w-full h-full"></div>
+						<button
+							onClick={() => {
+								setIsEditMode(true);
+							}}
+							className="z-20 hover:cursor-pointer"
+						>
+							<MdEdit
+								color="white"
+								size={32}
+							/>
+						</button>
+					</div>
+				)}
 			</div>
 		</>
 	);

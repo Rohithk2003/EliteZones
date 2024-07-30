@@ -32,7 +32,6 @@ const responsive = {
 };
 
 const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
-	console.log(props);
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [nearby, setNearby] = useState(props.nearby);
 	const [image, setImage] = useState(
