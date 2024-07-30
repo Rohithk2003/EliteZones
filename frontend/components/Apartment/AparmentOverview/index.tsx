@@ -79,6 +79,9 @@ const ApartmentOverview: FC<ApartmentOverviewProps> = ({
 				let message = "";
 				if (error.response?.data) {
 					const errormessage: any = error.response?.data;
+					if (!errormessage) {
+						message = "Please fill in all fields";
+					}
 					Object.keys(errormessage as any).map((key: string, index) => {
 						if (index == 0)
 							message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${errormessage[key]}\n`;

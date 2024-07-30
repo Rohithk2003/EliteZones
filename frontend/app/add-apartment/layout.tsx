@@ -17,7 +17,7 @@ export default function RootLayout({
 		<>
 			{children}
 			<ToastContainer
-				theme="dark"
+				theme="light"
 				autoClose={1000}
 				hideProgressBar={true}
 				className={" font-inter"}

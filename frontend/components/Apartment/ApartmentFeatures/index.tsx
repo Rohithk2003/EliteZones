@@ -91,15 +91,20 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 					formdata
 				);
 			}
-		} catch (e) {
+		} catch (e: any) {
 			const error: AxiosError = e;
 			let message = "";
-			if (error.response?.data)
-				Object.keys(error.response?.data).map((key: string, index) => {
+			if (error.response?.data) {
+				const errormessage: any = error.response?.data;
+				if (!errormessage) {
+					message = "Please fill in all fields";
+					return;
+				}
+				Object.keys(errormessage).map((key: string, index) => {
 					if (index == 0)
-						message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${error.response?.data[key]}\n`;
+						message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${errormessage[key]}\n`;
 				});
-			else {
+			} else {
 				message = "Please fill in all fields";
 			}
 			toast(message);
