@@ -12,6 +12,8 @@ import OverlayLoading from "@/components/OverlayLoading";
 import { toast } from "react-toastify";
 import { AxiosError } from "axios";
 import { MdEdit } from "react-icons/md";
+import { convertDateToRequiredFormat } from "@/lib/helpers";
+import { FaCity } from "react-icons/fa6";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -26,6 +28,7 @@ interface ApartmentFeaturesProps {
 	apartment_cost: string;
 	is_admin: boolean;
 	no_of_bedrooms: number;
+	city: string;
 }
 
 const featuresData: apartmentFeaturesType = {
@@ -48,12 +51,14 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	apartment_cost,
 	is_admin,
 	no_of_bedrooms,
+	city,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [name, setName] = useState(apartment_name);
 	const [location, setLocation] = useState(apartment_location);
 	const [cost, setCost] = useState(apartment_cost);
 	const [bedroom, setBedroom] = useState(no_of_bedrooms);
+	const [cityEdit, setCityEdit] = useState(city);
 	const [features, setFeatures] = useState(props ? props : featuresData);
 	const [startLoading, setStartLoading] = useState(false);
 	const handleFeatureChange = (
@@ -123,6 +128,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		if (location) formdata.append("location", location);
 		if (cost) formdata.append("cost", cost);
 		if (bedroom) formdata.append("no_of_bedrooms", bedroom.toString());
+		if (cityEdit) formdata.append("city", cityEdit);
 		const res1 = await api.patch(
 			`/apartment/update/${apartment_id}/`,
 			formdata
@@ -194,6 +200,27 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						</div>
 					) : (
 						<p className="text-xl">{name}</p>
+					)}
+					{isEditMode ? (
+						<div className="flex justify-start items-center gap-4 flex-row">
+							<label
+								htmlFor="city"
+								className="text-xl"
+							>
+								City :
+							</label>
+							<input
+								type="city"
+								value={cityEdit}
+								onChange={(e) => setCityEdit(e.target.value)}
+								className="text-md text-gray-500 border rounded px-2 py-1"
+							/>
+						</div>
+					) : (
+						<div className="hover:text-blue-500 hover:underline text-md text-gray-500 flex flex-row gap-2 justify-start items-center">
+							<FaCity />
+							{!city ? "Null" : city}
+						</div>
 					)}
 					{isEditMode ? (
 						<div className="flex justify-start items-center gap-4 flex-row">
@@ -317,7 +344,9 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 												<p>
 													{value
 														? value.toString()
-															? value.toString()
+															? key === "posted_on"
+																? convertDateToRequiredFormat(value.toString())
+																: value.toString()
 															: "Null"
 														: "Null"}
 												</p>

@@ -4,15 +4,12 @@ import "./globals.css";
 import AuthProvider from "@/app/context/AuthProvider";
 import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
-// import { ReduxProvider } from "@/app/redux/provider";
 import { GeistSans } from "geist/font/sans";
 import "react-multi-carousel/lib/styles.css";
 
 const inter = Inter({ subsets: ["latin"] });
 import { GeistMono } from "geist/font/mono";
 export const metadata: Metadata = {
-	// metadataBase: new URL(""),//add the link after deploying the website
-	// title: "Houses , plots, villas and flats for sale in bangalore",
 	title: {
 		default: "Houses , plots, villas and flats for sale in bangalore",
 		template: "%s | Houses , plots, villas and flats for sale in bangalore",

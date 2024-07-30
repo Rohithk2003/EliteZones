@@ -42,7 +42,9 @@ export default async function Apartment({
 				is_admin={session ? session.user.is_admin : false}
 				apartment_id={data.id}
 			/>
-			<div className={" h-full flex justify-start flex-col xl:mx-20  items-center"}>
+			<div
+				className={" h-full flex justify-start flex-col xl:mx-20  items-center"}
+			>
 				<div
 					className={`grid w-full xl:w-auto justify-center xl:mx-44 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
@@ -54,7 +56,12 @@ export default async function Apartment({
 						apartment_location={data.location}
 						apartment_cost={data.cost}
 						apartment_id={data.id.toString()}
+<<<<<<< HEAD
 						is_admin={session ? session.user.is_admin : false}
+=======
+						is_admin={session.user.is_admin}
+						city={data.city}
+>>>>>>> 5b3efe7aa03ebdbcdc4ae6ca6f0c310818a388ed
 					/>
 				</div>
 				<div

@@ -37,7 +37,7 @@ const navOptions = [
 const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
-		<nav className={`border-b fade-in shadow-md`}>
+		<nav className={`border-b fade-in  shadow-md`}>
 			<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 				<div
 					className={
@@ -47,15 +47,17 @@ const Navbar = async () => {
 					<Link href="/">
 						<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 							<Image
-								className="w-20 h-full object-contain"
-								src={logo1}
+								className=" w-12 object-contain"
+								src={"/Icons/logo.png"}
+								width={5000}
+								height={5000}
 								alt="logo1"
 							/>
-							<Image
+							{/* <Image
 								className="w-40 object-scale-down h-full"
 								src={logo2}
 								alt="logo2"
-							/>
+							/> */}
 						</div>
 					</Link>
 					<ul
