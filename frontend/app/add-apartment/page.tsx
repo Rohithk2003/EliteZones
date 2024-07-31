@@ -11,7 +11,7 @@ export default function AddApartment() {
 		let message = "";
 		if (!res.error) {
 			message = "Apartment listed successfully";
-			toast(message);
+			toast.success(message);
 			setShowLoading(false);
 			return;
 		}
@@ -19,7 +19,7 @@ export default function AddApartment() {
 			if (index == 0)
 				message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${res.error[key]}\n`;
 		});
-		toast(message);
+		toast.error(message);
 		setShowLoading(false);
 	};
 	return (
