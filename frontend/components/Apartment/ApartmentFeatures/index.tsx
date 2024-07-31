@@ -73,7 +73,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [showDeleteDiv, setShowDeleteDiv] = useState(false);
 
 	const handleSave = async () => {
-		// setStartLoading(true);
+		setStartLoading(true);
 		const formdata = new FormData();
 
 		if (features.age_of_building)
@@ -116,6 +116,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 				message = "Please fill in all fields";
 			}
 			toast.error(message);
+			setStartLoading(false);
 			return;
 		}
 
@@ -128,23 +129,18 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 		if (cost) formdata.append("cost", cost);
 		if (bedroom) formdata.append("no_of_bedrooms", bedroom.toString());
 		if (cityEdit) formdata.append("city", cityEdit);
-		const res1 = await api.patch(
-			`/apartment/update/${apartment_id}/`,
-			formdata
-		);
-		if (
-			res.status >= 200 &&
-			res.status < 300 &&
-			res1.status >= 200 &&
-			res1.status < 300
-		) {
+		try {
+			const res1 = await api.patch(
+				`/apartment/update/${apartment_id}/`,
+				formdata
+			);
 			setIsEditMode(false);
 			setStartLoading(false);
 			toast.success(
 				"Features have been updated. Please refresh the page to view the updated results."
 			);
-		} else {
-			toast.error("Failed to save changes" + res.data.detail);
+		} catch (e: any) {
+			toast.error("Failed to save changes");
 			setStartLoading(false);
 		}
 	};
