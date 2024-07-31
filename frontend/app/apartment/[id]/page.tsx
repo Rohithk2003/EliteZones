@@ -48,7 +48,10 @@ export default async function Apartment({
 				<div
 					className={`grid w-full xl:w-auto justify-center xl:mx-44 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
-					<ApartmentNearby props={data} />
+					<ApartmentNearby
+						props={data}
+						is_admin={session ? session.user.is_admin : false}
+					/>
 					<ApartmentFeatures
 						props={data.apartmentfeatures}
 						apartment_name={data.name}

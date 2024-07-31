@@ -12,21 +12,23 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 			href={`/apartment/${props.id.toString()}`}
 			className="max-w-screen-2xl lg:max-w-xl hover:shadow-xl transition-all ease-in-out duration-300 w-full sm:min-w-60 xl:w-full"
 		>
-			<div className="rounded-xl overflow-hidden w-full  h-56 shadow-md font-inter border grid grid-cols-1 xl:grid-cols-2 place-items-center">
-				<div className="h-full w-full object-contain object-center">
+			<div className="rounded-xl overflow-hidden w-full min-h-56 max-h-[500px]  shadow-md font-inter border grid grid-cols-1 xl:grid-cols-2 xl:place-items-center">
+				<div className="relative w-full h-1/2 xl:h-full">
 					<Image
 						src={
 							props.images && props.images[0]
 								? props.images[0].image
 								: "/Apartment/card.png"
 						}
+						width={500}
+						height={500}
 						alt="card"
-						width={320}
-						height={204}
-						className="w-full h-full object-center object-cover"
+						objectFit="cover"
+						className="object-center h-[300px] object-cover "
 					/>
 				</div>
-				<div className="w-full h-full flex flex-col gap-3 p-4 pt-4">
+
+				<div className="w-full h-1/2 xl:h-full flex flex-col gap-3 p-4 pt-4">
 					<p className="text-xl ">{props.name}</p>
 					<p className="text-sm text-gray-500">
 						INR ₹ {formatIndianNumber(parseInt(props.cost))}

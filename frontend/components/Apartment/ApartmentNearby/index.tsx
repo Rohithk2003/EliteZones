@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 
 interface ApartmentNearbyProps {
 	props: apartment;
+	is_admin: boolean;
 }
 
 const responsive = {
@@ -35,7 +36,7 @@ const responsive = {
 	},
 };
 
-const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
+const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [isNearbyEditMode, setIsNearbyEditMode] = useState(false);
 	const [nearby, setNearby] = useState(props.nearby);
@@ -119,22 +120,24 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 							/>
 						))}
 					</Carousel>
-					<div
-						className={`absolute transition-all ease-in-out duration-300 top-0 left-0 flex justify-center items-center ${
-							showCarouselEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"
-						} w-full h-full`}
-					>
-						<div className="bg-black opacity-[0.5] absolute z-11 w-full h-full rounded"></div>
-						<button
-							onClick={() => setIsEditMode(true)}
-							className="z-20 hover:cursor-pointer rounded"
+					{is_admin && (
+						<div
+							className={`absolute transition-all ease-in-out duration-300 top-0 left-0 flex justify-center items-center ${
+								showCarouselEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"
+							} w-full h-full`}
 						>
-							<MdEdit
-								color="white"
-								size={32}
-							/>
-						</button>
-					</div>
+							<div className="bg-black opacity-[0.5] absolute z-11 w-full h-full rounded"></div>
+							<button
+								onClick={() => setIsEditMode(true)}
+								className="z-20 hover:cursor-pointer rounded"
+							>
+								<MdEdit
+									color="white"
+									size={32}
+								/>
+							</button>
+						</div>
+					)}
 				</div>
 
 				<div
@@ -165,7 +168,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 								</li>
 							))}
 					</ul>
-					{isNearbyEditMode && (
+					{isNearbyEditMode && is_admin && (
 						<button
 							onClick={handleAddNearby}
 							className="px-2 py-1 bg-green-500 text-white rounded hover:bg-green-700 focus:outline-none"
@@ -173,7 +176,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 							Add
 						</button>
 					)}
-					{!isNearbyEditMode && (
+					{!isNearbyEditMode && is_admin && (
 						<div
 							className={`absolute transition-all ease-in-out duration-300 right-0 top-0 flex justify-center items-center ${
 								showNearbyEditDiv ? "opacity-1 z-10" : "opacity-0 z-[-1]"

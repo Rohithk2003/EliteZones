@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import AuthProvider from "@/app/context/AuthProvider";
-import Navbar from "@/components/Navigation/Navbar";
-import Footer from "@/components/Footer/Footer";
-import FilterComponent from "@/components/Filter/FilterComponent";
-import CheckLoggedIn from "@/lib/handlers";
+
 import { Bounce, toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "react-multi-carousel/lib/styles.css";
@@ -21,7 +17,6 @@ export default function RootLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	CheckLoggedIn().then((r) => {});
 	return (
 		<>
 			{children}{" "}
