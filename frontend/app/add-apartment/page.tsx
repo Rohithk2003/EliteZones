@@ -13,6 +13,8 @@ export default function AddApartment() {
 			message = "Apartment listed successfully";
 			toast.success(message);
 			setShowLoading(false);
+			let form: any = document.getElementById("add-apartment-form");
+			form.reset();
 			return;
 		}
 		Object.keys(res.error).map((key: string, index) => {
@@ -39,6 +41,7 @@ export default function AddApartment() {
 				<div className="p-6">
 					<form
 						action={handleSubmit}
+						id="add-apartment-form"
 						className="grid grid-cols-1 md:grid-cols-2 gap-6"
 					>
 						<div className="flex flex-col gap-4">
