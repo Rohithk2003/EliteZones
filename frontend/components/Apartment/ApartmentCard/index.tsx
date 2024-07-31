@@ -16,10 +16,8 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 				<div className="h-full w-full object-contain object-center">
 					<Image
 						src={
-							props.images
-								? props.images[0]
-									? props.images[0].image
-									: "/Apartment/card.png"
+							props.images && props.images[0]
+								? props.images[0].image
 								: "/Apartment/card.png"
 						}
 						alt="card"
