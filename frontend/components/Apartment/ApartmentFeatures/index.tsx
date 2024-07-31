@@ -241,26 +241,6 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 							{location}
 						</a>
 					)}
-					{isEditMode ? (
-						<div className="flex justify-start items-center flex-row">
-							<label
-								htmlFor="price"
-								className="text-xl"
-							>
-								Price : <span>₹</span>
-							</label>
-							<input
-								type="text"
-								value={cost}
-								onChange={(e) => setCost(e.target.value)}
-								className="text-md text-gray-500 border rounded px-2 py-1"
-							/>
-						</div>
-					) : (
-						<p className="text-md text-gray-500 flex flex-row gap-2 justify-start items-center">
-							<IoIosPricetag /> ₹{cost}
-						</p>
-					)}
 				</div>
 				{!isEditMode && is_admin && (
 					<div
