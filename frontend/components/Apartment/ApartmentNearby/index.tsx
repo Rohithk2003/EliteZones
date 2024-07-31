@@ -64,13 +64,13 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props }) => {
 		const formData = new FormData();
 		if (image && !image.includes("http")) formData.append("image", image);
 		if (nearby) formData.append("nearby", JSON.stringify(nearby));
-		const res = await api.patch(`/apartment/update/${props.id}/`, formData);
-		if (res.status == 200) {
+		try {
+			const res = await api.patch(`/apartment/update/${props.id}/`, formData);
+			toast.success("Changes saved successfully");
 			setIsEditMode(false);
 			setIsNearbyEditMode(false);
 			setStartLoading(false);
-			toast.success("Changes saved successfully");
-		} else {
+		} catch (e) {
 			setStartLoading(false);
 			toast.error("Failed to save changes");
 		}

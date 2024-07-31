@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MdDelete } from "react-icons/md";
 import api from "@/app/api";
 import { json } from "stream/consumers";
+import { toast } from "react-toastify";
 
 export default function EditmageModel({
 	showModel,
@@ -42,9 +43,11 @@ export default function EditmageModel({
 				"/apartment/update/" + apartment_id + "/",
 				formData
 			);
-			setShowModel(false); // Close the modal after saving
+			setShowModel(false);
+			toast.success("Images uploaded successfully");
 		} catch (error) {
 			console.error("Error uploading images:", error);
+			toast.error("Error uploading images");
 		}
 	};
 
