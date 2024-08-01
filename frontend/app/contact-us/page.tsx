@@ -40,7 +40,7 @@ export default function Contact() {
 	};
 
 	return (
-		<div className="flex justify-center items-center w-full h-screen">
+		<div className="flex justify-center items-center w-full min-h-screen">
 			<div className="w-full max-w-5xl mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20">
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
 					<div>
