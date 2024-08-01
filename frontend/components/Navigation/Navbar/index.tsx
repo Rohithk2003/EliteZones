@@ -118,11 +118,7 @@ const Navbar = async () => {
 					<div className={"lg:hidden flex"}>
 						<Sidebar />
 					</div>
-					<div
-						className={
-							"min-w-1/2 flex  flex-row gap-10 items-center justify-start"
-						}
-					>
+					<div className={" flex  flex-row gap-10 items-center justify-start"}>
 						<Link href="/">
 							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 								<Image
@@ -140,7 +136,7 @@ const Navbar = async () => {
 							</div>
 						</Link>
 					</div>
-					<div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
+					<div className="max-w-1/2  justify-end  font-source  items-center">
 						<ProfileComponent session={session} />
 					</div>
 				</div>
