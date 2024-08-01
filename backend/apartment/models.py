@@ -34,7 +34,6 @@ class ApartmentImage(models.Model):
     image = models.ImageField(upload_to="apartment/")
 
 
-
 class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.IntegerField(max_length=300)

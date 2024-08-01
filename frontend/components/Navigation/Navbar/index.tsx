@@ -39,7 +39,7 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<>
-			<nav className={`border-b fade-in lg:block hidden shadow-md`}>
+			<nav className={`border-b  lg:block hidden shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 					<div
 						className={
@@ -115,10 +115,10 @@ const Navbar = async () => {
 			</nav>
 			<nav className={`border-b fade-in lg:hidden block shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
-				<div className="max-w-1/2  justify-end  font-source  items-center">
+					<div className="max-w-1/2  justify-end  font-source  items-center">
 						<ProfileComponent session={session} />
 					</div>
-				
+
 					<div className={" flex  flex-row gap-10 items-center justify-start"}>
 						<Link href="/">
 							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">

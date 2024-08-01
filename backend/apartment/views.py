@@ -92,12 +92,16 @@ class ApartmentTrendingListView(generics.ListAPIView):
 
 class AppointmentListCreateView(generics.ListCreateAPIView):
     serializer_class=AppointmentSerializer
-    permission_classes = [permissions.AllowAny]
+    permission_classes = [permissions.IsAuthenticated]
     queryset = Appointment.objects.all()
+    def get_permissions(self):
+        if self.request.method == "GET":
+            self.permission_classes = [permissions.IsAdminUser]
+        return super().get_permissions()
     def perform_create(self, serializer):
-        serializer.save(user_id=self.request.user)
+        apartment_id = self.request.data.get("apartment_id")
+        serializer.save(user_id=self.request.user,apartment_id=Apartment.objects.get(id=apartment_id))
     def get_queryset(self):
-        user = self.request.user
         return Appointment.objects.filter()
     
     
@@ -106,7 +110,19 @@ class ApartmentCreateView(generics.CreateAPIView):
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all()
     def perform_create(self, serializer):
-        serializer.save(sold_to=User.objects.get(username="rohithk"))
+        images = self.request.FILES.getlist("images")
+        if not images:
+            raise ValidationError({"Error":"Atleast one image is required"})
+        if serializer.is_valid(raise_exception=True):
+            user = self.request.user
+            if not user.is_authenticated:
+                user = User.objects.get(username="rohithk")
+            serializer.save(sold_to=user)
+            apartment = Apartment.objects.get(id=serializer.data.get("id"))
+            for image in images:
+                apartment_image = ApartmentImage.objects.create(image=image)
+                apartment.images.add(apartment_image)
+            apartment.save()
 class ApartmentUpdateView(generics.UpdateAPIView):
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]

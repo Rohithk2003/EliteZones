@@ -2,6 +2,8 @@ import React from "react";
 import api from "../api";
 
 import { NoDataFoundWithoutButton } from "@/components/component/no-data-found-without-button";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/auth";
 interface appointment {
 	id: number;
 	name: string;
@@ -16,7 +18,12 @@ interface appointment {
 }
 export default async function ContactRequests() {
 	try {
-		const res = await api.get("/apartment/appointment/");
+		const session = await getServerSession(authOptions);
+		const res = await api.get("/apartment/appointment/", {
+			headers: {
+				Authorization: `Bearer ${session?.access}`,
+			},
+		});
 		return (
 			<div className="w-full min-h-screen pt-44">
 				<h1 className="text-2xl p-5 font-source text-center">

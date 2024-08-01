@@ -26,16 +26,20 @@ export default function Contact() {
 			formdata.append("user_id", session?.user.user_id);
 			formdata.append("apartment_id", apartment_id);
 			setLoading(true);
-			const response = await SendContactRequest(formdata, session.access);
-			if (response.status === "success") {
-				await update({
-					credits: session.user.credits - 1,
-				});
-				window.location.href = "/apartment/" + apartment_id;
-			} else {
-				alert(response.message);
+			try {
+				const response = await SendContactRequest(formdata, session.access);
+				if (response.status === "success") {
+					await update({
+						credits: session.user.credits - 1,
+					});
+					window.location.href = "/apartment/" + apartment_id;
+				}
+
+				setLoading(false);
+			} catch (e) {
+				alert(e);
+				setLoading(false);
 			}
-			setLoading(false);
 		}
 	};
 

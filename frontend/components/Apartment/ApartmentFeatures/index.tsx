@@ -66,7 +66,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [defaultPossession, setDefaultPossession] = useState("immediately");
 	const [defaultAgeOfBuilding, setDefaultAgeOfBuilding] = useState(5);
 	const [defaultParking, setDefaultParking] = useState("Bike and Car");
-	const [defaultPreferredTenant, setDefaultPreferredTenant] = useState("family");
+	const [defaultPreferredTenant, setDefaultPreferredTenant] =
+		useState("family");
 	const [defaultPostedOn, setDefaultPostedOn] = useState("July 31, 2024");
 	const [defaultBalcony, setDefaultBalcony] = useState(1);
 	const [defaultPropertyType, setDefaultPropertyType] = useState("apartment");
@@ -323,7 +324,10 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 														>
 															{Array.from({ length: 6 }, (_, i) => i + 5).map(
 																(val) => (
-																	<option key={val} value={val}>
+																	<option
+																		key={val}
+																		value={val}
+																	>
 																		{val}
 																	</option>
 																)
@@ -337,12 +341,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 															}
 															className="text-black text-sm border rounded px-2 py-1"
 														>
-															<option value="immediately">
-																immediately
-															</option>
-															<option value="next month">
-																next month
-															</option>
+															<option value="immediately">immediately</option>
+															<option value="next month">next month</option>
 															<option value="next year">next year</option>
 														</select>
 													) : key === "parking" ? (
@@ -353,9 +353,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 															}
 															className="text-black text-sm border rounded px-2 py-1"
 														>
-															<option value="Bike and Car">
-																Bike and Car
-															</option>
+															<option value="Bike and Car">Bike and Car</option>
 															<option value="Only bike">Only bike</option>
 															<option value="Only car">Only car</option>
 															<option value="none">none</option>
@@ -444,32 +442,28 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								))}
 					</div>
 				</div>
-								{
-									!is_admin &&
-				<div className="flex flex-row gap-1 justify-center w-full">
-					<a
-						href={"/contact-us?id=" + apartment_id}
-						className="w-1/2 p-2 hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
-					>
-						Contact
-					</a>
-					<a
-						href={"/schedule-visit"}
-						className="w-1/2 p-2 rounded-sm hover:bg-orange-600 font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
-					>
-						Schedule Visit
-					</a>
-				</div>
-}
+				{!is_admin && (
+					<div className="flex flex-row gap-1 justify-center w-full">
+						<a
+							href={"/contact-us?id=" + apartment_id}
+							className="w-1/2 p-2 hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
+						>
+							Contact
+						</a>
+						<a
+							href={"/schedule-visit"}
+							className="w-1/2 p-2 rounded-sm hover:bg-orange-600 font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
+						>
+							Schedule Visit
+						</a>
+					</div>
+				)}
 			</div>
 		</>
 	);
 };
 
 export default ApartmentFeatures;
-
-
-
 
 // "use client";
 
