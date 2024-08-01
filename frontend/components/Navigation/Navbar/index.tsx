@@ -39,7 +39,7 @@ const Navbar = async () => {
 	const session = await getServerSession(authOptions);
 	return (
 		<>
-			<nav className={`border-b fade-in lg:flex hidden shadow-md`}>
+			<nav className={`border-b fade-in lg:block hidden shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 					<div
 						className={
@@ -113,7 +113,7 @@ const Navbar = async () => {
 					</div>
 				</div>
 			</nav>
-			<nav className={`border-b fade-in lg:hidden flex shadow-md`}>
+			<nav className={`border-b fade-in lg:hidden block shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 					<div className={"lg:hidden flex"}>
 						<Sidebar />
