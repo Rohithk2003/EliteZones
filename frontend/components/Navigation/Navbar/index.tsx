@@ -115,9 +115,10 @@ const Navbar = async () => {
 			</nav>
 			<nav className={`border-b fade-in lg:hidden block shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
-					<div className={"lg:hidden flex"}>
-						<Sidebar />
+				<div className="max-w-1/2  justify-end  font-source  items-center">
+						<ProfileComponent session={session} />
 					</div>
+				
 					<div className={" flex  flex-row gap-10 items-center justify-start"}>
 						<Link href="/">
 							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
@@ -136,8 +137,8 @@ const Navbar = async () => {
 							</div>
 						</Link>
 					</div>
-					<div className="max-w-1/2  justify-end  font-source  items-center">
-						<ProfileComponent session={session} />
+					<div className={"lg:hidden flex"}>
+						<Sidebar />
 					</div>
 				</div>
 			</nav>
