@@ -89,9 +89,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
         model = Appointment
         fields = "__all__"
     def get_apartment_id(self,obj):
-        return {
-            "id":obj.apartment_id.id,
-            "name":obj.apartment_id.name
-        }
+        return obj.apartment_id.name
+      
         
         
