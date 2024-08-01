@@ -44,11 +44,12 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
             city = self.request.query_params.get('city', None)
             cost_min = self.request.query_params.get('cost_min', None)
             cost_max = self.request.query_params.get('cost_max', None)
+            property_type = self.request.query_params.get('property_type', None)
             if search:
                 queryset = queryset.filter(
                     Q(name__contains=search) |
                     Q(location__contains=search) |
-                    Q(nearby__area__contains=search)
+                    Q(nearby__area__contains=search) 
                 ).distinct()
             try:
                 if cost_max:
@@ -63,9 +64,12 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
                 queryset = queryset.filter(cost__gte=int(cost_min))
             if cost_max:
                 queryset = queryset.filter(cost__lte=int(cost_max))
-                print(queryset)
             if city:
                 queryset = queryset.filter(city=city)
+            if property_type:
+                get_all_apartments = ApartmentFeatures.objects.filter(property_type=property_type.lower()).values_list("apartment_id",flat=True)
+                queryset = queryset.filter(id__in=get_all_apartments)
+                
             return queryset
     def get_paginated_response(self, data, paginator, page):
         return response.Response({
@@ -116,7 +120,7 @@ class ApartmentCreateView(generics.CreateAPIView):
         if serializer.is_valid(raise_exception=True):
             user = self.request.user
             if not user.is_authenticated:
-                user = User.objects.get(username="rohithk")
+                user = User.oApartmentCreateListViewjects.get(username="rohithk")
             serializer.save(sold_to=user)
             apartment = Apartment.objects.get(id=serializer.data.get("id"))
             for image in images:

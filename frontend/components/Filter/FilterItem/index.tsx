@@ -79,7 +79,7 @@ export default function FilterItem({
 				}}
 				className={`${
 					filter.name !== "Featured" ? "md:flex hidden" : "flex"
-				} font-inter w-44 test gap-2 h-10 border hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center justify-center`}
+				} font-inter w-max test gap-2 h-10 border hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center justify-center`}
 			>
 				{(filter.path === "cost_max" || filter.path === "cost_min") &&
 				value !== filter.name

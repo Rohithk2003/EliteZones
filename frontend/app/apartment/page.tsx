@@ -58,6 +58,9 @@ const Apartment_list = () => {
 		if (searchParams.get("city")) {
 			query += `&city=${searchParams.get("city")}`;
 		}
+		if (searchParams.get("property_type")) {
+			query += `&property_type=${searchParams.get("property_type")}`;
+		}
 		return query;
 	};
 

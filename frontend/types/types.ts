@@ -81,6 +81,7 @@ export type apartment = {
 	inside: string | null;
 	deposit: number | null;
 	per_month: number | null;
+	property_type: string;
 	negotiable: boolean;
 	square_feet: number;
 	sold_to: CommonUser | null;

@@ -55,7 +55,6 @@ class Apartment(models.Model):
     nearby = models.ManyToManyField(to=Nearby,default=None, null=True, blank=True,related_name="apartmentnearby")
     contact_no = models.CharField(max_length=300, null=True, blank=True)
     email = models.EmailField(null=True, blank=True)
-    
     def __str__(self) -> str:
         return self.name
 
