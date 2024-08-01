@@ -10,20 +10,24 @@ import { IoMdClose } from "react-icons/io";
 import { Divide } from "lucide-react";
 const navOptions = [
 	{
+		name:"ALL",
+		link:"/apartment"
+	}
+	{
 		name: "RESIDENTIAL",
-		link: "/residential",
+		link: "/apartment?search=residential",
 	},
 	{
 		name: "COMMERCIAL",
-		link: "/commercial",
+		link: "/apartment?search=commercial",
 	},
 	{
 		name: "IT PARKS",
-		link: "/itparks",
+		link: "/apartment?search=it parks",
 	},
 	{
 		name: "WAREHOUSES",
-		link: "/warehouses",
+		link: "/apartment?search=warehouses",
 	},
 ];
 export default function Sidebar() {
