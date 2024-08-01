@@ -54,6 +54,9 @@ class Apartment(models.Model):
     per_month = models.IntegerField(null=True, blank=True)
     negotiable = models.BooleanField(default=False,null=True, blank=True)
     nearby = models.ManyToManyField(to=Nearby,default=None, null=True, blank=True,related_name="apartmentnearby")
+    contact_no = models.CharField(max_length=300, null=True, blank=True)
+    email = models.EmailField(null=True, blank=True)
+    
     def __str__(self) -> str:
         return self.name
 

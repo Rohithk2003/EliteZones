@@ -444,7 +444,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								))}
 					</div>
 				</div>
-
+								{
+									!is_admin &&
 				<div className="flex flex-row gap-1 justify-center w-full">
 					<a
 						href={"/contact-us?id=" + apartment_id}
@@ -459,6 +460,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						Schedule Visit
 					</a>
 				</div>
+}
 			</div>
 		</>
 	);
