@@ -8,7 +8,7 @@ import { CiMail, CiPhone, CiSearch } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
 import { Divide } from "lucide-react";
-const navOptions = [
+const  navOptions = [
 	{
 		name:"ALL",
 		link:"/apartment"
