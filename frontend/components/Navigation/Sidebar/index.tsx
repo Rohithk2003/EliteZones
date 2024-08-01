@@ -12,7 +12,7 @@ const navOptions = [
 	{
 		name:"ALL",
 		link:"/apartment"
-	}
+	},
 	{
 		name: "RESIDENTIAL",
 		link: "/apartment?search=residential",
