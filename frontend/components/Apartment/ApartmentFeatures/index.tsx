@@ -394,8 +394,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 															className="text-black text-sm border rounded px-2 py-1"
 														>
 															<option value="apartment">apartment</option>
-															<option value="group house">group house</option>
 															<option value="individual">individual</option>
+															<option value="house">group house</option>
 														</select>
 													) : key === "posted_on" ? (
 														<input

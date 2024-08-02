@@ -1,1 +1,1 @@
-web gunicorn globalscholarsbackend.wsgi:application --log-file -
+web gunicorn elitezones.wsgi:application --log-file -

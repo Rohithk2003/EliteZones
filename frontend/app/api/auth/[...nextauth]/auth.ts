@@ -52,7 +52,8 @@ export const authOptions: NextAuthOptions = {
 			},
 			async authorize(credentials) {
 				const res = await api.post("/api/token/", credentials);
-				if (res.status !== 200) throw new Error(res.data);
+				console.log("dddddddddddddddddddd");
+				if (res.status !== 200) throw res.data;
 				const token: Token = res.data;
 				const {
 					username,
@@ -81,11 +82,11 @@ export const authOptions: NextAuthOptions = {
 		}),
 	],
 	callbacks: {
-		async redirect({ url, baseUrl }) {
-			return url.startsWith(baseUrl)
-				? Promise.resolve(url)
-				: Promise.resolve(baseUrl);
-		},
+		// async redirect({ url, baseUrl }) {
+		// 	return url.startsWith(baseUrl)
+		// 		? Promise.resolve(url)
+		// 		: Promise.resolve(baseUrl);
+		// },
 		async jwt({ token, user, trigger, account, session }) {
 			if (trigger === "update" && session) {
 				if (typeof session.credits === "number")

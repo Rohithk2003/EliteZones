@@ -22,7 +22,7 @@ const filterProps = [
 	{
 		name: "Property type",
 		path: "property_type",
-		values: ["Apartment", "House"],
+		values: ["Apartment", "House", "Individual"],
 	},
 	{
 		name: "Min Price",
