@@ -14,6 +14,8 @@ import { AxiosError } from "axios";
 import { MdEdit } from "react-icons/md";
 import { convertDateToRequiredFormat } from "@/lib/helpers";
 import { FaCity } from "react-icons/fa6";
+import PopupModel from "@/components/Model";
+import ContactPopupModel from "@/components/ContactModel";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -61,7 +63,9 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [cityEdit, setCityEdit] = useState(city);
 	const [features, setFeatures] = useState(props ? props : featuresData);
 	const [startLoading, setStartLoading] = useState(false);
-
+	const [apartmentPhoneNumber, setApartmentPhoneNumber] =
+		useState("+91 8138924593");
+	const [apartmentEmail, setApartmentEmail] = useState("abc@gmail.com");
 	const [defaultBedrooms, setDefaultBedrooms] = useState(1);
 	const [defaultPossession, setDefaultPossession] = useState("immediately");
 	const [defaultAgeOfBuilding, setDefaultAgeOfBuilding] = useState(5);
@@ -71,7 +75,10 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [defaultPostedOn, setDefaultPostedOn] = useState("July 31, 2024");
 	const [defaultBalcony, setDefaultBalcony] = useState(1);
 	const [defaultPropertyType, setDefaultPropertyType] = useState("apartment");
-
+	const [showApartmentModel, setShowApartmentModel] = useState(false);
+	const [title, setTitle] = useState("");
+	const [phone, setPhone] = useState("");
+	const [contactEmail, setContactEmail] = useState("");
 	const handleFeatureChange = (
 		key: keyof apartmentFeaturesType,
 		value: any
@@ -158,6 +165,15 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	return (
 		<>
 			{startLoading && <OverlayLoading />}
+			<ContactPopupModel
+				showModel={showApartmentModel}
+				setShowModel={setShowApartmentModel}
+				confirmAction={() => {}}
+				cancelAction={() => {}}
+				title={title}
+				contact={apartmentPhoneNumber}
+				contactEmail={apartmentEmail}
+			/>
 			<div
 				onMouseEnter={() => {
 					if (!showDeleteDiv) {
@@ -169,7 +185,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						setShowDeleteDiv(false);
 					}
 				}}
-				className={`border bg-white p-5 relative flex flex-col flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
+				className={`border bg-white p-5 relative flex flex-col w-full flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
 			>
 				{is_admin && isEditMode && (
 					<div className="absolute right-5">
@@ -442,22 +458,25 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								))}
 					</div>
 				</div>
-				{!is_admin && (
-					<div className="flex flex-row gap-1 justify-center w-full">
-						<a
-							href={"/contact-us?id=" + apartment_id}
-							className="w-1/2 p-2 hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
-						>
-							Contact
-						</a>
-						<a
-							href={"/schedule-visit"}
-							className="w-1/2 p-2 rounded-sm hover:bg-orange-600 font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center"
-						>
-							Schedule Visit
-						</a>
+				<div className="flex flex-row gap-1 justify-center w-full">
+					<div
+						onClick={() => {
+							setTitle("Contact Details");
+							setPhone(apartmentPhoneNumber);
+							setContactEmail(apartmentEmail);
+							setShowApartmentModel(true);
+						}}
+						className={`w-1/2 p-2 ${is_admin ? "opacity-0" : "opacity-1"} hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
+					>
+						Contact
 					</div>
-				)}
+					<a
+						href={"/contact-us?id=" + apartment_id}
+						className={`w-1/2 p-2 rounded-sm hover:bg-orange-600 ${is_admin ? "opacity-0" : "opacity-1"} font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
+					>
+						Schedule Visit
+					</a>
+				</div>
 			</div>
 		</>
 	);

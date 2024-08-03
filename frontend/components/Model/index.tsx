@@ -17,7 +17,7 @@ export default function PopupModel({
 }) {
 	return (
 		<div
-			className={`overflow-y-auto  overflow-x-hidden flex justify-center top-0 items-center fixed ${showModel ? "z-[5000] opacity-1 translate-y-0" : "opacity-0 z-[-10] translate-y-1"} transform transition-all ease-in-out duration-300    w-full h-screen`}
+			className={`overflow-y-auto  overflow-x-hidden flex justify-center top-0 left-0 items-center fixed ${showModel ? "z-[5000] opacity-1 translate-y-0" : "opacity-0 z-[-10] translate-y-1"} transform transition-all ease-in-out duration-300    w-full h-screen`}
 		>
 			<div
 				onClick={() => {

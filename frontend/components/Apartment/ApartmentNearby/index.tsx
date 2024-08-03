@@ -43,6 +43,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 	const [image, setImage] = useState(
 		props.images[0]?.image || "/Apartment/test.jpg"
 	);
+	const [addButtonClicked, setAddButtonClicked] = useState(false);
 	const [startLoading, setStartLoading] = useState(false);
 	const [imageUrl, setImageUrl] = useState<string>("");
 	const [showModel, setShowModel] = useState(false);
@@ -58,6 +59,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 	};
 
 	const handleAddNearby = () => {
+		setAddButtonClicked(true);
 		setNearby([...(nearby ? nearby : []), ""]);
 	};
 
@@ -68,6 +70,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 	};
 
 	const handleSave = async () => {
+		setAddButtonClicked(false);
 		const formData = new FormData();
 		if (image && !image.includes("http")) formData.append("image", image);
 		if (nearby) formData.append("nearby", JSON.stringify(nearby));
@@ -154,31 +157,52 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 					<p className="text-sm w-14">Nearby: </p>
 					<ul className="flex flex-row flex-wrap gap-2 w-full">
 						{nearby &&
-							nearby.map((amenity, index) => (
-								<li
-									key={index}
-									className="bg-[#F2F2F2] text-black w-max text-xs flex justify-end rounded-md p-1 items-center"
-								>
-									{isNearbyEditMode ? (
-										<input
-											type="text"
-											value={amenity}
-											onChange={(e) =>
-												handleNearbyChange(index, e.target.value)
-											}
-											className="block w-full px-2 py-1 border rounded"
-										/>
-									) : (
-										amenity
-									)}
-									{isNearbyEditMode && is_admin && (
-										<MdDelete
-											className="ml-2 cursor-pointer"
-											onClick={() => handleDeleteNearby(index)}
-										/>
-									)}
-								</li>
-							))}
+							nearby.map((amenity, index) =>
+								index === nearby.length - 1 && addButtonClicked ? (
+									<li
+										key={index}
+										className="bg-[#F2F2F2] text-black w-max text-xs flex justify-end rounded-md p-1 items-center"
+									>
+										{isNearbyEditMode ? (
+											<input
+												type="text"
+												value={amenity}
+												onChange={(e) =>
+													handleNearbyChange(index, e.target.value)
+												}
+												className="block w-full px-2 py-1 border rounded"
+											/>
+										) : (
+											amenity
+										)}
+										{isNearbyEditMode && is_admin && (
+											<MdDelete
+												className="ml-2 cursor-pointer"
+												onClick={() => handleDeleteNearby(index)}
+											/>
+										)}
+									</li>
+								) : (
+									<li
+										key={index}
+										className="bg-[#F2F2F2] text-black w-max text-xs flex justify-end rounded-md p-1 items-center"
+									>
+										{isNearbyEditMode ? (
+											<div className="block w-full px-2 py-1  rounded">
+												{amenity}
+											</div>
+										) : (
+											amenity
+										)}
+										{isNearbyEditMode && is_admin && (
+											<MdDelete
+												className="ml-2 cursor-pointer"
+												onClick={() => handleDeleteNearby(index)}
+											/>
+										)}
+									</li>
+								)
+							)}
 					</ul>
 					{isNearbyEditMode && is_admin && (
 						<button
@@ -222,8 +246,6 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 };
 
 export default ApartmentNearby;
-
-
 
 // "use client";
 
