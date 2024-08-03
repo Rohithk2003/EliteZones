@@ -57,10 +57,13 @@ export default async function Apartment({
 						apartment_name={data.name}
 						no_of_bedrooms={data.no_of_bedrooms}
 						apartment_location={data.location}
+						apartment_contact_no={data.contact_no}
+						apartment_email={data.email}
 						apartment_cost={data.cost}
 						apartment_id={data.id.toString()}
 						is_admin={session ? session.user.is_admin : false}
 						city={data.city}
+						credits={session ? session.user.credits : 0}
 					/>
 				</div>
 				<div

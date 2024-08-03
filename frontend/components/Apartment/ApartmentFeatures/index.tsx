@@ -16,6 +16,7 @@ import { convertDateToRequiredFormat } from "@/lib/helpers";
 import { FaCity } from "react-icons/fa6";
 import PopupModel from "@/components/Model";
 import ContactPopupModel from "@/components/ContactModel";
+import { redirect } from "next/navigation";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -31,6 +32,9 @@ interface ApartmentFeaturesProps {
 	is_admin: boolean;
 	no_of_bedrooms: number;
 	city: string;
+	apartment_contact_no: string | null;
+	apartment_email: string | null;
+	credits: number;
 }
 
 const featuresData: apartmentFeaturesType = {
@@ -50,10 +54,13 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	apartment_id,
 	apartment_name,
 	apartment_location,
+	apartment_contact_no,
+	apartment_email,
 	apartment_cost,
 	is_admin,
 	no_of_bedrooms,
 	city,
+	credits,
 }) => {
 	const [isEditMode, setIsEditMode] = useState(false);
 	const [name, setName] = useState(apartment_name);
@@ -63,9 +70,12 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 	const [cityEdit, setCityEdit] = useState(city);
 	const [features, setFeatures] = useState(props ? props : featuresData);
 	const [startLoading, setStartLoading] = useState(false);
-	const [apartmentPhoneNumber, setApartmentPhoneNumber] =
-		useState("+91 8138924593");
-	const [apartmentEmail, setApartmentEmail] = useState("abc@gmail.com");
+	const [apartmentPhoneNumber, setApartmentPhoneNumber] = useState(
+		apartment_contact_no ? apartment_contact_no : "+91 8138924593"
+	);
+	const [apartmentEmail, setApartmentEmail] = useState(
+		apartment_email ? apartment_email : "abc@gmail.com"
+	);
 	const [defaultBedrooms, setDefaultBedrooms] = useState(1);
 	const [defaultPossession, setDefaultPossession] = useState("immediately");
 	const [defaultAgeOfBuilding, setDefaultAgeOfBuilding] = useState(5);
@@ -162,6 +172,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			setStartLoading(false);
 		}
 	};
+
 	return (
 		<>
 			{startLoading && <OverlayLoading />}
@@ -173,6 +184,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 				title={title}
 				contact={apartmentPhoneNumber}
 				contactEmail={apartmentEmail}
+				credits={credits}
 			/>
 			<div
 				onMouseEnter={() => {

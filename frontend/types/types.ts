@@ -85,6 +85,8 @@ export type apartment = {
 	negotiable: boolean;
 	square_feet: number;
 	sold_to: CommonUser | null;
+	contact_no: string | null;
+	email: string | null;
 	amneties: string[] | null;
 	nearby: string[] | null;
 };
