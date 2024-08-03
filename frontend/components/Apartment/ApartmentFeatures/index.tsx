@@ -17,6 +17,7 @@ import { FaCity } from "react-icons/fa6";
 import PopupModel from "@/components/Model";
 import ContactPopupModel from "@/components/ContactModel";
 import { redirect } from "next/navigation";
+import UpdateContactPopupModel from "@/components/UpdateDetailsModel";
 
 const source = Source_Sans_3({
 	weight: "500",
@@ -172,6 +173,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 			setStartLoading(false);
 		}
 	};
+	const [showEditContactDetails, setShowEditContactDetails] = useState(false);
 
 	return (
 		<>
@@ -186,6 +188,16 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 				contactEmail={apartmentEmail}
 				credits={credits}
 			/>
+			<UpdateContactPopupModel
+				showModel={showEditContactDetails}
+				setShowModel={setShowEditContactDetails}
+				cancelAction={() => {}}
+				title={title}
+				contact={apartmentPhoneNumber}
+				contactEmail={apartmentEmail}
+				credits={credits}
+				apartment_id={apartment_id}
+			/>
 			<div
 				onMouseEnter={() => {
 					if (!showDeleteDiv) {
@@ -197,7 +209,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						setShowDeleteDiv(false);
 					}
 				}}
-				className={`border bg-white p-5 relative flex flex-col w-full flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
+				className={`border bg-white p-5 relative flex flex-col w-full  flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
 			>
 				{is_admin && isEditMode && (
 					<div className="absolute right-5">
@@ -470,24 +482,38 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 								))}
 					</div>
 				</div>
-				<div className="flex flex-row gap-1 justify-center w-full">
-					<div
-						onClick={() => {
-							setTitle("Contact Details");
-							setPhone(apartmentPhoneNumber);
-							setContactEmail(apartmentEmail);
-							setShowApartmentModel(true);
-						}}
-						className={`w-1/2 p-2 ${is_admin ? "opacity-0" : "opacity-1"} hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
-					>
-						Contact
+				{!is_admin && (
+					<div className="flex  flex-row gap-1 justify-center w-full">
+						<div
+							onClick={() => {
+								setTitle("Contact Details");
+								setPhone(apartmentPhoneNumber);
+								setContactEmail(apartmentEmail);
+								setShowApartmentModel(true);
+							}}
+							className={`w-1/2 p-2 ${is_admin ? "opacity-0" : "opacity-1"} hover:bg-orange-600 rounded-sm font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
+						>
+							Contact
+						</div>
+						<a
+							href={"/contact-us?id=" + apartment_id}
+							className={`w-1/2 p-2 rounded-sm hover:bg-orange-600 ${is_admin ? "opacity-0" : "opacity-1"} font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
+						>
+							Schedule Visit
+						</a>
 					</div>
-					<a
-						href={"/contact-us?id=" + apartment_id}
-						className={`w-1/2 p-2 rounded-sm hover:bg-orange-600 ${is_admin ? "opacity-0" : "opacity-1"} font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
-					>
-						Schedule Visit
-					</a>
+				)}
+				<div className=" w-full relative z-20">
+					<div className="flex w-1/2  justify-start items-center">
+						<button
+							onClick={() => {
+								setShowEditContactDetails(true);
+							}}
+							className="bg-main text-white px-4 py-2 rounded-md"
+						>
+							Update Contact Details
+						</button>
+					</div>
 				</div>
 			</div>
 		</>

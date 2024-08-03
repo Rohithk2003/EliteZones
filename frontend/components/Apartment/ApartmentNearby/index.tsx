@@ -102,7 +102,7 @@ const ApartmentNearby: FC<ApartmentNearbyProps> = ({ props, is_admin }) => {
 				images={props.images}
 				apartment_id={props.id}
 			/>
-			<div className="flex h-max flex-col items-center justify-center p-4 xl:max-w-2xl w-full relative">
+			<div className="flex h-max flex-col items-center justify-center p-4 xl:max-w-4xl w-full relative">
 				<div
 					className="w-full h-96 relative"
 					onMouseEnter={() => setShowCarouselEditDiv(true)}
