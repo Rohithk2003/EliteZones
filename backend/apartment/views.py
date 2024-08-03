@@ -27,7 +27,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
         page = request.query_params.get('page', 1)
-        paginator = Paginator(queryset, 9) 
+        paginator = Paginator(queryset, 15) 
         try:
             apartments = paginator.page(page)
         except PageNotAnInteger:
