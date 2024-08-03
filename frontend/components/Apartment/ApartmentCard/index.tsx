@@ -12,7 +12,7 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 			href={`/apartment/${props.id.toString()}`}
 			className="max-w-screen-2xl lg:max-w-xl hover:shadow-xl transition-all ease-in-out duration-300 w-full sm:min-w-60 xl:w-full"
 		>
-			<div className="rounded-xl overflow-hidden w-full min-h-56 max-h-[500px]  shadow-md font-inter border grid grid-cols-1 xl:grid-cols-2 xl:place-items-center">
+			<div className="rounded-xl overflow-hidden w-full min-h-56 lg:h-52 h-fit max-h-[500px]  shadow-md font-inter border grid grid-cols-1 xl:grid-cols-2 xl:place-items-center">
 				<div className="relative w-full h-1/2 xl:h-full">
 					<Image
 						src={
