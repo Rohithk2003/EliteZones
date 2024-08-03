@@ -49,7 +49,7 @@ const Navbar = async () => {
 						<Link href="/">
 							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 								<Image
-									className=" w-12 object-contain"
+									className=" w-36 object-contain"
 									src={"/Icons/logo.png"}
 									width={5000}
 									height={5000}
