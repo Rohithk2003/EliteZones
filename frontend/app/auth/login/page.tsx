@@ -11,6 +11,7 @@ import logo2 from "@/public/HomePage/logo2.png";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 
 export default function Login() {
 	const { data: session } = useSession();
@@ -30,7 +31,7 @@ export default function Login() {
 		alertHandler: setShowAlert,
 	});
 	// const dispatch = useDispatch<AppDispatch>();
-
+	const params = useSearchParams();
 	const handleSubmit = async () => {
 		const response = await loginUser({ username, password });
 		if (response.status === "error") {
@@ -51,7 +52,7 @@ export default function Login() {
 					"You have successfully logged in, redirecting you please wait...",
 				alertHandler: setShowAlert,
 			});
-			window.location.href = "/apartment";
+			window.location.href = params.get("callbackUrl") || "/apartment";
 		}
 		setbuttonClicked(false);
 	};

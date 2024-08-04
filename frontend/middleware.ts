@@ -21,7 +21,12 @@ export default withAuth(async function middleware(req) {
 			return NextResponse.redirect(new URL("/auth/login", req.url));
 		}
 	}
+	if (req.nextUrl.pathname.includes("/payment")) {
+		if (!isAuthenticated) {
+			return NextResponse.redirect(new URL("/auth/login", req.url));
+		}
+	}
 });
 export const config = {
-	matcher: [ "/contact-us"],
+	matcher: ["/contact-us", "/payment"],
 };
