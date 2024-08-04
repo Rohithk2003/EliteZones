@@ -33,6 +33,10 @@ const navOptions = [
 		name: "WAREHOUSES",
 		link: "/apartment?search=warehouses",
 	},
+	{
+		name: "AGRICULTURE",
+		link: "/apartment?search=agriculture",
+	},
 ];
 
 const Navbar = async () => {
