@@ -29,6 +29,10 @@ const navOptions = [
 		name: "WAREHOUSES",
 		link: "/apartment?search=warehouses",
 	},
+	{
+		name: "AGRICULTURE",
+		link: "/apartment?search=agriculture",
+	},
 ];
 export default function Sidebar() {
 	const [showSidebar, setShowSidebar] = useState(false);
