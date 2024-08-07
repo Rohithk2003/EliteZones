@@ -115,13 +115,20 @@ class ApartmentCreateView(generics.CreateAPIView):
     queryset = Apartment.objects.all()
     def perform_create(self, serializer):
         images = self.request.FILES.getlist("images")
+        nearby = self.request.data.get("nearby")
+        if not nearby:
+            raise ValidationError({"Error":"Nearby is required"})
         if not images:
             raise ValidationError({"Error":"Atleast one image is required"})
         if serializer.is_valid(raise_exception=True):
             user = self.request.user
+            nearbyObject = Nearby.objects.filter(area=nearby).first()
+            if not nearbyObject:
+                nearbyObject = Nearby.objects.create(area=nearby)
             if not user.is_authenticated:
                 user = User.objects.get(username="rohithk")
-            serializer.save(sold_to=user)
+            serializer.save(sold_to=user,nearby=[nearbyObject])
+            
             apartment = Apartment.objects.get(id=serializer.data.get("id"))
             for image in images:
                 apartment_image = ApartmentImage.objects.create(image=image)

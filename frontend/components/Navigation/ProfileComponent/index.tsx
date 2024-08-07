@@ -103,13 +103,13 @@ export default function ProfileComponent({
 						<>
 							<Link
 								href={"/add-apartment"}
-								className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+								className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 							>
 								Add Apartment
 							</Link>
 							<Link
 								href={"/contact-requests"}
-								className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+								className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 							>
 								Contact Requests
 							</Link>
@@ -118,7 +118,7 @@ export default function ProfileComponent({
 
 					<Link
 						href={"/logout"}
-						className="relative  select-none px-2 py-2.5 text-sm outline-none transition-colors rounded-lg hover:bg-zinc-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+						className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 					>
 						Sign out
 					</Link>

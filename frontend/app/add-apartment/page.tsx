@@ -168,6 +168,30 @@ export default function AddApartment() {
 						<div className="grid gap-2 col-span-2">
 							<label
 								className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+								htmlFor="type"
+							>
+								Type
+							</label>
+							<select
+								className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+								id="type"
+								name="nearby"
+							>
+								<option
+									selected
+									value="Apartment"
+								>
+									Apartment
+								</option>
+								<option value="Residential">Residential</option>
+								<option value="Agricultural">Agricultural</option>
+								<option value="IT Parks">IT Parks</option>
+								<option value="Warehouses">Warehouses</option>
+							</select>
+						</div>
+						<div className="grid gap-2 col-span-2">
+							<label
+								className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
 								htmlFor="description"
 							>
 								Description
