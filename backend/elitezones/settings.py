@@ -28,7 +28,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-e$23ght74@j_hc1anrk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["http://localhost:3000","*","reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
+ALLOWED_HOSTS = ["http://localhost:3000","*","reiddd.pythonanywhere.com","https://elitezones.vercel.app","elitezones.vercel.app", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
 
 # Application definition
 
