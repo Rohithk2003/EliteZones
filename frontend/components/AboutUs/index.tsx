@@ -27,7 +27,7 @@ const AboutUs = () => {
 				<div className={` flex justify-center items-center`}>
 					<Image
 						className={` object-cover object-center `}
-						src={"/icons/logo.png"}
+						src={"/Icons/logo.png"}
 						alt="logo"
 						width={500}
 						height={500}
