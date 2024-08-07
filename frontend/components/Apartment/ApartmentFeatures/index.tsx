@@ -508,7 +508,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 						</a>
 					</div>
 				)}
-				{is_admin && (
+			{is_admin && (
 					<div className=" w-full relative z-20">
 						<div className="flex w-1/2  justify-start items-center">
 							<button

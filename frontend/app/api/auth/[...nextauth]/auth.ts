@@ -5,6 +5,7 @@ import { jwtDecode } from "jwt-decode";
 import type { DecodedJWT, JWT, RefreshedToken, Token } from "next-auth/jwt";
 import { backendUrl } from "@/constants/urls";
 import { signOut } from "next-auth/react";
+import { AxiosError } from "axios";
 
 async function refreshAccessToken(token: JWT): Promise<JWT | null> {
 	try {
@@ -51,33 +52,42 @@ export const authOptions: NextAuthOptions = {
 				password: { label: "Password", type: "password" },
 			},
 			async authorize(credentials) {
-				const res = await api.post("/api/token/", credentials);
-				console.log("dddddddddddddddddddd");
-				if (res.status !== 200) throw res.data;
-				const token: Token = res.data;
-				const {
-					username,
-					email,
-					user_id,
-					exp,
-					credits,
-					is_admin,
-					gender,
-					is_payment_completed,
-				}: DecodedJWT = jwtDecode(token.access);
-				return {
-					...token,
-					exp,
-					user: {
+				try {
+					const res = await api.post("/api/token/", credentials);
+
+					if (res.status !== 200) throw res.data;
+					const token: Token = res.data;
+					const {
 						username,
 						email,
 						user_id,
-						gender,
-						is_admin,
+						exp,
 						credits,
+						is_admin,
+						gender,
 						is_payment_completed,
-					},
-				} as User;
+					}: DecodedJWT = jwtDecode(token.access);
+					return {
+						...token,
+						exp,
+						user: {
+							username,
+							email,
+							user_id,
+							gender,
+							is_admin,
+							credits,
+							is_payment_completed,
+						},
+					} as User;
+				} catch (e) {
+					const error: AxiosError = e as AxiosError;
+					const temp: any = error.response?.data;
+					const data: string = temp.detail as string;
+					throw new Error(temp.detail as string, {
+						cause: temp.detail,
+					});
+				}
 			},
 		}),
 	],

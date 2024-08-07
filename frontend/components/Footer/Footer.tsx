@@ -9,20 +9,29 @@ import footer_logo from "@/public/HomePage/footer_logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 const UsefulLinks = [
 	{
-		title: "Residential",
-		link: "",
+		title: "ALL",
+		link: "/apartment",
 	},
 	{
-		title: "Commercial",
-		link: "",
+		title: "RESIDENTIAL",
+		link: "/apartment?search=residential",
 	},
 	{
-		title: "It Parks",
-		link: "",
+		title: "COMMERCIAL",
+		link: "/apartment?search=commercial",
 	},
 	{
-		title: "Warehouses",
-		link: "",
+		title: "IT PARKS",
+		link: "/apartment?search=it park",
+	},
+
+	{
+		title: "WAREHOUSES",
+		link: "/apartment?search=warehouses",
+	},
+	{
+		title: "AGRICULTURE",
+		link: "/apartment?search=agriculture",
 	},
 ];
 const cities = ["Bangalore", "Hyderabad", "Chennai", "Delhi", "Mumbai", "Pune"];
@@ -96,9 +105,9 @@ export default function Footer() {
 							{UsefulLinks.map((link) => (
 								<li
 									key={link.title}
-									className="flex flex-row gap-2 text-footer_link_text font-light text-[15px] font-inter"
+									className="flex flex-row hover:underline hover:text-white gap-2 text-footer_link_text font-light text-[15px] font-inter"
 								>
-									{link.title}
+									<a href={`${link.link}`}>{link.title}</a>
 								</li>
 							))}
 						</ul>
@@ -112,9 +121,9 @@ export default function Footer() {
 							{cities.map((city, index) => (
 								<li
 									key={index}
-									className="flex flex-row gap-2 text-footer_link_text font-light text-[15px] font-inter"
+									className="flex flex-row hover:underline hover:text-white gap-2 text-footer_link_text font-light text-[15px] font-inter"
 								>
-									{city}
+									<a href={`/apartment?city=${city}`}>{city}</a>
 								</li>
 							))}
 						</ul>

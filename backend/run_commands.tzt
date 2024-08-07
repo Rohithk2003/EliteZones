@@ -1,6 +1,6 @@
-python manage.py generate_amenities
-python manage.py generate_possessions
-python manage.py generate_tenants
-python manage.py generate_apartments
-python manage.py generate_apartment_overviews
-python manage.py generate_apartment_features
+python3.12 manage.py generate_amenities
+python3.12 manage.py generate_possessions
+python3.12 manage.py generate_tenants
+python3.12 manage.py generate_apartments
+python3.12 manage.py generate_apartment_overviews
+python3.12 manage.py generate_apartment_features

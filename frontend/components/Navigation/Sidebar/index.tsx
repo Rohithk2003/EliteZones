@@ -8,10 +8,10 @@ import { CiMail, CiPhone, CiSearch } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
 import { Divide } from "lucide-react";
-const  navOptions = [
+const navOptions = [
 	{
-		name:"ALL",
-		link:"/apartment"
+		name: "ALL",
+		link: "/apartment",
 	},
 	{
 		name: "RESIDENTIAL",
@@ -50,11 +50,11 @@ export default function Sidebar() {
 				/>
 			)}
 			<aside
-				className={`${showSidebar ? "-translate-x-1.5" : "translate-x-[-200%]"} font-inter	 transition-all ease-in-out duration-300 fixed bg-white left-0 top-0 w-64 h-screen z-[4000]`}
+				className={`${showSidebar ? "-translate-x-1.5" : "translate-x-[-200%]"} font-inter	shadow-2xl transition-all ease-in-out duration-300 fixed bg-white left-0 top-0 w-72 h-screen z-[4000]`}
 			>
-				<div className="flex flex-col h-full  text-black bg-white border-r border-gray-200 dark:border-gray-800 shadow-sm">
+				<div className="flex flex-col h-full  text-black bg-white  dark:border-gray-800 shadow-sm">
 					<div className="border-b w-full border-gray-200 dark:border-gray-800 flex items-center gap-4">
-						<div className="relative">
+						<div className="relative flex flex-row w-full px-2 justify-between items-center">
 							<Link href="/">
 								<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 									<Image
@@ -69,6 +69,13 @@ export default function Sidebar() {
 									/>
 								</div>
 							</Link>
+							<IoMdClose
+								size={20}
+								className="hover:cursor-pointer"
+								onClick={() => {
+									setShowSidebar(!showSidebar);
+								}}
+							/>
 						</div>
 					</div>
 					<nav className="flex overflow-auto h-full">

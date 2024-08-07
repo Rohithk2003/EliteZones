@@ -15,7 +15,7 @@ const Stats = () => {
 				entries.forEach((entry, index) => {
 					if (entry.isIntersecting) {
 						setIsVisible((prev) => ({ ...prev, [`item${index + 1}`]: true }));
-					} 
+					}
 				});
 			},
 			{ threshold: 0.1 } // Adjust the threshold as needed
@@ -37,7 +37,7 @@ const Stats = () => {
 	}, [itemRefs]);
 
 	return (
-		<div className={styles.stat_container}>
+		<div className={`${styles.stat_container} grid md:grid-cols-3 grid-cols-1`}>
 			<div
 				ref={itemRefs[0]}
 				className={`${styles.stat_item} transition-opacity duration-700 ${

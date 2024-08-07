@@ -18,7 +18,7 @@ const Discover = () => {
 					}
 				});
 			},
-			{ threshold: 0.4 } // Adjust threshold as needed
+			{ threshold: 0.2 } // Adjust threshold as needed
 		);
 
 		cardRefs.forEach((ref) => {
@@ -43,7 +43,9 @@ const Discover = () => {
 			>
 				Discover Properties
 			</h1>
-			<div className={`justify-center items-center ${styles.cards_container}`}>
+			<div
+				className={`lg:grid-cols-3 place-items-center lg:place-items-start grid md:grid-cols-2 gap-10 grid-cols-1 ${styles.cards_container}`}
+			>
 				<div
 					ref={cardRefs[0]}
 					className={`${styles.card} transition-opacity duration-700 ${isVisible.card1 ? "opacity-100" : "opacity-0"}`}

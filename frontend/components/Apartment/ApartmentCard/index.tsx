@@ -24,7 +24,7 @@ export default function ApartmentCard({ props }: { props: apartment }) {
 						height={500}
 						alt="card"
 						objectFit="cover"
-						className="object-center h-[300px] object-cover "
+						className="object-center w-full h-[300px] object-cover "
 					/>
 				</div>
 

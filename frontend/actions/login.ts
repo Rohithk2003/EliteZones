@@ -28,6 +28,7 @@ export async function loginUser(props: existingUser): Promise<{
 			message: "you have been successfully logged in",
 		};
 	} else {
+		console.log(signInResponse);
 		return {
 			status: "error",
 			message: signInResponse?.error || "Network Error",

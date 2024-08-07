@@ -1,36 +1,40 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
-import abt_image from "@/public/HomePage/abt-left-crop.png";
+import abt_image from "@/public/icons/logo.png";
 import abt_image2 from "@/public/HomePage/abt-right.png";
 import styles from "./AboutUs.module.css";
 
 const AboutUs = () => {
 	const { ref: ref1, inView: isVisible1 } = useInView({
 		triggerOnce: true, // Only trigger the animation once
-		threshold: 0.5, // Trigger when 50% of the element is visible
+		threshold: 0.2, // Trigger when 50% of the element is visible
 	});
 	const { ref: ref2, inView: isVisible2 } = useInView({
 		triggerOnce: true,
-		threshold: 0.5,
+		threshold: 0.2,
 	});
 
 	return (
 		<div className={`${styles.top} md:mx-20 mx-5 lg:p-20 py-3`}>
-			<h1 className="md:text-starttext-center font-inter">Who are we?</h1>
+			<h1 className="lg:text-start text-center font-inter md:py-0 py-10">
+				Who are we?
+			</h1>
 			<div
 				ref={ref1}
 				className={`w-full grid place-items-center items-center lg:grid-cols-2 grid-cols-1 justify-center flex-wrap transition-opacity duration-700 ${isVisible1 ? "opacity-100" : "opacity-0"}`}
 			>
-				<div className={`w-full flex justify-center items-center`}>
+				<div className={` flex justify-center items-center`}>
 					<Image
-						className={`${styles.img} md:w-max w-full`}
-						src={abt_image}
+						className={` object-cover object-center `}
+						src={"/icons/logo.png"}
 						alt="logo"
+						width={500}
+						height={500}
 					/>
 				</div>
 				<div className={styles.right}>
-					<p>
+					<p className="text-justify">
 						Mahijha properties management consultancy pvt ltd deal with the
 						services of buy & sale of all real estated&apos;s properties in the
 						brand name of Elite zones. We deal with Ultra-premium gated
@@ -42,10 +46,10 @@ const AboutUs = () => {
 			</div>
 			<div
 				ref={ref2}
-				className={`flex flex-row w-full md:justify-normal justify-center items-center flex-wrap pt-10 transition-opacity duration-700 ${isVisible2 ? "opacity-100" : "opacity-0"}`}
+				className={` w-full grid lg:grid-cols-3 grid-cols-1  pt-10 transition-opacity duration-700 ${isVisible2 ? "opacity-100" : "opacity-0"}`}
 			>
 				<div
-					className={`order-2 lg:order-1 lg:w-[60%] w-full p-[20px] ${styles.left2}`}
+					className={`order-2 lg:order-1  col-span-2 w-full p-[20px] ${styles.left2}`}
 				>
 					<p>
 						The real estate is defined as business sector that has market of
@@ -72,7 +76,9 @@ const AboutUs = () => {
 						as factories, plants, and warehouses.
 					</p>
 				</div>
-				<div className={`lg:order-2 order-1 w-full lg:w-auto flex justify-center items-center ${styles.rigth2}`}>
+				<div
+					className={`lg:order-2 order-1 w-full lg:w-auto flex justify-center items-center ${styles.rigth2}`}
+				>
 					<Image
 						className={`${styles.img2} object-cover object-center`}
 						src={abt_image2}

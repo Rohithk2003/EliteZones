@@ -1,12 +1,7 @@
 .stat_container {
-	display: flex;
-	flex: row;
-	flex-wrap: wrap;
 	background: linear-gradient(90deg, rgba(247, 133, 2, 0.9), white);
 	width: 100%;
 	min-height: 250px;
-	justify-content: center;
-	align-items: center;
 	padding: 20px;
 	margin-bottom: 50px;
 }

@@ -46,7 +46,7 @@ export default async function Apartment({
 				className={" h-full flex justify-start flex-col xl:mx-20  items-center"}
 			>
 				<div
-					className={`grid w-full xl:w-auto justify-center xl:mx-44 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
+					className={`grid w-full xl:w-auto justify-center xl:mx-20 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
 				>
 					<ApartmentNearby
 						props={data}
@@ -68,12 +68,12 @@ export default async function Apartment({
 				</div>
 				<div
 					className={
-						"min-h-screen  xl:py-20 grid xl:grid-cols-3 grid-cols-1 w-full gap-10"
+						"min-h-screen  xl:py-20 grid xl:grid-cols-5 grid-cols-1 w-full gap-10"
 					}
 				>
 					<div
 						className={
-							"xl:col-span-2 col-span-1 w-full flex flex-col gap-2 justify-start items-start"
+							"xl:col-span-3 col-span-1 w-full flex flex-col gap-2 justify-start items-start"
 						}
 					>
 						<ApartmentOverview
@@ -94,7 +94,7 @@ export default async function Apartment({
 							is_admin={session && session.user ? session.user.is_admin : false}
 						/>
 					</div>
-					<div className={"w-full"}>
+					<div className={"w-full col-span-2"}>
 						<SimilarProperties city={data.city} />
 					</div>
 				</div>
