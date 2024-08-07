@@ -91,27 +91,43 @@ WSGI_APPLICATION = "elitezones.wsgi.application"
 #        'PORT': '5432',
 #     }
 # }
+# Add these at the top of your settings.py
+from os import getenv
+from dotenv import load_dotenv
 
+DATABASES = {
+  'default': {
+    'ENGINE': 'django.db.backends.postgresql',
+    'NAME': getenv('PGDATABASE'),
+    'USER': getenv('PGUSER'),
+    'PASSWORD': getenv('PGPASSWORD'),
+    'HOST': getenv('PGHOST'),
+    'PORT': getenv('PGPORT', 5432),
+    'OPTIONS': {
+      'sslmode': 'require',
+    },
+  }
+}
 
-if ( os.getenv("POSTGRES") == "True"):
-    DATABASES = {
-        "default": {
-            'ENGINE': 'django.db.backends.postgresql',
-        'NAME': "elite_zones",
-        'USER': 'postgres',
+# if ( os.getenv("POSTGRES") == "True"):
+#     DATABASES = {
+#         "default": {
+#             'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': "elite_zones",
+#         'USER': 'postgres',
 
-        'PASSWORD': '259956',
-        'HOST': 'localhost',
-        'PORT': '5432',
-        }
-    }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+#         'PASSWORD': '259956',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
+#         }
+#     }
+# else:
+#     DATABASES = {
+#         "default": {
+#             "ENGINE": "django.db.backends.sqlite3",
+#             "NAME": BASE_DIR / "db.sqlite3",
+#         }
+#     }
 
 
 SIMPLE_JWT = {
