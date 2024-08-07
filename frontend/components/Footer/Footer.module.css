@@ -1,26 +1,22 @@
-.nav-title{
-    font-size: 30px;
-    color: blue;
-    font-family:Georgia, 'Times New Roman', Times, serif
+.nav-title {
+	font-size: 30px;
+	color: blue;
+	font-family: Georgia, "Times New Roman", Times, serif;
 }
 
-.captilize{
-    font-size: 45px;
+.captilize {
+	font-size: 45px;
 }
 
-.logomain{
+.logomain {
 	display: flex;
 	margin-right: 20px;
 	position: relative;
 }
-.footer_logo{
-	width: 148px;
-	height: 122px;
-	position: relative;
-	right: -5px;
+.footer_logo {
 }
 
-.logo2{
+.logo2 {
 	width: 150px;
 	height: 52px;
 	padding-top: 5px;

@@ -5,7 +5,7 @@ import { CiLocationOn, CiMail } from "react-icons/ci";
 import React from "react";
 import styles from "./Footer.module.css";
 import Image from "next/image";
-import footer_logo from "@/public/HomePage/footer_logo.png";
+import footer_logo from "@/public/icons/logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 const UsefulLinks = [
 	{
@@ -78,7 +78,7 @@ export default function Footer() {
 									className="text-white"
 									size={20}
 								/>
-								<p>info@globalscholars.com</p>
+								<p>info@elitezones.com</p>
 							</li>
 							<li className="flex flex-row text-white font-[400]  gap-2 text-[17px] font-inter">
 								<FaPhone

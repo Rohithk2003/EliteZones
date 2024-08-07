@@ -32,13 +32,16 @@ const Apartment_list = () => {
 
 	// Intersection Observer hooks
 	const { ref: filterRef, inView: filterInView } = useInView({
-		threshold: 0.1,
+		threshold: 0.2,
+		triggerOnce: true,
 	});
 	const { ref: resultsRef, inView: resultsInView } = useInView({
-		threshold: 0.1,
+		threshold: 0.2,
+		triggerOnce: true,
 	});
 	const { ref: listingRef, inView: listingInView } = useInView({
-		threshold: 0.1,
+		threshold: 0.2,
+		triggerOnce: true,
 	});
 
 	const buildQuery = () => {

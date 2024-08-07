@@ -120,7 +120,7 @@ class ApartmentCreateView(generics.CreateAPIView):
         if serializer.is_valid(raise_exception=True):
             user = self.request.user
             if not user.is_authenticated:
-                user = User.oApartmentCreateListViewjects.get(username="rohithk")
+                user = User.objects.get(username="rohithk")
             serializer.save(sold_to=user)
             apartment = Apartment.objects.get(id=serializer.data.get("id"))
             for image in images:

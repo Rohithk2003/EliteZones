@@ -13,10 +13,11 @@ export async function addApartment(formdata: FormData) {
 				Authorization: `Bearer ${session?.access}`,
 			},
 		});
+		console.log(res);
 		return {
 			status: res.status,
 			data: res.data,
-		};
+	};
 	} catch (error: any) {
 		const errorResponse = error as AxiosError;
 		return {
