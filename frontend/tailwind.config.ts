@@ -21,6 +21,7 @@ const config: Config = {
 				inria_serif: ["Inria Serif", "serif"],
 			},
 			colors: {
+				navbar:"#012F46",
 				main: "#FB8500",
 				border: "hsl(var(--border))",
 				input: "hsl(var(--input))",
