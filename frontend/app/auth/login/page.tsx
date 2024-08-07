@@ -6,7 +6,7 @@ import LoadingButton from "@/components/LoadingButton";
 import { useDispatch } from "react-redux";
 // import { AppDispatch } from "@/app/redux/store";
 // import { logIn } from "@/app/redux/features/auth-slice";
-import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo1 from "@/public/Icons/logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -67,14 +67,9 @@ export default function Login() {
 					<Link href="/">
 						<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 							<Image
-								className="w-20 h-full object-contain"
+								className="w-44 h-full object-contain"
 								src={logo1}
 								alt="logo1"
-							/>
-							<Image
-								className="w-40 object-scale-down h-full"
-								src={logo2}
-								alt="logo2"
 							/>
 						</div>
 					</Link>
