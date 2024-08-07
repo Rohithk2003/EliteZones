@@ -28,7 +28,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-e$23ght74@j_hc1anrk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["http://localhost:3000","*","reiddd.pythonanywhere.com", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
+ALLOWED_HOSTS = ["http://localhost:3000","*","reiddd.pythonanywhere.com","https://elitezones.vercel.app","elitezones.vercel.app", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
 
 # Application definition
 
@@ -91,27 +91,43 @@ WSGI_APPLICATION = "elitezones.wsgi.application"
 #        'PORT': '5432',
 #     }
 # }
+# Add these at the top of your settings.py
+from os import getenv
+from dotenv import load_dotenv
 
+# DATABASES = {
+#   'default': {
+#     'ENGINE': 'django.db.backends.postgresql',
+#     'NAME': getenv('PGDATABASE'),
+#     'USER': getenv('PGUSER'),
+#     'PASSWORD': getenv('PGPASSWORD'),
+#     'HOST': getenv('PGHOST'),
+#     'PORT': getenv('PGPORT', 5432),
+#     'OPTIONS': {
+#       'sslmode': 'require',
+#     },
+#   }
+# }
 
-if ( os.getenv("POSTGRES") == "True"):
-    DATABASES = {
-        "default": {
-            'ENGINE': 'django.db.backends.postgresql',
-        'NAME': "elite_zones",
-        'USER': 'postgres',
+# if ( os.getenv("POSTGRES") == "True"):
+#     DATABASES = {
+#         "default": {
+#             'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': "elite_zones",
+#         'USER': 'postgres',
 
-        'PASSWORD': '259956',
-        'HOST': 'localhost',
-        'PORT': '5432',
-        }
+#         'PASSWORD': '259956',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
+#         }
+#     }
+# else:
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+}
 
 
 SIMPLE_JWT = {

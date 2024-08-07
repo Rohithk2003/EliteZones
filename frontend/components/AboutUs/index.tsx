@@ -1,7 +1,7 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
-import abt_image from "@/public/icons/logo.png";
+import abt_image from "@/public/Icons/logo.png";
 import abt_image2 from "@/public/HomePage/abt-right.png";
 import styles from "./AboutUs.module.css";
 
@@ -27,14 +27,14 @@ const AboutUs = () => {
 				<div className={` flex justify-center items-center`}>
 					<Image
 						className={` object-cover object-center `}
-						src={"/icons/logo.png"}
+						src={"/Icons/logo.png"}
 						alt="logo"
 						width={500}
 						height={500}
 					/>
 				</div>
 				<div className={styles.right}>
-					<p className="text-justify">
+					<p className="text-start lg:p-[40px] p-0">
 						Mahijha properties management consultancy pvt ltd deal with the
 						services of buy & sale of all real estated&apos;s properties in the
 						brand name of Elite zones. We deal with Ultra-premium gated
