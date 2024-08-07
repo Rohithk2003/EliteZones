@@ -1,7 +1,7 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
-import abt_image from "@/public/icons/logo.png";
+import abt_image from "@/public/Icons/logo.png";
 import abt_image2 from "@/public/HomePage/abt-right.png";
 import styles from "./AboutUs.module.css";
 
