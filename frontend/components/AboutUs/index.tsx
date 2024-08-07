@@ -34,7 +34,7 @@ const AboutUs = () => {
 					/>
 				</div>
 				<div className={styles.right}>
-					<p className="text-justify">
+					<p className="text-start lg:p-[40px] p-0">
 						Mahijha properties management consultancy pvt ltd deal with the
 						services of buy & sale of all real estated&apos;s properties in the
 						brand name of Elite zones. We deal with Ultra-premium gated
