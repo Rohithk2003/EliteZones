@@ -67,7 +67,7 @@ export default async function Apartment({
 				</div>
 				<div
 					className={
-						"min-h-screen  xl:py-20 grid xl:grid-cols-5 grid-cols-1 w-full gap-10"
+						"min-h-screen  xl:py-20 grid xl:grid-cols-5 grid-cols-1 w-full xl:gap-10"
 					}
 				>
 					<div
