@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo1 from "@/public/Icons/logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 import React, { useState } from "react";
 import { CiMail, CiPhone, CiSearch } from "react-icons/ci";
@@ -58,28 +58,26 @@ export default function Sidebar() {
 			>
 				<div className="flex flex-col h-full  text-black bg-white  dark:border-gray-800 shadow-sm">
 					<div className="border-b w-full border-gray-200 dark:border-gray-800 flex items-center gap-4">
-						<div className="relative flex flex-row w-full px-2 justify-between items-center">
-							<Link href="/">
-								<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
-									<Image
-										className="w-20 h-full object-contain"
-										src={logo1}
-										alt="logo1"
-									/>
-									<Image
-										className="w-40 object-scale-down h-full"
-										src={logo2}
-										alt="logo2"
-									/>
-								</div>
-							</Link>
+						<div className="relative flex flex-row w-full px-2 justify-between p-5 items-center">
 							<IoMdClose
 								size={20}
-								className="hover:cursor-pointer"
+								className="hover:cursor-pointer w-[10%]"
 								onClick={() => {
 									setShowSidebar(!showSidebar);
 								}}
 							/>
+							<Link
+								href="/"
+								className="w-[90%]"
+							>
+								<div className="w-full  justify-center items-center  h-20 flex flex-row">
+									<Image
+										className="w-full h-full object-contain"
+										src={logo1}
+										alt="logo1"
+									/>
+								</div>
+							</Link>
 						</div>
 					</div>
 					<nav className="flex overflow-auto h-full">

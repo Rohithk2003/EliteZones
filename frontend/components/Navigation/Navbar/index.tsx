@@ -117,9 +117,7 @@ const Navbar = async () => {
 					</div>
 				</div>
 			</nav>
-			<nav
-				className={` fade-in text-white bg-navbar lg:hidden block shadow-md`}
-			>
+			<nav className={`  text-white bg-navbar lg:hidden block shadow-md`}>
 				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
 					<div className={"lg:hidden flex"}>
 						<Sidebar />
