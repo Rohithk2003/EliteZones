@@ -1,7 +1,7 @@
 "use client";
 import { Dispatch, FormEvent, SetStateAction, useState } from "react";
 import { registerUser } from "@/actions/register";
-import logo1 from "@/public/HomePage/abt-left-crop.png";
+import logo1 from "@/public/Icons/logo.png";
 import logo2 from "@/public/HomePage/logo2.png";
 import Link from "next/link";
 import Image from "next/image";
@@ -88,14 +88,9 @@ export default function Register() {
 				<Link href="/">
 					<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
 						<Image
-							className="w-20 h-full object-contain"
-							src={logo1}
+								className="w-44 h-full object-contain"
+								src={logo1}
 							alt="logo1"
-						/>
-						<Image
-							className="w-40 object-scale-down h-full"
-							src={logo2}
-							alt="logo2"
 						/>
 					</div>
 				</Link>
