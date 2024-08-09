@@ -5,6 +5,7 @@ from apartment.models import Apartment, User
 from faker import Faker
 import random
 
+
 class Command(BaseCommand):
     help = 'Generate random apartments'
 
@@ -19,7 +20,9 @@ class Command(BaseCommand):
                 no_of_bedrooms=random.randint(1, 5),
                 no_of_toilets=random.randint(1, 3),
                 square_feet=fake.random_number(digits=4),
+                owner=random.choice(users) if users else None,
                 sold_to=random.choice(users) if users else None,
             )
             apartment.save()
-        self.stdout.write(self.style.SUCCESS('Successfully generated random apartments'))
+        self.stdout.write(self.style.SUCCESS(
+            'Successfully generated random apartments'))

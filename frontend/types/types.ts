@@ -73,6 +73,7 @@ export type apartment = {
 		id: number;
 		image: string;
 	}[];
+	owner: CommonUser | null;
 	location: string;
 	no_of_bedrooms: number;
 	city: string;

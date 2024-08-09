@@ -55,6 +55,7 @@ class Apartment(models.Model):
     nearby = models.ManyToManyField(to=Nearby,default=None, null=True, blank=True,related_name="apartmentnearby")
     contact_no = models.CharField(max_length=300, null=True, blank=True)
     email = models.EmailField(null=True, blank=True)
+    owner = models.ForeignKey(to=User, on_delete=models.CASCADE, related_name="owner", null=True, blank=True)
     def __str__(self) -> str:
         return self.name
 
@@ -88,6 +89,6 @@ class Appointment(models.Model):
     email = models.EmailField()
     phone = models.CharField(max_length=300)
     message = models.CharField(max_length=10000)
-        
+    
     def __str__(self) -> str:
         return f"{self.apartment_id} : {self.user_id}"

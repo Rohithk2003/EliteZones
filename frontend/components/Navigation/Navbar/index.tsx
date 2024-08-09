@@ -13,29 +13,33 @@ import { CiMail, CiPhone } from "react-icons/ci";
 
 const navOptions = [
 	{
-		name: "ALL",
+		name: "All",
 		link: "/apartment",
 	},
 	{
-		name: "RESIDENTIAL",
+		name: "Residential",
 		link: "/apartment?search=residential",
 	},
 	{
-		name: "COMMERCIAL",
+		name: "Commercial",
 		link: "/apartment?search=commercial",
 	},
 	{
-		name: "IT PARKS",
+		name: "IT Parks",
 		link: "/apartment?search=it park",
 	},
 
 	{
-		name: "WAREHOUSES",
+		name: "Warehouses",
 		link: "/apartment?search=warehouses",
 	},
 	{
-		name: "AGRICULTURE",
+		name: "Agriculture",
 		link: "/apartment?search=agriculture",
+	},
+	{
+		name: "Add Apartment",
+		link: "/add-apartment",
 	},
 ];
 
@@ -73,13 +77,30 @@ const Navbar = async () => {
 						>
 							{navOptions.map((item, index) => {
 								return (
-									<a
-										key={index}
-										className={"text-center font-source"}
-										href={item.link}
-									>
-										{item.name}
-									</a>
+									<>
+										{item.name === "Add Apartment" ? (
+											<>
+												{session && !session.user.is_admin && (
+													<Link href={item.link}>
+														<div
+															key={index}
+															className={"text-center font-source"}
+														>
+															{item.name}
+														</div>
+													</Link>
+												)}
+											</>
+										) : (
+											<a
+												key={index}
+												className={"text-center font-source"}
+												href={item.link}
+											>
+												{item.name}
+											</a>
+										)}
+									</>
 								);
 							})}
 						</ul>

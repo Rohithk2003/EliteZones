@@ -51,9 +51,9 @@ export default async function ContactRequests() {
 								<th className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">
 									Customer Message
 								</th>
-								<th className="whitespace-nowrap p-2 font-medium text-gray-900">
+								{/* <th className="whitespace-nowrap p-2 font-medium text-gray-900">
 									Send Message
-								</th>
+								</th> */}
 							</tr>
 						</thead>
 
@@ -82,11 +82,11 @@ export default async function ContactRequests() {
 										<td className="whitespace-nowrap px-4 py-2 text-gray-700">
 											{appointment.message}
 										</td>
-										<td className="flex justify-center items-center p-2">
+										{/* <td className="flex justify-center items-center p-2">
 											<button className="bg-main text-white p-2 rounded ">
 												Send Message
 											</button>
-										</td>
+										</td> */}
 									</tr>
 								))}
 						</tbody>

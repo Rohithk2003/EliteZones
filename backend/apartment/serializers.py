@@ -59,6 +59,7 @@ class CitySerializer(serializers.ModelSerializer):
         fields = ["city"]
 
 class ApartmentSerializer(serializers.ModelSerializer):
+    owner = UserSerializer(read_only=True)
     sold_to = UserSerializer(read_only=True)
     cityObject=serializers.SerializerMethodField()
     images = ApartmentImageSerializer(many=True,read_only=True)

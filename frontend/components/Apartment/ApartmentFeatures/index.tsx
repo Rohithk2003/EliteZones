@@ -501,14 +501,14 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 							Contact
 						</div>
 						<a
-							href={"/contact-us?id=" + apartment_id}
+							href={"/contact-us?id=" + apartment_id + "&name=" + name}
 							className={`w-1/2 p-2 rounded-sm hover:bg-orange-600 ${is_admin ? "opacity-0" : "opacity-1"} font-source bg-main border border-main hover:cursor-pointer transition-all ease-in-out duration-300 text-white text-center`}
 						>
 							Schedule Visit
 						</a>
 					</div>
 				)}
-			{is_admin && (
+				{is_admin && (
 					<div className=" w-full relative z-20">
 						<div className="flex w-1/2  justify-start items-center">
 							<button

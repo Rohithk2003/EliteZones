@@ -15,89 +15,103 @@ import { NoDataFound } from "@/components/component/no-data-found";
 import { NoApartmentWithGivenId } from "@/components/component/no-apartment-with-id";
 
 export default async function Apartment({
-	params,
+  params,
 }: {
-	params: { id: string };
+  params: { id: string };
 }) {
-	let data: ApartmentDataFetchType | null = null;
-	try {
-		const res = await api.get(`${apartmentApi}/${params.id}/`);
-		data = res.data;
-	} catch (e) {
-		
-	}
-	const session = await getServerSession(authOptions);
-	// if (!session) {
-	// 	redirect("/auth/login");
-	// }
-	if (!data) {
-		return <NoApartmentWithGivenId />;
-	}
-	return (
-		<div className={"min-h-screen"}>
-			<ApartmentDetails
-				details={data}
-				isEditMode={false}
-				is_admin={session ? session.user.is_admin : false}
-				apartment_id={data.id}
-			/>
-			<div
-				className={" h-full flex justify-start flex-col xl:mx-20  items-center"}
-			>
-				<div
-					className={`grid w-full xl:w-auto justify-center xl:mx-20 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
-				>
-					<ApartmentNearby
-						props={data}
-						is_admin={session ? session.user.is_admin : false}
-					/>
-					<ApartmentFeatures
-						props={data.apartmentfeatures}
-						apartment_name={data.name}
-						no_of_bedrooms={data.no_of_bedrooms}
-						apartment_location={data.location}
-						apartment_contact_no={data.contact_no}
-						apartment_email={data.email}
-						apartment_cost={data.cost}
-						apartment_id={data.id.toString()}
-						is_admin={session ? session.user.is_admin : false}
-						city={data.city}
-						credits={session ? session.user.credits : 0}
-					/>
-				</div>
-				<div
-					className={
-						"min-h-screen  xl:py-20 grid xl:grid-cols-5 grid-cols-1 w-full xl:gap-10"
-					}
-				>
-					<div
-						className={
-							"xl:col-span-3 col-span-1 w-full flex flex-col gap-2 justify-start items-start"
-						}
-					>
-						<ApartmentOverview
-							bathroom={data.no_of_toilets}
-							props={data.apartmentoverview}
-							apartment_id={data.id}
-							is_admin={session && session.user ? session.user.is_admin : false}
-						/>
+  let data: ApartmentDataFetchType | null = null;
+  try {
+    const res = await api.get(`${apartmentApi}/${params.id}/`);
+    data = res.data;
+  } catch (e) {}
+  const session = await getServerSession(authOptions);
+  // if (!session) {
+  // 	redirect("/auth/login");
+  // }
+  if (!data) {
+    return <NoApartmentWithGivenId />;
+  }
 
-						<ApartmentDescription
-							description={data.description}
-							apartment_id={data.id}
-							is_admin={session && session.user ? session.user.is_admin : false}
-						/>
-						<ApartmentAmenities
-							amenities={data.amenities}
-							apartment_id={data.id}
-							is_admin={session && session.user ? session.user.is_admin : false}
-						/>
-					</div>
-					<div className={"w-full col-span-2"}>
-						<SimilarProperties city={data.city} />
-					</div>
-				</div>
-			</div>
-		</div>
-	);
+  const permission =
+    data.owner?.id === undefined
+      ? false
+      : data.owner?.user_id === session?.user.id;
+  console.log(permission, session?.user.user_id, data.owner?.id);
+  return (
+    <div className={"min-h-screen"}>
+      <ApartmentDetails
+        details={data}
+        isEditMode={false}
+        is_admin={session ? (session.user.is_admin ? true : permission) : false}
+        apartment_id={data.id}
+      />
+      <div
+        className={" h-full flex justify-start flex-col xl:mx-20  items-center"}
+      >
+        <div
+          className={`grid w-full xl:w-auto justify-center xl:mx-20 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
+        >
+          <ApartmentNearby
+            props={data}
+            is_admin={
+              session ? (session.user.is_admin ? true : permission) : false
+            }
+          />
+          <ApartmentFeatures
+            props={data.apartmentfeatures}
+            apartment_name={data.name}
+            no_of_bedrooms={data.no_of_bedrooms}
+            apartment_location={data.location}
+            apartment_contact_no={data.contact_no}
+            apartment_email={data.email}
+            apartment_cost={data.cost}
+            apartment_id={data.id.toString()}
+            is_admin={
+              session ? (session.user.is_admin ? true : permission) : false
+            }
+            city={data.city}
+            credits={session ? session.user.credits : 0}
+          />
+        </div>
+        <div
+          className={
+            "min-h-screen  xl:py-20 grid xl:grid-cols-5 grid-cols-1 w-full xl:gap-10"
+          }
+        >
+          <div
+            className={
+              "xl:col-span-3 col-span-1 w-full flex flex-col gap-2 justify-start items-start"
+            }
+          >
+            <ApartmentOverview
+              bathroom={data.no_of_toilets}
+              props={data.apartmentoverview}
+              apartment_id={data.id}
+              is_admin={
+                session ? (session.user.is_admin ? true : permission) : false
+              }
+            />
+
+            <ApartmentDescription
+              description={data.description}
+              apartment_id={data.id}
+              is_admin={
+                session ? (session.user.is_admin ? true : permission) : false
+              }
+            />
+            <ApartmentAmenities
+              amenities={data.amenities}
+              apartment_id={data.id}
+              is_admin={
+                session ? (session.user.is_admin ? true : permission) : false
+              }
+            />
+          </div>
+          <div className={"w-full col-span-2"}>
+            <SimilarProperties city={data.city} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

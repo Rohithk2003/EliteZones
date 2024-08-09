@@ -1,36 +1,56 @@
 "use client";
 import { Session } from "next-auth";
 import Link from "next/link";
-import { useState } from "react";
-import { RxAvatar } from "react-icons/rx";
-import { Ellipse_12 } from "@/components/Navigation/Icons/Profile";
+import { useState, useEffect, useRef } from "react";
 import { PiCoin } from "react-icons/pi";
+import { useRouter } from "next/navigation";
+
 export default function ProfileComponent({
 	session,
 }: {
 	session: Session | null;
 }) {
 	const [showDropDown, setShowDropDown] = useState(false);
-	console.log(session);
+	const dropdownRef = useRef<HTMLDivElement>(null);
+
+	const toggleDropdown = () => {
+		setShowDropDown(!showDropDown);
+	};
+
+	const closeDropdown = () => {
+		setShowDropDown(false);
+	};
+	const router = useRouter();
+
+	useEffect(() => {
+		function handleClickOutside(event: MouseEvent) {
+			if (
+				dropdownRef.current &&
+				!dropdownRef.current.contains(event.target as Node)
+			) {
+				closeDropdown();
+			}
+		}
+
+		// Bind the event listener
+		document.addEventListener("mousedown", handleClickOutside);
+
+		// Cleanup the event listener on component unmount
+		return () => {
+			document.removeEventListener("mousedown", handleClickOutside);
+		};
+	}, [dropdownRef]);
+
 	return (
 		<div className="relative bg-navbar text-white">
 			<div className={""}>
 				{session ? (
 					<div
-						onClick={() => {
-							let el = document.getElementsByClassName("dropdown")[0];
-							if (el.classList.contains("opacity-0") && showDropDown) {
-								el.classList.remove("opacity-0");
-								el.classList.remove("z-[-100]");
-								el.classList.add("opacity-1");
-							} else {
-								setShowDropDown(!showDropDown);
-							}
-						}}
-						className={`flex font-sans flex-row justify-end items-center gap-5  transition-all ease-in-out duration-700`}
+						onClick={toggleDropdown}
+						className={`flex font-sans flex-row justify-end items-center gap-5 transition-all ease-in-out duration-700`}
 					>
 						<span
-							className={`inline-flex items-center justify-center rounded-md  size-10 text-sm font-semibold leading-none 0  transition-all ease-in-out duration-700`}
+							className={`inline-flex items-center justify-center rounded-md size-10 text-sm font-semibold leading-none transition-all ease-in-out duration-700`}
 						>
 							<div
 								tabIndex={0}
@@ -60,7 +80,7 @@ export default function ProfileComponent({
 						<Link href={"/auth/login"}>
 							<div
 								className={
-									" hover:bg-black  text-white border transition-all duration-300 ease-in-out  hover:text-white border-gray-500 text-sm font-sans rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+									"hover:bg-black text-white border transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
 								}
 							>
 								Login
@@ -69,7 +89,7 @@ export default function ProfileComponent({
 						<Link href={"/auth/register"}>
 							<button
 								className={
-									" text-white border transition-all duration-300 ease-in-out border-gray-500  hover:bg-black hover:text-white font-sans rounded-md  min-w-20 h-10 p-3 flex items-center justify-center"
+									"text-white border transition-all duration-300 ease-in-out border-gray-500 hover:bg-black hover:text-white font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
 								}
 							>
 								Register
@@ -79,9 +99,10 @@ export default function ProfileComponent({
 				)}
 			</div>
 			<div
-				className={`dropdown top-10 right-0 bg-navbar transition-all ease-in-out duration-500 overflow-hidden  rounded-xl shadow-xl min-w-64 h-max   z-[1000] ${showDropDown ? "opacity-1 absolute" : "opacity-0 z-[-100] hidden"}`}
+				ref={dropdownRef}
+				className={`dropdown top-10 right-0 bg-navbar transition-all ease-in-out duration-500 overflow-hidden rounded-xl shadow-xl min-w-64 h-max z-[1000] ${showDropDown ? "opacity-1 absolute" : "opacity-0 z-[-100] hidden"}`}
 			>
-				<div className="p-3.5  font-sans flex flex-col gap-1.5">
+				<div className="p-3.5 font-sans flex flex-col gap-1.5">
 					<div className="flex flex-row justify-between items-center">
 						<p>{session?.user.username}</p>
 						<div className="font-mono text-md items-center justify-center flex-row gap-1 flex">
@@ -101,27 +122,44 @@ export default function ProfileComponent({
 				<ul className="p-2">
 					{session?.user.is_admin && (
 						<>
-							<Link
-								href={"/add-apartment"}
-								className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+							<div
+								onClick={() => {
+									closeDropdown();
+									router.push("/add-apartment");
+								}}
+								className="relative hover:cursor-pointer select-none px-2 py-2.5 text-sm outline-none rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 							>
 								Add Apartment
-							</Link>
-							<Link
-								href={"/contact-requests"}
-								className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg  data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+							</div>
+							<div
+								onClick={() => {
+									closeDropdown();
+									router.push("/contact-requests");
+								}}
+								className="relative hover:cursor-pointer select-none px-2 py-2.5 text-sm outline-none rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 							>
 								Contact Requests
-							</Link>
+							</div>
 						</>
 					)}
-
-					<Link
-						href={"/logout"}
-						className="relative  select-none px-2 py-2.5 text-sm outline-none  rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+					<div
+						onClick={() => {
+							closeDropdown();
+							router.push("/list-apartments");
+						}}
+						className="relative hover:cursor-pointer select-none px-2 py-2.5 text-sm outline-none rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
+					>
+						List Apartments
+					</div>
+					<div
+						onClick={() => {
+							closeDropdown();
+							router.push("/logout");
+						}}
+						className="relative hover:cursor-pointer select-none px-2 py-2.5 text-sm outline-none rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
 					>
 						Sign out
-					</Link>
+					</div>
 				</ul>
 			</div>
 		</div>

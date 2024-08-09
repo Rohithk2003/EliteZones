@@ -5,6 +5,7 @@ import { redirect, useSearchParams } from "next/navigation";
 import { SendContactRequest } from "@/actions/contact";
 import { useSession } from "next-auth/react";
 import LoadingButton from "@/components/LoadingButton";
+import { toast } from "react-toastify";
 
 export default function Contact() {
 	const { data: session, update } = useSession();
@@ -17,6 +18,7 @@ export default function Contact() {
 	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault();
 		const apartment_id = params.get("id");
+		const apartmentName = params.get("name");
 		if (session && apartment_id) {
 			const formdata = new FormData();
 			formdata.append("name", name);
@@ -32,7 +34,18 @@ export default function Contact() {
 					await update({
 						credits: session.user.credits - 1,
 					});
-					window.location.href = "/apartment/" + apartment_id;
+					toast("Contact request sent successfully");
+					const response = await fetch("/api/sendsms", {
+						method: "POST",
+						body: JSON.stringify({
+							phoneNumber: "+918138924593",
+							message:
+								"Customer with name " +
+								name +
+								" has sent a contact request for apartment " +
+								apartmentName,
+						}),
+					});
 				}
 
 				setLoading(false);

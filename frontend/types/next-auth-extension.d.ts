@@ -8,6 +8,7 @@ export interface CommonUser {
 	gender: string;
 	credits: number;
 	exp: number;
+	id: string;
 	is_admin: boolean;
 	is_payment_completed: boolean;
 }
