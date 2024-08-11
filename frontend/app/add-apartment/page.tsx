@@ -1,228 +1,39 @@
-"use client";
 import { addApartment } from "@/actions/addApartment";
+import AddApartmentForm from "@/components/AddApartmentForm";
+import FormButton from "@/components/AddApartmentForm";
 import LoadingButton from "@/components/LoadingButton";
+import { getServerSession } from "next-auth";
 import React from "react";
 import { toast } from "react-toastify";
+import { authOptions } from "../api/auth/[...nextauth]/auth";
+import { redirect } from "next/navigation";
+import Spinner from "@/components/Loaders";
+import { getTokenPlan } from "@/database/gettokenplan";
 
-export default function AddApartment() {
-	const [showLoading, setShowLoading] = React.useState(false);
-	const handleSubmit = async (formData: FormData) => {
-		const res: any = await addApartment(formData);
-		console.log(res);
-		let message = "";
-		if (!res.error) {
-			message = "Apartment listed successfully";
-			toast.success(message);
-			setShowLoading(false);
-			window.location.href = "/apartment/" + res.data.id;
-			let form: any = document.getElementById("add-apartment-form");
-			// form.reset();
-			return;
-		}
-		Object.keys(res.error).map((key: string, index) => {
-			if (index == 0)
-				message += `${key.replaceAll("_", " ").split(" ").join(" ")}: ${res.error[key]}\n`;
-		});
-		toast.error(message);
-		setShowLoading(false);
-	};
-	return (
-		<div className="w-full min-h-screen flex justify-center items-center">
-			<div
-				className="rounded-lg border bg-card text-card-foreground shadow-sm max-w-4xl mx-auto p-6 sm:p-8 md:p-10"
-				data-v0-t="card"
-			>
-				<div className="flex flex-col space-y-1.5 p-6">
-					<h3 className="whitespace-nowrap tracking-tight text-3xl font-bold">
-						List Your Apartment
-					</h3>
-					<p className="text-sm text-muted-foreground">
-						Enter the details below to advertise your property.
-					</p>
-				</div>
-				<div className="p-6">
-					<form
-						action={handleSubmit}
-						id="add-apartment-form"
-						className="grid grid-cols-1 md:grid-cols-2 gap-6"
-					>
-						<div className="flex flex-col gap-4">
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="name"
-								>
-									Apartment Name
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="name"
-									name="name"
-									placeholder="Luxury Loft Apartment"
-								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="square-footage"
-								>
-									Square Footage
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="square-footage"
-									name="square_feet"
-									placeholder="1,500 sq ft"
-									type="number"
-								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="image"
-								>
-									Upload Image
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="image"
-									name="images"
-									type="file"
-								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="price"
-								>
-									Price
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="price"
-									name="cost"
-									placeholder="$2,500"
-									type="number"
-								/>
-							</div>
-						</div>
-						<div className="flex flex-col gap-4">
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="location"
-								>
-									Location
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="location"
-									name="location"
-									placeholder="123 Main St"
-								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="city"
-								>
-									City
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="city"
-									name="city"
-									placeholder="San Francisco"
-								/>
-							</div>
-
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="zip"
-								>
-									No of toilets
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="toilet"
-									name="no_of_toilets"
-									placeholder="94101"
-								/>
-							</div>
-							<div className="grid gap-2">
-								<label
-									className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-									htmlFor="zip"
-								>
-									No of bedrooms
-								</label>
-								<input
-									className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-									id="toilet"
-									name="no_of_bedrooms"
-									placeholder="94101"
-								/>
-							</div>
-						</div>
-						<div className="grid gap-2 col-span-2">
-							<label
-								className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-								htmlFor="type"
-							>
-								Type
-							</label>
-							<select
-								className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-								id="type"
-								name="nearby"
-							>
-								<option
-									selected
-									value="Apartment"
-								>
-									Apartment
-								</option>
-								<option value="Residential">Residential</option>
-								<option value="Agricultural">Agricultural</option>
-								<option value="IT Parks">IT Parks</option>
-								<option value="Warehouses">Warehouses</option>
-							</select>
-						</div>
-						<div className="grid gap-2 col-span-2">
-							<label
-								className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-								htmlFor="description"
-							>
-								Description
-							</label>
-							<textarea
-								className="flex min-h-[80px] placeholder:text-[#A9A9A9] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-								id="description"
-								name="description"
-								rows={5}
-								placeholder="Describe your apartment..."
-							></textarea>
-						</div>
-						<div className="flex justify-center items-center  col-span-2 w-full">
-							<div className="relative w-32 h-10">
-								<button
-									type="submit"
-									onClick={() => {
-										setShowLoading(true);
-									}}
-									className="inline-flex items-center w-32 h-10 justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 px-4 py-2"
-								>
-									{showLoading ? "Saving.." : "List Apartment"}
-								</button>
-								{showLoading && (
-									<div className="w-32 h-full bg-black opacity-[0.5] absolute top-0 left-0 z-10"></div>
-								)}
-							</div>
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-	);
+export default async function AddApartment() {
+  const session = await getServerSession(authOptions);
+  if (!session) {
+    return (
+      <div className="flex flex-col items-center justify-center h-screen">
+        <Spinner />
+        Loading..
+      </div>
+    );
+  }
+  const user = session.user;
+  if (user.token == 0) {
+    console.log(session);
+    redirect("/token-plan");
+  } else {
+    const data: {
+      status: {
+        status: string;
+      };
+    } = await getTokenPlan(user.id, session.access);
+    console.log(data);
+    if (data.status.status == "inactive") {
+      redirect("/token-plan");
+    }
+  }
+  return <AddApartmentForm />;
 }

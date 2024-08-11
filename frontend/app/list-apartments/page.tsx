@@ -20,7 +20,7 @@ export default async function ListApartments() {
       },
     });
   } else {
-    res = await api.get("/apartment/all", {
+    res = await api.get("/apartment/admin/list/", {
       headers: {
         Authorization: `Bearer ${session?.access}`,
       },

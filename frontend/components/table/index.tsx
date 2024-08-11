@@ -58,6 +58,7 @@ export default function ListApartmentsTable({
       ),
     );
   }, 500);
+  console.log(apartmentData);
   return (
     <>
       <PopupModel

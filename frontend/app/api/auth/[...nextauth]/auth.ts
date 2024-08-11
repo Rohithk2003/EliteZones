@@ -8,119 +8,124 @@ import { signOut } from "next-auth/react";
 import { AxiosError } from "axios";
 
 async function refreshAccessToken(token: JWT): Promise<JWT | null> {
-	try {
-		const res = await fetch(`${backendUrl}/api/token/refresh/`, {
-			method: "POST",
-			body: JSON.stringify({ refresh: token.refresh }),
-			headers: { "Content-Type": "application/json" },
-		});
-		const refreshedToken: RefreshedToken = await res.json();
+  try {
+    const res = await fetch(`${backendUrl}/api/token/refresh/`, {
+      method: "POST",
+      body: JSON.stringify({ refresh: token.refresh }),
+      headers: { "Content-Type": "application/json" },
+    });
+    const refreshedToken: RefreshedToken = await res.json();
 
-		if (res.status !== 200) throw refreshedToken;
+    if (res.status !== 200) throw refreshedToken;
 
-		const { exp }: DecodedJWT = jwtDecode(refreshedToken.access);
+    const { exp }: DecodedJWT = jwtDecode(refreshedToken.access);
 
-		return {
-			...token,
-			...refreshedToken,
-			exp,
-		};
-	} catch (error) {
-		await signOut();
-		return {
-			...token,
-			error: "RefreshAccessTokenError",
-		};
-	}
+    return {
+      ...token,
+      ...refreshedToken,
+      exp,
+    };
+  } catch (error) {
+    await signOut();
+    return {
+      ...token,
+      error: "RefreshAccessTokenError",
+    };
+  }
 }
 
 export const authOptions: NextAuthOptions = {
-	pages: {
-		signIn: "/auth/login",
-		error: "/auth/error",
-	},
-	session: {
-		strategy: "jwt",
-	},
-	secret: process.env.NEXTAUTH_SECRET as string,
-	providers: [
-		CredentialsProvider({
-			id: "customsignin",
-			type: "credentials",
-			credentials: {
-				username: { label: "username", type: "username" },
-				password: { label: "Password", type: "password" },
-			},
-			async authorize(credentials) {
-				try {
-					const res = await api.post("/api/token/", credentials);
+  pages: {
+    signIn: "/auth/login",
+    error: "/auth/error",
+  },
+  session: {
+    strategy: "jwt",
+  },
+  secret: process.env.NEXTAUTH_SECRET as string,
+  providers: [
+    CredentialsProvider({
+      id: "customsignin",
+      type: "credentials",
+      credentials: {
+        username: { label: "username", type: "username" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials) {
+        try {
+          const res = await api.post("/api/token/", credentials);
 
-					if (res.status !== 200) throw res.data;
-					const token: Token = res.data;
-					const {
-						username,
-						email,
-						user_id,
-						exp,
-						credits,
-						is_admin,
-						gender,
-						is_payment_completed,
-					}: DecodedJWT = jwtDecode(token.access);
-					return {
-						...token,
-						exp,
-						user: {
-							username,
-							email,
-							user_id,
-							gender,
-							is_admin,
-							credits,
-							is_payment_completed,
-						},
-					} as User;
-				} catch (e) {
-					const error: AxiosError = e as AxiosError;
-					const temp: any = error.response?.data;
-					const data: string = temp.detail as string;
-					throw new Error(temp.detail as string, {
-						cause: temp.detail,
-					});
-				}
-			},
-		}),
-	],
-	callbacks: {
-		// async redirect({ url, baseUrl }) {
-		// 	return url.startsWith(baseUrl)
-		// 		? Promise.resolve(url)
-		// 		: Promise.resolve(baseUrl);
-		// },
-		async jwt({ token, user, trigger, account, session }) {
-			if (trigger === "update" && session) {
-				if (typeof session.credits === "number")
-					token.user.credits = session.credits;
-			}
-			if (user && account) {
-				return user as JWT;
-			}
-			if (Date.now() < token.exp * 100) {
-				return token;
-			}
-			const result = (await refreshAccessToken(token)) as JWT;
-			if (result.error) {
-				throw Error("SessionExpiredError");
-			} else {
-				return result;
-			}
-		},
-		async session({ session, token }) {
-			session.access = token.access;
-			session.user = token.user;
-			session.exp = token.exp;
-			session.refresh = token.refresh;
-			return session;
-		},
-	},
+          if (res.status !== 200) throw res.data;
+          const retrievedToken: Token = res.data;
+          const {
+            username,
+            email,
+            user_id,
+            exp,
+            token,
+            credits,
+            is_admin,
+            gender,
+          }: DecodedJWT = jwtDecode(retrievedToken.access);
+          return {
+            ...retrievedToken,
+            exp,
+            user: {
+              username,
+              email,
+              token,
+              user_id,
+              gender,
+              is_admin,
+              credits,
+            },
+          } as unknown as User;
+        } catch (e) {
+          const error: AxiosError = e as AxiosError;
+          const temp: any = error.response?.data;
+          const data: string = temp.detail as string;
+          throw new Error(temp.detail as string, {
+            cause: temp.detail,
+          });
+        }
+      },
+    }),
+  ],
+  callbacks: {
+    // async redirect({ url, baseUrl }) {
+    // 	return url.startsWith(baseUrl)
+    // 		? Promise.resolve(url)
+    // 		: Promise.resolve(baseUrl);
+    // },
+    async jwt({ token, user, trigger, account, session }) {
+      if (trigger === "update" && session) {
+        if (typeof session.credits === "number")
+          token.user.credits = session.credits;
+        if (
+          typeof session.token === "string" ||
+          typeof session.token === "number"
+        )
+          token.user.token = session.token;
+      }
+      if (user && account) {
+        return user as JWT;
+      }
+      if (Date.now() < token.exp * 100) {
+        return token;
+      }
+      const result = (await refreshAccessToken(token)) as JWT;
+      if (result.error) {
+        throw Error("SessionExpiredError");
+      } else {
+        return result;
+      }
+    },
+    async session({ session, token }) {
+      session.access = token.access;
+      session.user = token.user;
+      session.exp = token.exp;
+      session.refresh = token.refresh;
+      return session;
+    },
+  },
 };

@@ -7,14 +7,16 @@ from .models import *
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["username", "email", "password","id", "groups","credits", "is_payment_completed"]
+        fields = ["username", "email", "password", "id",
+                  "groups", "credits"]
         extra_kwargs = {"password": {"write_only": True}}
 
     def create(self, validated_data):
         user = User(
             username=validated_data['username'],
             email=validated_data["email"],
-            is_payment_completed=validated_data.get('is_payment_completed', False)
+            is_payment_completed=validated_data.get(
+                'is_payment_completed', False)
         )
         user.set_password(validated_data['password'])
         user.save()
@@ -39,5 +41,23 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["gender"] = user.gender
         token["credits"] = user.credits
         token["is_admin"] = user.is_staff
-        token["is_payment_completed"] = user.is_payment_completed
+        token["token"] = user.token
         return token
+
+
+class PaymentSerializer(serializers.ModelSerializer):
+    user = UserSerializer(read_only=True)
+
+    class Meta:
+        model = Payment
+        fields = "__all__"
+
+
+class AddApartmentPaymentSerializer(serializers.ModelSerializer):
+    payment_id = PaymentSerializer(read_only=True)
+    payment_valid = serializers.BooleanField(read_only=True)
+    user = UserSerializer(read_only=True)
+
+    class Meta:
+        model = AddApartmentPayment
+        fields = "__all__"

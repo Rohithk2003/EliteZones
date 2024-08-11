@@ -20,6 +20,8 @@ urlpatterns = [
     path("add/overview/", views.ApartmentOverviewCreateView.as_view(),
          name="apartmentfeaturesupdate"),
     path("list/", views.ListApartmentsView.as_view(), name="listapartments"),
+    path("admin/list/", views.AdminListApartmentsView.as_view(),
+         name="adminlistapartments"),
     path("delete/<int:id>/", views.ApartmentDeleteView.as_view(),
          name="apartmentdelete"),
 ]

@@ -151,6 +151,13 @@ class ApartmentCreateView(generics.CreateAPIView):
             for image in images:
                 apartment_image = ApartmentImage.objects.create(image=image)
                 apartment.images.add(apartment_image)
+            if user.token < 1:
+                raise ValidationError(
+                    {"Error": "User does not have enough tokens"})
+            else:
+                user.token -= 1
+                user.save()
+
             apartment.save()
 
 
@@ -272,3 +279,12 @@ class ApartmentDeleteView(generics.DestroyAPIView):
     permission_classes = [permissions.AllowAny]
     queryset = Apartment.objects.all()
     lookup_field = "id"
+
+
+class AdminListApartmentsView(generics.ListAPIView):
+    serializer_class = ApartmentSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = Apartment.objects.all()
+
+    def get_queryset(self):
+        return Apartment.objects.all()
