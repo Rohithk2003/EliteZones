@@ -12,163 +12,155 @@ import Sidebar from "../Sidebar";
 import { CiMail, CiPhone } from "react-icons/ci";
 
 const navOptions = [
-	{
-		name: "All",
-		link: "/apartment",
-	},
-	{
-		name: "Residential",
-		link: "/apartment?search=residential",
-	},
-	{
-		name: "Commercial",
-		link: "/apartment?search=commercial",
-	},
-	{
-		name: "IT Parks",
-		link: "/apartment?search=it park",
-	},
+  {
+    name: "All",
+    link: "/apartment",
+  },
+  {
+    name: "Residential",
+    link: "/apartment?search=residential",
+  },
+  {
+    name: "Commercial",
+    link: "/apartment?search=commercial",
+  },
+  {
+    name: "IT Parks",
+    link: "/apartment?search=it park",
+  },
 
-	{
-		name: "Warehouses",
-		link: "/apartment?search=warehouses",
-	},
-	{
-		name: "Agriculture",
-		link: "/apartment?search=agriculture",
-	},
-	{
-		name: "Add Apartment",
-		link: "/add-apartment",
-	},
+  {
+    name: "Warehouses",
+    link: "/apartment?search=warehouses",
+  },
+  {
+    name: "Agriculture",
+    link: "/apartment?search=agriculture",
+  },
+  {
+    name: "Add Apartment",
+    link: "/add-apartment",
+  },
 ];
 
 const Navbar = async () => {
-	const session = await getServerSession(authOptions);
-	return (
-		<>
-			<nav className={` bg-navbar text-white lg:block hidden shadow-md`}>
-				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
-					<div
-						className={
-							"min-w-1/2 flex  flex-row gap-10 items-center justify-start"
-						}
-					>
-						<Link href="/">
-							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
-								<Image
-									className=" w-36 object-contain"
-									src={"/Icons/logo.png"}
-									width={5000}
-									height={5000}
-									alt="logo1"
-								/>
-								{/* <Image
+  const session = await getServerSession(authOptions);
+  return (
+    <>
+      <nav className={` bg-navbar text-white lg:block hidden shadow-md`}>
+        <div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
+          <div
+            className={
+              "min-w-1/2 flex  flex-row gap-10 items-center justify-start"
+            }
+          >
+            <Link href="/">
+              <div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
+                <Image
+                  className=" w-36 object-contain"
+                  src={"/Icons/logo.png"}
+                  width={5000}
+                  height={5000}
+                  alt="logo1"
+                />
+                {/* <Image
 								className="w-40 object-scale-down h-full"
 								src={logo2}
 								alt="logo2"
 							/> */}
-							</div>
-						</Link>
-						<ul
-							className={
-								"lg:flex hidden flex-grow flex-row gap-5 items-center h-full font-source text-[14px] leading-[21px]"
-							}
-						>
-							{navOptions.map((item, index) => {
-								return (
-									<>
-										{item.name === "Add Apartment" ? (
-											<>
-												{session && !session.user.is_admin && (
-													<Link href={item.link}>
-														<div
-															key={index}
-															className={"text-center font-source"}
-														>
-															{item.name}
-														</div>
-													</Link>
-												)}
-											</>
-										) : (
-											<a
-												key={index}
-												className={"text-center font-source"}
-												href={item.link}
-											>
-												{item.name}
-											</a>
-										)}
-									</>
-								);
-							})}
-						</ul>
-					</div>
-					<div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
-						<div className="xl:flex flex-row pr-5 hidden">
-							<div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
-								<CiPhone
-									className="text-primary"
-									size={22}
-								/>
-								<a
-									href="tel:9876543210"
-									className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
-								>
-									+91 98765 43210
-								</a>
-							</div>
-							<div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
-								<CiMail
-									className="text-primary"
-									size={22}
-								/>
-								<a href="mailto:info@globalscholars.com">
-									<div className="text-[14px] text-text_secondary font-handsiliguri font-[400]">
-										info@elitezones.com
-									</div>
-								</a>
-							</div>
-						</div>
-						<ProfileComponent session={session} />
-					</div>
-					<div className={"lg:hidden flex"}>
-						<Sidebar />
-					</div>
-				</div>
-			</nav>
-			<nav className={`  text-white bg-navbar lg:hidden block shadow-md`}>
-				<div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
-					<div className={"lg:hidden flex"}>
-						<Sidebar />
-					</div>
+              </div>
+            </Link>
+            <ul
+              className={
+                "lg:flex hidden flex-grow flex-row gap-5 items-center h-full font-source text-[14px] leading-[21px]"
+              }
+            >
+              {navOptions.map((item, index) => {
+                return (
+                  <>
+                    {item.name === "Add Apartment" ? (
+                      <>
+                        <Link href={item.link}>
+                          <div
+                            key={index}
+                            className={"text-center font-source"}
+                          >
+                            {item.name}
+                          </div>
+                        </Link>
+                      </>
+                    ) : (
+                      <a
+                        key={index}
+                        className={"text-center font-source"}
+                        href={item.link}
+                      >
+                        {item.name}
+                      </a>
+                    )}
+                  </>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
+            <div className="xl:flex flex-row pr-5 hidden">
+              <div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
+                <CiPhone className="text-primary" size={22} />
+                <a
+                  href="tel:9876543210"
+                  className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
+                >
+                  +91 98765 43210
+                </a>
+              </div>
+              <div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
+                <CiMail className="text-primary" size={22} />
+                <a href="mailto:info@globalscholars.com">
+                  <div className="text-[14px] text-text_secondary font-handsiliguri font-[400]">
+                    info@elitezones.com
+                  </div>
+                </a>
+              </div>
+            </div>
+            <ProfileComponent session={session} />
+          </div>
+          <div className={"lg:hidden flex"}>
+            <Sidebar />
+          </div>
+        </div>
+      </nav>
+      <nav className={`  text-white bg-navbar lg:hidden block shadow-md`}>
+        <div className=" lg:mx-10  relative mx-2 h-20 py-5 font-source flex justify-between items-center">
+          <div className={"lg:hidden flex"}>
+            <Sidebar />
+          </div>
 
-					<div className={" flex  flex-row gap-10 items-center justify-start"}>
-						<Link href="/">
-							<div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
-								<Image
-									className=" w-32 object-contain"
-									src={"/Icons/logo.png"}
-									width={5000}
-									height={5000}
-									alt="logo1"
-								/>
-								{/* <Image
+          <div className={" flex  flex-row gap-10 items-center justify-start"}>
+            <Link href="/">
+              <div className="w-full object-fit justify-center items-center  h-20 flex flex-row">
+                <Image
+                  className=" w-32 object-contain"
+                  src={"/Icons/logo.png"}
+                  width={5000}
+                  height={5000}
+                  alt="logo1"
+                />
+                {/* <Image
 								className="w-40 object-scale-down h-full"
 								src={logo2}
 								alt="logo2"
 							/> */}
-							</div>
-						</Link>
-					</div>
-					<div className="max-w-1/2  justify-end  font-source  items-center">
-						<ProfileComponent session={session} />
-					</div>
-				</div>
-			</nav>
-		</>
-	);
+              </div>
+            </Link>
+          </div>
+          <div className="max-w-1/2  justify-end  font-source  items-center">
+            <ProfileComponent session={session} />
+          </div>
+        </div>
+      </nav>
+    </>
+  );
 };
 
 export default Navbar;

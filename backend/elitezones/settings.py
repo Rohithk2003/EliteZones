@@ -168,10 +168,10 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000", "https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones.vercel.app", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+    "http://localhost:3000", "https://global-scholars.pages.dev", "global-scholars.pages.dev", "https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones.vercel.app", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000", "https://elitezones.vercel.app", "https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+    "http://localhost:3000", "https://global-scholars.pages.dev", "global-scholars.pages.dev", "https://elitezones.vercel.app", "https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
 ]
 CORS_ALLOW_HEADERS = [
     "Authorization",
