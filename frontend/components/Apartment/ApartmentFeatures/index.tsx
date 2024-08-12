@@ -209,7 +209,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
             setShowDeleteDiv(false);
           }
         }}
-        className={`border bg-white p-5 relative flex flex-col w-full  flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
+        className={`border bg-white md:p-5 p-2 relative flex flex-col w-full  flex-wrap gap-10 justify-between font-sans items-start shadow-md ${source.className}`}
       >
         {is_admin && isEditMode && (
           <div className="absolute right-5">

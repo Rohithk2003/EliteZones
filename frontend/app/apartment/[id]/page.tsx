@@ -49,7 +49,7 @@ export default async function Apartment({
         className={" h-full flex justify-start flex-col xl:mx-20  items-center"}
       >
         <div
-          className={`grid w-full xl:w-auto justify-center xl:mx-20 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
+          className={`grid w-full xl:w-auto justify-center 2xl:mx-20 h-max lg:grid-cols-2 grid-cols-1 gap-5 `}
         >
           <ApartmentNearby
             props={data}

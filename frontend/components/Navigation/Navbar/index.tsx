@@ -38,7 +38,7 @@ const navOptions = [
     link: "/apartment?search=agriculture",
   },
   {
-    name: "Post Apartment",
+    name: "Post property",
     link: "/add-apartment",
   },
 ];
