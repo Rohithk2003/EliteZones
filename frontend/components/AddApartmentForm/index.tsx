@@ -29,9 +29,9 @@ export default function AddApartmentForm() {
     setShowLoading(false);
   };
   return (
-    <div className="w-full min-h-screen flex justify-center items-center">
+    <div className="w-full min-h-screen flex justify-center p-5 items-center">
       <div
-        className="rounded-lg border bg-card text-card-foreground shadow-sm max-w-4xl mx-auto p-6 sm:p-8 md:p-10"
+        className="rounded-lg border bg-card text-card-foreground shadow-sm md:max-w-4xl md:mx-auto w-full md:p-10"
         data-v0-t="card"
       >
         <div className="flex flex-col space-y-1.5 p-6">
@@ -46,9 +46,9 @@ export default function AddApartmentForm() {
           <form
             action={handleSubmit}
             id="add-apartment-form"
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-6"
           >
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col flex-wrap gap-4">
               <div className="grid gap-2">
                 <label
                   className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
@@ -108,7 +108,7 @@ export default function AddApartmentForm() {
                 />
               </div>
             </div>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col flex-wrap gap-4">
               <div className="grid gap-2">
                 <label
                   className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
@@ -167,56 +167,58 @@ export default function AddApartmentForm() {
                 />
               </div>
             </div>
-            <div className="grid gap-2 col-span-2">
-              <label
-                className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-                htmlFor="type"
-              >
-                Type
-              </label>
-              <select
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                id="type"
-                name="nearby"
-              >
-                <option selected value="Apartment">
-                  Apartment
-                </option>
-                <option value="Residential">Residential</option>
-                <option value="Agricultural">Agricultural</option>
-                <option value="IT Parks">IT Parks</option>
-                <option value="Warehouses">Warehouses</option>
-              </select>
-            </div>
-            <div className="grid gap-2 col-span-2">
-              <label
-                className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-                htmlFor="description"
-              >
-                Description
-              </label>
-              <textarea
-                className="flex min-h-[80px] placeholder:text-[#A9A9A9] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                id="description"
-                name="description"
-                rows={5}
-                placeholder="Describe your apartment..."
-              ></textarea>
-            </div>
-            <div className="flex justify-center items-center  col-span-2 w-full">
-              <div className="relative w-32 h-10">
-                <button
-                  type="submit"
-                  onClick={() => {
-                    setShowLoading(true);
-                  }}
-                  className="inline-flex items-center w-32 h-10 justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 px-4 py-2"
+            <div className="flex flex-col gap-4 md:col-span-2">
+              <div className="grid gap-2 col-span-2">
+                <label
+                  className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+                  htmlFor="type"
                 >
-                  {showLoading ? "Saving.." : "List Apartment"}
-                </button>
-                {showLoading && (
-                  <div className="w-32 h-full bg-black opacity-[0.5] absolute top-0 left-0 z-10"></div>
-                )}
+                  Type
+                </label>
+                <select
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  id="type"
+                  name="nearby"
+                >
+                  <option selected value="Apartment">
+                    Apartment
+                  </option>
+                  <option value="Residential">Residential</option>
+                  <option value="Agricultural">Agricultural</option>
+                  <option value="IT Parks">IT Parks</option>
+                  <option value="Warehouses">Warehouses</option>
+                </select>
+              </div>
+              <div className="grid gap-2 col-span-2">
+                <label
+                  className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+                  htmlFor="description"
+                >
+                  Description
+                </label>
+                <textarea
+                  className="flex min-h-[80px] placeholder:text-[#A9A9A9] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  id="description"
+                  name="description"
+                  rows={5}
+                  placeholder="Describe your apartment..."
+                ></textarea>
+              </div>
+              <div className="flex justify-center items-center  col-span-2 w-full">
+                <div className="relative w-32 h-10">
+                  <button
+                    type="submit"
+                    onClick={() => {
+                      setShowLoading(true);
+                    }}
+                    className="inline-flex items-center w-32 h-10 justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 px-4 py-2"
+                  >
+                    {showLoading ? "Saving.." : "List Apartment"}
+                  </button>
+                  {showLoading && (
+                    <div className="w-32 h-full bg-black opacity-[0.5] absolute top-0 left-0 z-10"></div>
+                  )}
+                </div>
               </div>
             </div>
           </form>

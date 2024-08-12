@@ -54,12 +54,12 @@ export default function TokenPlan() {
                 <div className="max-w-2xl flex justify-start px-6 items-center">
                   <ul role="list" className="space-y-5 list-disc my-7">
                     <li className="flex items-center">
-                      <span className="text-base font-normal leading-tight text-gray-500 dark:text-gray-400 ms-3">
+                      <span className="text-base font-normal leading-tight text-black ms-3">
                         Add 1 apartment
                       </span>
                     </li>
                     <li className="flex">
-                      <span className="text-base font-normal leading-tight text-gray-500 dark:text-gray-400 ms-3">
+                      <span className="text-base font-normal leading-tight text-black ms-3">
                         Validity 90 days
                       </span>
                     </li>

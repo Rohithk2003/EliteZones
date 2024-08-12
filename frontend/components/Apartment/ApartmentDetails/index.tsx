@@ -103,7 +103,7 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 						setShowDeleteDiv(false);
 					}
 				}}
-				className="w-full min-h-32 flex flex-col  justify-center items-center lg:p-5 p-0"
+				className="w-full min-h-32 flex flex-col  justify-center items-center xl:p-5 p-0"
 			>
 				{editMode && (
 					<div className="flex justify-end w-full xl:w-[80%] p-2">
@@ -118,7 +118,7 @@ const ApartmentDetails: FC<ApartmentDetailsProps> = ({
 					</div>
 				)}
 
-				<div className="bg-white relative xl:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 grid-cols-4 items-center justify-center place-items-center shadow-xl">
+				<div className="bg-white relative 2xl:w-[80%] w-full min-h-16 border font-source grid lg:grid-cols-6 md:grid-cols-4 grid-cols-2 items-center justify-center place-items-center shadow-xl">
 					{data &&
 						data.map((detail, index) => (
 							<div

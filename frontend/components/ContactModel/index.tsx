@@ -31,7 +31,7 @@ export default function ContactPopupModel({
 				}}
 				className="bg-black absolute z-[10] top-0 left-0 w-full h-screen opacity-[0.8]"
 			></div>
-			<div className="relative p-4 w-full z-[11] max-w-lg h-full md:h-auto ">
+			<div className="relative p-4 w-full z-[11] max-w-lg  ">
 				<div className="relative p-4 bg-white rounded-lg shadow  md:p-8">
 					<div className="mb-4 text-sm font-light  ">
 						<h3 className="mb-3 text-2xl font-bold text-gray-900 ">{title}</h3>

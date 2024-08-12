@@ -7,7 +7,7 @@ import {
   useRouter,
   useSearchParams,
 } from "next/navigation";
-import React from "react";
+import React, { useEffect } from "react";
 import api from "../api";
 import { AddPayments } from "@/database/addpayments";
 import { toast } from "react-toastify";
@@ -22,6 +22,16 @@ export default function Payment() {
   const [message, setMessage] = React.useState("");
   const [showModel, setShowModel] = React.useState(false);
   const [confirmAction, setConfirmAction] = React.useState(() => () => {});
+  const [totalAmount, setTotalAmount] = React.useState(0);
+  useEffect(() => {
+    if (plan === "add-basic") {
+      setTotalAmount(999);
+    } else if (plan === "basic") {
+      setTotalAmount(3000);
+    } else {
+      setTotalAmount(10000);
+    }
+  }, [plan]);
   const handlePayment = async () => {
     if (session) {
       if (plan === "add-basic") {
@@ -40,7 +50,12 @@ export default function Payment() {
           });
           if (res_second.status == 200) {
             await update({ token: 1 });
-            toast("Success");
+            setTitle("Payment Success");
+            setMessage("Payment was successful");
+            setShowModel(true);
+            setConfirmAction(() => () => {
+              window.location.href = "/add-apartment";
+            });
           } else {
             toast("Failed to allocate token please contact support");
           }
@@ -48,25 +63,58 @@ export default function Payment() {
           toast("Failed");
         }
         return;
-      }
-      const res = await update({ credits: 50 });
-      const formdata = new FormData();
-      formdata.append("credits", "50");
-      const updateCredits = await api.patch(
-        "/api/update/credits/" + session?.user.user_id + "/",
-        formdata,
-      );
-      if (res && updateCredits) {
-        setTitle("Payment Success");
-        setMessage("Payment was successful");
-        setShowModel(true);
-        setConfirmAction(() => () => {
-          window.location.href = "/";
-        });
       } else {
-        setTitle("Payment Failed");
-        setMessage("Payment was not successful");
-        setShowModel(true);
+        if (plan === "basic") {
+          const formdata = new FormData();
+          formdata.append("amount", "3000");
+          formdata.append("payment_status", "success");
+          const res = await AddPayments({
+            formdata,
+            accessToken: session.access,
+          });
+          await update({ credits: 10 });
+          formdata.append("credits", "10");
+          const updateCredits = await api.patch(
+            "/api/update/credits/" + session?.user.user_id + "/",
+            formdata,
+          );
+          if (res && updateCredits) {
+            setTitle("Payment Success");
+            setMessage("Payment was successful");
+            setShowModel(true);
+            setConfirmAction(() => () => {
+              window.location.href = "/";
+            });
+          } else {
+            setTitle("Payment Failed");
+            setMessage("Payment was not successful");
+            setShowModel(true);
+          }
+        } else {
+          const formdata = new FormData();
+          formdata.append("amount", "10000");
+          formdata.append("payment_status", "success");
+          const res = await AddPayments({
+            formdata,
+            accessToken: session.access,
+          });
+          await update({ credits: 50 });
+          formdata.append("credits", "50");
+          const updateCredits = await api.patch(
+            "/api/update/credits/" + session?.user.user_id + "/",
+            formdata,
+          );
+          if (res && updateCredits) {
+            setTitle("Payment Success");
+            setMessage("Payment was successful");
+            setShowModel(true);
+            setConfirmAction(() => () => {
+              window.location.href = "/";
+            });
+          } else {
+            toast("Failed to allocate credits please contact support");
+          }
+        }
       }
     }
   };
@@ -125,7 +173,7 @@ export default function Payment() {
                         id="card-number-input"
                         className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pe-10 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500    "
                         placeholder="xxxx-xxxx-xxxx-xxxx"
-                        pattern="^4[0-9]{12}(?:[0-9]{3})?$"
+                        pattern="^4[0-9]{12}(?:[0-9]{3})?₹ "
                       />
                     </div>
 
@@ -135,7 +183,7 @@ export default function Payment() {
                         className="mb-2 block text-sm font-medium text-gray-900 "
                       >
                         Card expiration*{" "}
-                      </label>
+                      </label>7,191.00
                       <div className="relative">
                         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
                           <svg
@@ -226,34 +274,7 @@ export default function Payment() {
                           Original price
                         </dt>
                         <dd className="text-base font-medium text-gray-900 ">
-                          $6,592.00
-                        </dd>
-                      </dl>
-
-                      <dl className="flex items-center justify-between gap-4">
-                        <dt className="text-base font-normal text-gray-500 ">
-                          Savings
-                        </dt>
-                        <dd className="text-base font-medium text-green-500">
-                          -$299.00
-                        </dd>
-                      </dl>
-
-                      <dl className="flex items-center justify-between gap-4">
-                        <dt className="text-base font-normal text-gray-500 ">
-                          Store Pickup
-                        </dt>
-                        <dd className="text-base font-medium text-gray-900 ">
-                          $99
-                        </dd>
-                      </dl>
-
-                      <dl className="flex items-center justify-between gap-4">
-                        <dt className="text-base font-normal text-gray-500 ">
-                          Tax
-                        </dt>
-                        <dd className="text-base font-medium text-gray-900 ">
-                          $799
+                          ₹ {totalAmount}
                         </dd>
                       </dl>
                     </div>
@@ -263,7 +284,7 @@ export default function Payment() {
                         Total
                       </dt>
                       <dd className="text-base font-bold text-gray-900 ">
-                        $7,191.00
+                        ₹ {totalAmount}
                       </dd>
                     </dl>
                   </div>

@@ -58,7 +58,6 @@ export default function ListApartmentsTable({
       ),
     );
   }, 500);
-  console.log(apartmentData);
   return (
     <>
       <PopupModel
@@ -124,6 +123,12 @@ export default function ListApartmentsTable({
                     <th scope="col" className="px-6 py-3">
                       Apartment square feet
                     </th>
+                    {session.user.is_admin && (
+                      <th scope="col" className="px-6 py-3">
+                        {" "}
+                        Owner
+                      </th>
+                    )}
                     <th scope="col" className="px-6 py-3">
                       Actions
                     </th>
@@ -145,6 +150,11 @@ export default function ListApartmentsTable({
                         <td className="px-6 py-4">₹ {apartment.cost}</td>
                         <td className="px-6 py-4">{apartment.city}</td>
                         <td className="px-6 py-4">{apartment.square_feet}</td>
+                        {session.user.is_admin && (
+                          <td className="px-6 py-4">
+                            {apartment.owner?.email}
+                          </td>
+                        )}
                         <td className="px-6 py-4">
                           <form
                             onSubmit={(e) => {

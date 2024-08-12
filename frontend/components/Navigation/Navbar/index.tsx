@@ -38,7 +38,7 @@ const navOptions = [
     link: "/apartment?search=agriculture",
   },
   {
-    name: "Add Apartment",
+    name: "Post property",
     link: "/add-apartment",
   },
 ];
@@ -146,11 +146,6 @@ const Navbar = async () => {
                   height={5000}
                   alt="logo1"
                 />
-                {/* <Image
-								className="w-40 object-scale-down h-full"
-								src={logo2}
-								alt="logo2"
-							/> */}
               </div>
             </Link>
           </div>
