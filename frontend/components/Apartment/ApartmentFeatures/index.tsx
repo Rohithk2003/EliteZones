@@ -310,6 +310,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                     onChange={(e) => setBedroom(parseInt(e.target.value))}
                     className="text-black text-sm border rounded px-2 py-1"
                   >
+                    <option value={""}>Select</option>
                     <option selected defaultChecked value={1}>
                       1
                     </option>
@@ -346,6 +347,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              <option value={""}>Select</option>
+
                               {Array.from({ length: 6 }, (_, i) => i + 5).map(
                                 (val, index) => (
                                   <option
@@ -367,6 +370,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              {" "}
+                              <option value={""}>Select</option>
                               <option
                                 selected
                                 defaultChecked
@@ -385,6 +390,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              {" "}
+                              <option value={""}>Select</option>
                               <option
                                 selected
                                 defaultChecked
@@ -404,6 +411,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              {" "}
+                              <option value={""}>Select</option>
                               <option selected defaultChecked value="family">
                                 family
                               </option>
@@ -420,6 +429,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              {" "}
+                              <option value={""}>Select</option>
                               <option selected defaultChecked value={1}>
                                 1
                               </option>
@@ -435,6 +446,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                               }
                               className="text-black text-sm border rounded px-2 py-1"
                             >
+                              {" "}
+                              <option value={""}>Select</option>
                               <option selected defaultChecked value="apartment">
                                 apartment
                               </option>
