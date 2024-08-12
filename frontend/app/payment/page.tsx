@@ -183,7 +183,7 @@ export default function Payment() {
                         className="mb-2 block text-sm font-medium text-gray-900 "
                       >
                         Card expiration*{" "}
-                      </label>
+                      </label>7,191.00
                       <div className="relative">
                         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
                           <svg

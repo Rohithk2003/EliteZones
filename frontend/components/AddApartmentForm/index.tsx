@@ -29,7 +29,7 @@ export default function AddApartmentForm() {
     setShowLoading(false);
   };
   return (
-    <div className="w-full min-h-screen flex justify-center items-center">
+    <div className="w-full min-h-screen flex justify-center p-5 items-center">
       <div
         className="rounded-lg border bg-card text-card-foreground shadow-sm max-w-4xl mx-auto p-6 sm:p-8 md:p-10"
         data-v0-t="card"
