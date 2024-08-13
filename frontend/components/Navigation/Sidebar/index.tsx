@@ -79,6 +79,9 @@ export default function Sidebar() {
                     className="w-full h-full object-contain"
                     src={logo1}
                     alt="logo1"
+                    onClick={() => {
+                      setShowSidebar(!showSidebar);
+                    }}
                   />
                 </div>
               </Link>
@@ -96,6 +99,9 @@ export default function Sidebar() {
                             <div
                               key={index}
                               className={"text-center font-source"}
+                              onClick={() => {
+                                setShowSidebar(!showSidebar);
+                              }}
                             >
                               {option.name}
                             </div>
@@ -106,6 +112,9 @@ export default function Sidebar() {
                           <Link
                             href={option.link}
                             className="flex items-center gap-3 px-3 py-2 rounded-lg text-black transition-colors"
+                            onClick={() => {
+                              setShowSidebar(!showSidebar);
+                            }}
                           >
                             {option.name}
                           </Link>
