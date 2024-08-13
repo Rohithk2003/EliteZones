@@ -141,7 +141,7 @@ export default function Sidebar() {
       </aside>
     </div>
   );
-	const [showSidebar, setShowSidebar] = useState(false);
+	
 	return (
 		<div className="">
 			{showSidebar ? (
