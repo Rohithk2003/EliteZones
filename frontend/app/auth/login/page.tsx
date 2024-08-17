@@ -130,15 +130,7 @@ export default function Login() {
                     required
                   />
                 </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-start"></div>
-                  <a
-                    href="#"
-                    className="text-sm font-medium text-primary-600 hover:underline"
-                  >
-                    Forgot password?
-                  </a>
-                </div>
+
                 {buttonClicked ? (
                   <LoadingButton
                     text={"Signing in..."}
@@ -150,9 +142,9 @@ export default function Login() {
                   </button>
                 )}
                 <p className="text-sm font-light text-black">
-                  Don’t have an account yet?{" "}
+                  Don&apos;t have an account yet?{" "}
                   <a
-                    href="#"
+                    href="/auth/register"
                     className="font-medium text-primary-600 hover:underline"
                   >
                     Sign up
