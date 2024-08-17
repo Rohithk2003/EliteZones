@@ -118,7 +118,7 @@ export default function ProfileComponent({
         <ul className="p-2">
           {session?.user.is_admin && (
             <>
-              <div
+              {/* <div
                 onClick={() => {
                   closeDropdown();
                   router.push("/add-apartment");
@@ -126,7 +126,7 @@ export default function ProfileComponent({
                 className="relative hover:cursor-pointer select-none px-2 py-2.5 text-sm outline-none rounded-lg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 flex items-center gap-3"
               >
                 Add Apartment
-              </div>
+              </div> */}
               <div
                 onClick={() => {
                   closeDropdown();

@@ -82,11 +82,21 @@ export const authOptions: NextAuthOptions = {
           } as unknown as User;
         } catch (e) {
           const error: AxiosError = e as AxiosError;
-          const temp: any = error.response?.data;
-          const data: string = temp.detail as string;
-          throw new Error(temp.detail as string, {
-            cause: temp.detail,
-          });
+          const temp: any =
+            error.response?.data || error.code === "ECONNREFUSED"
+              ? "Network Error"
+              : error;
+          throw new Error(
+            (temp.detail as string) || error.code === "ECONNREFUSED"
+              ? "Network Error"
+              : error.code,
+            {
+              cause:
+                temp.detail || error.code === "ECONNREFUSED"
+                  ? "Network Error"
+                  : error,
+            },
+          );
         }
       },
     }),

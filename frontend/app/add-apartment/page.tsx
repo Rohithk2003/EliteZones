@@ -21,18 +21,20 @@ export default async function AddApartment() {
     );
   }
   const user = session.user;
-  if (user.token == 0) {
-    console.log(session);
-    redirect("/token-plan");
-  } else {
-    const data: {
-      status: {
-        status: string;
-      };
-    } = await getTokenPlan(user.id, session.access);
-    console.log(data);
-    if (data.status.status == "inactive") {
+  if (!user.is_admin) {
+    if (user.token == 0) {
+      console.log(session);
       redirect("/token-plan");
+    } else {
+      const data: {
+        status: {
+          status: string;
+        };
+      } = await getTokenPlan(user.id, session.access);
+      console.log(data);
+      if (data.status.status == "inactive") {
+        redirect("/token-plan");
+      }
     }
   }
   return <AddApartmentForm />;
