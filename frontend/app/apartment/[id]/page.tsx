@@ -33,10 +33,8 @@ export default async function Apartment({
   }
 
   const permission =
-    data.owner?.id === undefined
-      ? false
-      : data.owner?.user_id === session?.user.id;
-  console.log(permission, session?.user.user_id, data.owner?.id);
+    data.owner?.id === undefined ? false : data.owner?.id === session?.user.id;
+  console.log(session);
   return (
     <div className={"min-h-screen"}>
       <ApartmentDetails

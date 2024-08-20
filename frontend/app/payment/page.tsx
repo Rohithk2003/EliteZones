@@ -12,6 +12,7 @@ import api from "../api";
 import { AddPayments } from "@/database/addpayments";
 import { toast } from "react-toastify";
 import { AddToken } from "@/database/addToken";
+import { PathParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 
 export default function Payment() {
   const router = useRouter();
@@ -75,7 +76,7 @@ export default function Payment() {
           await update({ credits: 10 });
           formdata.append("credits", "10");
           const updateCredits = await api.patch(
-            "/api/update/credits/" + session?.user.user_id + "/",
+            "/api/update/credits/" + session?.user.id + "/",
             formdata,
           );
           if (res && updateCredits) {
@@ -83,7 +84,7 @@ export default function Payment() {
             setMessage("Payment was successful");
             setShowModel(true);
             setConfirmAction(() => () => {
-              window.location.href = "/";
+              window.location.href = `${params.get("redirecturl")}`;
             });
           } else {
             setTitle("Payment Failed");
@@ -101,7 +102,7 @@ export default function Payment() {
           await update({ credits: 50 });
           formdata.append("credits", "50");
           const updateCredits = await api.patch(
-            "/api/update/credits/" + session?.user.user_id + "/",
+            "/api/update/credits/" + session?.user.id + "/",
             formdata,
           );
           if (res && updateCredits) {
@@ -109,7 +110,7 @@ export default function Payment() {
             setMessage("Payment was successful");
             setShowModel(true);
             setConfirmAction(() => () => {
-              window.location.href = "/";
+              window.location.href = `${params.get("redirecturl")}`;
             });
           } else {
             toast("Failed to allocate credits please contact support");
@@ -173,7 +174,7 @@ export default function Payment() {
                         id="card-number-input"
                         className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pe-10 text-sm text-gray-900 focus:border-primary-500 focus:ring-primary-500    "
                         placeholder="xxxx-xxxx-xxxx-xxxx"
-                        pattern="^4[0-9]{12}(?:[0-9]{3})?₹ "
+                        // pattern="^4[0-9]{12}(?:[0-9]{3})?₹ "
                       />
                     </div>
 
@@ -183,7 +184,8 @@ export default function Payment() {
                         className="mb-2 block text-sm font-medium text-gray-900 "
                       >
                         Card expiration*{" "}
-                      </label>7,191.00
+                      </label>
+                      7,191.00
                       <div className="relative">
                         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3.5">
                           <svg

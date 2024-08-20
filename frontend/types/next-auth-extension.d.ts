@@ -4,7 +4,6 @@ import type { Token } from "next-auth/jwt";
 export interface CommonUser {
   username: string;
   email: string;
-  user_id: string;
   gender: string;
   credits: number;
   token: number;

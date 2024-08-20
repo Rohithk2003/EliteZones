@@ -189,12 +189,12 @@ export default function Register() {
                 <div className="ml-3 text-sm">
                   <label htmlFor="terms" className="font-light text-gray-500">
                     I accept the
-                    <a
-                      className="font-medium text-primary-600 hover:underline"
-                      href="#"
+                    <Link
+                      href="/terms-and-conditions"
+                      className="font-medium text-primary-600 pl-2 hover:underline"
                     >
                       Terms and Conditions
-                    </a>
+                    </Link>
                   </label>
                 </div>
               </div>

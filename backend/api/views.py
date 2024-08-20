@@ -26,7 +26,8 @@ class RegisterView(CreateAPIView):
         self.perform_create(serializer)
         user = serializer.instance
         payment_not_completed_group, created = Group.objects.get_or_create(
-            name='payment not completed')
+            name="payment not completed"
+        )
         user.groups.add(payment_not_completed_group)
         headers = self.get_success_headers(serializer.data)
         return response.Response(
@@ -56,15 +57,17 @@ class TokenPlanView(generics.GenericAPIView):
     lookup_field = "id"
 
     def get(self, request, *args, **kwargs):
-        user = self.get_object()
+        user = self.request.user
         print(self.request.user)
         paymentsMade = Payment.objects.filter(user=user)
         addApartmentsValidity = AddApartmentPayment.objects.filter(
-            payment_id__in=paymentsMade).last()
+            payment_id__in=paymentsMade
+        ).last()
         current_date = timezone.now().date()
-        if (addApartmentsValidity):
+        print(paymentsMade)
+        if addApartmentsValidity:
             payment_date = addApartmentsValidity.payment_id.payment_date.date()
-            if (payment_date + timedelta(days=90) > current_date):
+            if payment_date + timedelta(days=90) > current_date:
                 return JsonResponse({"status": "active"})
         return JsonResponse({"status": "inactive"})
 
@@ -90,7 +93,7 @@ class TokenView(generics.ListCreateAPIView):
         payment = Payment.objects.get(id=payment_id)
         payment_date = payment.payment_date.date()
         current_date = timezone.now().date()
-        if (payment_date + timedelta(days=90) > current_date):
+        if payment_date + timedelta(days=90) > current_date:
             serializer.save(payment_id=payment, payment_valid=True)
             user = payment.user
             user.token = 1

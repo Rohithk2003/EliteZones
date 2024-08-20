@@ -19,7 +19,9 @@ export default withAuth(async function middleware(req) {
   if (req.nextUrl.pathname.includes("/contact-us")) {
     if (isAuthenticated) {
       if (token.user.credits === 0 && token.user.is_admin === false) {
-        return NextResponse.redirect(new URL("/plans", req.url));
+        return NextResponse.redirect(
+          new URL(`/plans?redirecturl=${req.url}`, req.url),
+        );
       }
     } else {
       return NextResponse.redirect(new URL("/auth/register", req.url));

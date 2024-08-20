@@ -151,12 +151,13 @@ class ApartmentCreateView(generics.CreateAPIView):
             for image in images:
                 apartment_image = ApartmentImage.objects.create(image=image)
                 apartment.images.add(apartment_image)
-            if user.token < 1:
-                raise ValidationError(
-                    {"Error": "User does not have enough tokens"})
-            else:
-                user.token -= 1
-                user.save()
+            if not user.is_staff:
+                if user.token < 1:
+                    raise ValidationError(
+                        {"Error": "User does not have enough tokens"})
+                else:
+                    user.token -= 1
+                    user.save()
 
             apartment.save()
 

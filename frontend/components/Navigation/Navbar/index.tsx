@@ -31,7 +31,7 @@ const navOptions = [
 
   {
     name: "Warehouses",
-    link: "/apartment?search=warehouses",
+    link: "/apartment?search=Warehouses",
   },
   {
     name: "Agriculture",

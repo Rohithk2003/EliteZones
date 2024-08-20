@@ -7,18 +7,15 @@ from .models import *
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["username", "email", "password", "id",
-                  "groups", "credits"]
+        fields = ["username", "email", "password", "id", "groups", "credits"]
         extra_kwargs = {"password": {"write_only": True}}
 
     def create(self, validated_data):
         user = User(
-            username=validated_data['username'],
+            username=validated_data["username"],
             email=validated_data["email"],
-            is_payment_completed=validated_data.get(
-                'is_payment_completed', False)
         )
-        user.set_password(validated_data['password'])
+        user.set_password(validated_data["password"])
         user.save()
         return user
 

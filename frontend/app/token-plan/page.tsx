@@ -1,5 +1,6 @@
 "use client";
 import PopupModel from "@/components/Model";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
 import React, { useEffect } from "react";
@@ -16,7 +17,10 @@ export default function TokenPlan() {
       : "You have to buy a plan to add an apartment",
   );
   const [showModel, setShowModel] = React.useState(false);
-
+  const { data } = useSession();
+  useEffect(() => {
+    console.log(data);
+  }, [data]);
   return (
     <>
       <PopupModel

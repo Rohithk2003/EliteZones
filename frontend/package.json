@@ -43,6 +43,7 @@
 		"react-spinners": "^0.14.1",
 		"react-toastify": "^10.0.5",
 		"redux-toolkit": "^1.1.2",
+		"resend": "^4.0.0",
 		"sharp": "^0.33.4",
 		"swr": "^2.2.5",
 		"tailwind-merge": "^2.3.0",

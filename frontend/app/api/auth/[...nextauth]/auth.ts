@@ -60,7 +60,7 @@ export const authOptions: NextAuthOptions = {
           const {
             username,
             email,
-            user_id,
+            id,
             exp,
             token,
             credits,
@@ -73,8 +73,8 @@ export const authOptions: NextAuthOptions = {
             user: {
               username,
               email,
+              id,
               token,
-              user_id,
               gender,
               is_admin,
               credits,
@@ -82,6 +82,12 @@ export const authOptions: NextAuthOptions = {
           } as unknown as User;
         } catch (e) {
           const error: AxiosError = e as AxiosError;
+          const te = error.response?.data as any;
+          if (te.detail) {
+            throw new Error(te.detail as string, {
+              cause: te.detail as string,
+            });
+          }
           const temp: any =
             error.response?.data || error.code === "ECONNREFUSED"
               ? "Network Error"

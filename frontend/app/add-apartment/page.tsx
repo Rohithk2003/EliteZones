@@ -22,6 +22,7 @@ export default async function AddApartment() {
   }
   const user = session.user;
   if (!user.is_admin) {
+    console.log(user);
     if (user.token == 0) {
       console.log(session);
       redirect("/token-plan");

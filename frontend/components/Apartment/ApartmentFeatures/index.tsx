@@ -505,7 +505,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
               onClick={() => {
                 alert(credits);
                 if (credits < 1) {
-                  window.location.href = "/plans";
+                  window.location.href = `/plans?redirecturl=apartment/${apartment_id}`;
                 } else {
                   setTitle("Contact Details");
                   setPhone(apartmentPhoneNumber);

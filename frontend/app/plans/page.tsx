@@ -76,7 +76,7 @@ export default function PaymentInterface() {
                 </div>
                 <div className="flex items-center p-6">
                   <a
-                    href={"/payment?plan=basic"}
+                    href={`/payment?plan=basic&redirecturl=${params.get("redirecturl")}`}
                     className="inline-flex  hover:bg-main/50 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white  hover:bg-main h-10 px-4 py-2 w-full"
                   >
                     Select
@@ -118,7 +118,7 @@ export default function PaymentInterface() {
                 </div>
                 <div className="flex items-center p-6">
                   <a
-                    href={"/payment?plan=pro"}
+                    href={`/payment?plan=pro&redirecturl=${params.get("redirecturl")}`}
                     className="bg-main hover:bg-main/50 text-white inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50   hover:bg-main  h-10 px-4 py-2 w-full"
                   >
                     Select
