@@ -78,7 +78,7 @@ export default function Contact() {
               <input
                 type="user_id"
                 name="user_id"
-                value={session?.user.user_id}
+                value={session?.user.id}
                 hidden
               />
               <input

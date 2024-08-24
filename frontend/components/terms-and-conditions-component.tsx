@@ -60,145 +60,140 @@ const prohibitedUse = [
   },
 ];
 
-const disclosure_of_info= [
+const disclosure_of_info = [
   {
-    text:"Affiliated Companies: For enhanced efficiency, relevance, innovative business matchmaking, and personalized services.",
-    subcolumns:[],
+    text: "Affiliated Companies: For enhanced efficiency, relevance, innovative business matchmaking, and personalized services.",
+    subcolumns: [],
   },
   {
-    text:"Any Government, Enforcement, Regulatory, and Judicial Authorities: If disclosure of your Personal Information is necessary to:",
-    subcolumns:[
+    text: "Any Government, Enforcement, Regulatory, and Judicial Authorities: If disclosure of your Personal Information is necessary to:",
+    subcolumns: [
       "Respond to subpoenas, court orders, or legal process, or to establish or exercise our legal rights or defend against legal claims; or",
       "B.Investigate, prevent, or take action regarding illegal activities, suspected fraud, situations involving potential threats to the physical safety of any person, violations of Platform’s Terms & Conditions or as otherwise required by law.",
-
     ],
   },
   {
-    text:"Service Providers: Including but not limited to payment, customer, and cloud computing service providers ('Third party') engaged to facilitate user service requirements.",
-    subcolumns:[],
+    text: "Service Providers: Including but not limited to payment, customer, and cloud computing service providers (&apos;Third party&apos;) engaged to facilitate user service requirements.",
+    subcolumns: [],
   },
   {
-    text:"Business Partners: For sending their business offers to users, solely owned and offered by them without site involvement. Links to their websites may be available on the site for user convenience, governed by their respective Privacy Policies.",
-    subcolumns:[],
+    text: "Business Partners: For sending their business offers to users, solely owned and offered by them without site involvement. Links to their websites may be available on the site for user convenience, governed by their respective Privacy Policies.",
+    subcolumns: [],
   },
+];
 
-]
+const disclosure_of_info2 = [
+  {
+    text: "Limited disclosure of Information to its Directors, officers, employees, agents, or representatives who have a need to know such Information in connection with the business transaction and are only permitted to use your Information for said purpose.",
+    subcolumns: [],
+  },
+  {
+    text: "They shall maintain the confidentiality and security of the Information using a reasonable degree of care.",
+    subcolumns: [],
+  },
+  {
+    text: "They shall not further disclose any Information received and must adhere to the Privacy Policy of the site.",
+    subcolumns: [],
+  },
+  {
+    text: "Whenever a user posts personal & business information online, it becomes accessible to the public, and users may receive messages/emails from site visitors.",
+    subcolumns: [],
+  },
+];
 
-const disclosure_of_info2= [
+const limitation_of_liability = [
   {
-    text:"Limited disclosure of Information to its Directors, officers, employees, agents, or representatives who have a need to know such Information in connection with the business transaction and are only permitted to use your Information for said purpose.",
-    subcolumns:[],
+    text: "RealEstateIndia.com only offers a platform to showcase the property / project listings and has no role in any transaction or communications and hence shall not be liable for any loss or damage of any sort arising out of the use and/or temporary or permanent discontinuation of its services. Notwithstanding anything to the contrary contained herein, RealEstateIndia.com, liability to you for any cause whatsoever, and regardless of the form of the action, will at all times be limited to the amount paid, if any, by you to RealEstateIndia.com, for the Service during the term of membership.",
+    subcolumns: [],
   },
   {
-    text:"They shall maintain the confidentiality and security of the Information using a reasonable degree of care.",
-    subcolumns:[],
+    text: "RealEstateIndia.com being a public site with free access assumes no liability for the quality and genuineness of responses. RealEstateIndia cannot monitor the responses received by any User in response to the information posted by them and so displayed on the site. User should conduct its own background checks on the bonafide nature of all response(s). RealEstateIndia.com will not be liable for any inaccuracy of information on this website.",
+    subcolumns: [],
   },
   {
-    text:"They shall not further disclose any Information received and must adhere to the Privacy Policy of the site.",
-    subcolumns:[],
+    text: "RealEstateIndia.com expressly disclaims any liability arising due to presence of any fraudulent information published on the site.",
+    subcolumns: [],
   },
   {
-    text:"Whenever a user posts personal & business information online, it becomes accessible to the public, and users may receive messages/emails from site visitors.",
-    subcolumns:[],
+    text: "The User is warned against disclosure of any personal / confidential / sensitive information to any previous or current employee of the company. The User would do so solely at his / her own risk and Site / Company shall not be liable for the outcome of any such transaction of information including and not limited to damages for loss of profits or savings, business interruption, loss of information or repute.",
+    subcolumns: [],
   },
+  {
+    text: "What there are certain free and paid features which may not be incorporated in the mobile application version though they are a part of the original website since the mobile apps are designed to be compact and light to ensure a smooth experience. Each User hereby represents, warrants and agrees that the same shall be acceptable as a matter of fact and no requests to incorporate any such feature in the mobile app version would be initiated by the Users.",
+    subcolumns: [],
+  },
+  {
+    text: "The User hereby agrees to take full responsibility to research well before making using of any information on the Site. RealEstateIndia.com shall not be liable for any loss or damage of any sort arising out of the use and/or temporary or permanent discontinuation of its services. Notwithstanding anything to the contrary contained herein, RealEstateIndia.com, liability to you for any cause whatsoever, and regardless of the form of the action, will at all times be limited to the amount paid, if any, by you to RealEstateIndia.com, for the Service during the term of membership.",
+    subcolumns: [],
+  },
+  {
+    text: "That there are certain free and paid features which may not be incorporated in the mobile application version though they are a part of the original website since the mobile apps are designed to be compact and light to ensure a smooth experience. Each User hereby represents, warrants and agrees that the same shall be acceptable as a matter of fact and no requests to incorporate any such feature in the mobile app version would be initiated by the Users.",
+    subcolumns: [],
+  },
+  {
+    text: "RealEstateIndia.Com may offer Complimentary leads to the Users with certain paid packages / some special schemes but the Users shall not in any circumstance hold RealEstateIndia.com liable for the same as this is subject to availability. These are requirements posted by buyers and their receipt is based on the popularity, trends etc. which are not governed by RealEstateIndia.com and hence cannot be guaranteed. RealEstateIndia.com would try to forward the leads that match the Users requirements but is not liable for the accuracy and authenticity of the information.",
+    subcolumns: [],
+  },
+];
 
-]
-
-const limitation_of_liability= [
+const disclaimer = [
   {
-    text:"RealEstateIndia.com only offers a platform to showcase the property / project listings and has no role in any transaction or communications and hence shall not be liable for any loss or damage of any sort arising out of the use and/or temporary or permanent discontinuation of its services. Notwithstanding anything to the contrary contained herein, RealEstateIndia.com, liability to you for any cause whatsoever, and regardless of the form of the action, will at all times be limited to the amount paid, if any, by you to RealEstateIndia.com, for the Service during the term of membership.",
-    subcolumns:[],
+    text: "The Company shall not be liable for any loss of information howsoever caused whether as a result of any interruption, suspension, or termination of the Service or otherwise, or for the contents, accuracy or quality of information available, received or transmitted through the Service.",
+    subcolumns: [],
   },
   {
-    text:"RealEstateIndia.com being a public site with free access assumes no liability for the quality and genuineness of responses. RealEstateIndia cannot monitor the responses received by any User in response to the information posted by them and so displayed on the site. User should conduct its own background checks on the bonafide nature of all response(s). RealEstateIndia.com will not be liable for any inaccuracy of information on this website.",
-    subcolumns:[],
+    text: "The User shall be solely responsible, and the Company shall not be liable in any manner whatsoever, for ensuring that in using the Service, all applicable laws, rules and regulations for the use of systems, service or equipment shall be at all times complied with.",
+    subcolumns: [],
   },
   {
-    text:"RealEstateIndia.com expressly disclaims any liability arising due to presence of any fraudulent information published on the site.",
-    subcolumns:[],
+    text: "The Company makes no representations and warranties of any kind, whether expressed or implied, for the Services and in relation to the accuracy or quality of any information transmitted or obtained through the Services of RealEstateIndia.com.",
+    subcolumns: [],
   },
   {
-    text:"The User is warned against disclosure of any personal / confidential / sensitive information to any previous or current employee of the company. The User would do so solely at his / her own risk and Site / Company shall not be liable for the outcome of any such transaction of information including and not limited to damages for loss of profits or savings, business interruption, loss of information or repute.",
-    subcolumns:[],
+    text: "The Company&apos;s liability under this Agreement shall not in any event exceed the total amount of fees and charges paid by the User to the Company for the period immediately preceding two (2) months prior to the incident that has resulted in the relevant claim.",
+    subcolumns: [],
   },
   {
-    text:"What there are certain free and paid features which may not be incorporated in the mobile application version though they are a part of the original website since the mobile apps are designed to be compact and light to ensure a smooth experience. Each User hereby represents, warrants and agrees that the same shall be acceptable as a matter of fact and no requests to incorporate any such feature in the mobile app version would be initiated by the Users.",
-    subcolumns:[],
+    text: "The Company shall not be liable for any loss or damages sustained by reason of any disclosure (inadvertent or otherwise) of any information concerning the User&apos;s account and particulars nor for any error, omission or inaccuracy with respect to any information so disclosed.",
+    subcolumns: [],
   },
   {
-    text:"The User hereby agrees to take full responsibility to research well before making using of any information on the Site. RealEstateIndia.com shall not be liable for any loss or damage of any sort arising out of the use and/or temporary or permanent discontinuation of its services. Notwithstanding anything to the contrary contained herein, RealEstateIndia.com, liability to you for any cause whatsoever, and regardless of the form of the action, will at all times be limited to the amount paid, if any, by you to RealEstateIndia.com, for the Service during the term of membership.",
-    subcolumns:[],
+    text: "The Company neither guarantees nor offers any warranty about the credentials, status or authenticity of the buyer/seller/real estate agent / builder etc. contacting the Users after accessing the information/data posted by the Users.",
+    subcolumns: [],
   },
   {
-    text:"That there are certain free and paid features which may not be incorporated in the mobile application version though they are a part of the original website since the mobile apps are designed to be compact and light to ensure a smooth experience. Each User hereby represents, warrants and agrees that the same shall be acceptable as a matter of fact and no requests to incorporate any such feature in the mobile app version would be initiated by the Users.",
-    subcolumns:[],
+    text: "The Company does not warrant that RealEstateIndia.com or any of the web sites linked to RealEstateIndia.com be free of any operational errors or that it will be free of any virus, worm, or other harmful component.",
+    subcolumns: [],
   },
   {
-    text:"RealEstateIndia.Com may offer Complimentary leads to the Users with certain paid packages / some special schemes but the Users shall not in any circumstance hold RealEstateIndia.com liable for the same as this is subject to availability. These are requirements posted by buyers and their receipt is based on the popularity, trends etc. which are not governed by RealEstateIndia.com and hence cannot be guaranteed. RealEstateIndia.com would try to forward the leads that match the Users requirements but is not liable for the accuracy and authenticity of the information.",
-    subcolumns:[],
-  }
-
-]
-
-const disclaimer= [
-  {
-    text:"The Company shall not be liable for any loss of information howsoever caused whether as a result of any interruption, suspension, or termination of the Service or otherwise, or for the contents, accuracy or quality of information available, received or transmitted through the Service.",
-    subcolumns:[],
+    text: "The User acknowledges that it is not the Company&apos;s policy to exercise editorial control over and to edit or amend any data or contents of any emails or posting or any information that may be inserted or made available or transmitted to a third party in or through RealEstateIndia.com. The Company may refuse, suspend, terminate, delete or amend any artwork, materials, information or content of any data or information or posting so as, in the sole opinion of the Company, to comply with the legal or moral obligations as placed on the Company and to avoid infringing a third party&apos;s rights or any other rules, standards or codes of practices that may be applicable to the posting or RealEstateIndia.com or the internet. It is the sole prerogative and responsibility of the User to check the authenticity of all or any response/ inquiry received or information displayed. RealEstateIndia.Com is a public site with free access and assumes no liability for the quality and genuineness of responses.",
+    subcolumns: [],
   },
   {
-    text:"The User shall be solely responsible, and the Company shall not be liable in any manner whatsoever, for ensuring that in using the Service, all applicable laws, rules and regulations for the use of systems, service or equipment shall be at all times complied with.",
-    subcolumns:[],
+    text: "RealEstateIndia.Com neither guarantees nor offers any warranty about the credentials of the contacted parties including prospective buyer / seller / builder / real estate agent / User and it is for the users to test, analyse and verify the same at their own end.",
+    subcolumns: [],
   },
   {
-    text:"The Company makes no representations and warranties of any kind, whether expressed or implied, for the Services and in relation to the accuracy or quality of any information transmitted or obtained through the Services of RealEstateIndia.com.",
-    subcolumns:[],
+    text: "The data fed by the User can be updated by the User alone and is solely their liability so RealEstateIndia.com is not responsible for the updated status of the information.",
+    subcolumns: [],
   },
   {
-    text:"The Company's liability under this Agreement shall not in any event exceed the total amount of fees and charges paid by the User to the Company for the period immediately preceding two (2) months prior to the incident that has resulted in the relevant claim.",
-    subcolumns:[],
+    text: "The User shall ensure that while using the Service, all prevailing and applicable laws, rules and regulations, directly or indirectly for the use of systems, service or equipment shall at all times, be strictly complied with by the User and the Company shall not be liable in any manner whatsoever for default of any nature regarding the same, by the User.",
+    subcolumns: [],
   },
   {
-    text:"The Company shall not be liable for any loss or damages sustained by reason of any disclosure (inadvertent or otherwise) of any information concerning the User's account and particulars nor for any error, omission or inaccuracy with respect to any information so disclosed.",
-    subcolumns:[],
+    text: "The Site is controlled and operated from India and the Site makes no representation that the materials are appropriate or will be available for use in other parts of the World. If you use this Site from outside India, you are entirely responsible for compliance with all applicable local laws as well as international conventions and treats.",
+    subcolumns: [],
   },
   {
-    text:"The Company neither guarantees nor offers any warranty about the credentials, status or authenticity of the buyer/seller/real estate agent / builder etc. contacting the Users after accessing the information/data posted by the Users.",
-    subcolumns:[],
+    text: "Users are strongly advised to independently verify the authenticity of any Pre-Launch offers received by them. The Site does not endorse investment in any projects which have not received official sanction and have not been launched by the Builder/Promoter; Users dealing in such projects shall be doing so entirely at their risk and responsibility.",
+    subcolumns: [],
   },
   {
-    text:"The Company does not warrant that RealEstateIndia.com or any of the web sites linked to RealEstateIndia.com be free of any operational errors or that it will be free of any virus, worm, or other harmful component.",
-    subcolumns:[],
+    text: "Users need to make necessary background checks and verification on any information provided by the Users related to the Projects / Properties before making investments. RealEstateIndia.Com assumes no liability for the quality and genuineness of the Projects / Properties displayed.",
+    subcolumns: [],
   },
-  {
-    text:"The User acknowledges that it is not the Company's policy to exercise editorial control over and to edit or amend any data or contents of any emails or posting or any information that may be inserted or made available or transmitted to a third party in or through RealEstateIndia.com. The Company may refuse, suspend, terminate, delete or amend any artwork, materials, information or content of any data or information or posting so as, in the sole opinion of the Company, to comply with the legal or moral obligations as placed on the Company and to avoid infringing a third party's rights or any other rules, standards or codes of practices that may be applicable to the posting or RealEstateIndia.com or the internet. It is the sole prerogative and responsibility of the User to check the authenticity of all or any response/ inquiry received or information displayed. RealEstateIndia.Com is a public site with free access and assumes no liability for the quality and genuineness of responses.",
-    subcolumns:[],
-  },
-  {
-    text:"RealEstateIndia.Com neither guarantees nor offers any warranty about the credentials of the contacted parties including prospective buyer / seller / builder / real estate agent / User and it is for the users to test, analyse and verify the same at their own end.",
-    subcolumns:[],
-  },
-  {
-    text:"The data fed by the User can be updated by the User alone and is solely their liability so RealEstateIndia.com is not responsible for the updated status of the information.",
-    subcolumns:[],
-  },
-  {
-    text:"The User shall ensure that while using the Service, all prevailing and applicable laws, rules and regulations, directly or indirectly for the use of systems, service or equipment shall at all times, be strictly complied with by the User and the Company shall not be liable in any manner whatsoever for default of any nature regarding the same, by the User.",
-    subcolumns:[],
-  },
-  {
-    text:"The Site is controlled and operated from India and the Site makes no representation that the materials are appropriate or will be available for use in other parts of the World. If you use this Site from outside India, you are entirely responsible for compliance with all applicable local laws as well as international conventions and treats.",
-    subcolumns:[],
-  },
-  {
-    text:"Users are strongly advised to independently verify the authenticity of any Pre-Launch offers received by them. The Site does not endorse investment in any projects which have not received official sanction and have not been launched by the Builder/Promoter; Users dealing in such projects shall be doing so entirely at their risk and responsibility.",
-    subcolumns:[],
-  },
-  {
-    text:"Users need to make necessary background checks and verification on any information provided by the Users related to the Projects / Properties before making investments. RealEstateIndia.Com assumes no liability for the quality and genuineness of the Projects / Properties displayed.",
-    subcolumns:[],
-  },
-
-]
+];
 
 export function TermsAndConditionsComponent() {
   return (
@@ -217,14 +212,14 @@ export function TermsAndConditionsComponent() {
               <h2 className="text-2xl font-bold mb-5">1. Use of the Website</h2>
               <div className="flex flex-col gap-5">
                 <p className="text-muted-foreground">
-                  The website, www.elitezonesproperties.com
-                  (&quot;Site&quot;)is an electronic web-based platform acting
-                  as a search engine or advertising agency only, for exchanging,
-                  exploring, and enhancing business online for real estate,
-                  housing, and property in India. It is owned and managed by
-                  Weblink .IN Pvt. Ltd. (&quot;Company&quot;)with its
-                  registered office at 33 & 33A, Rama Road, Industrial Area,
-                  Near Kirti Nagar Metro Station, New Delhi, 110015 (India).
+                  The website, www.elitezonesproperties.com (&quot;Site&quot;)is
+                  an electronic web-based platform acting as a search engine or
+                  advertising agency only, for exchanging, exploring, and
+                  enhancing business online for real estate, housing, and
+                  property in India. It is owned and managed by Weblink .IN Pvt.
+                  Ltd. (&quot;Company&quot;)with its registered office at 33 &
+                  33A, Rama Road, Industrial Area, Near Kirti Nagar Metro
+                  Station, New Delhi, 110015 (India).
                 </p>
                 <p className="text-muted-foreground">
                   Any and all use of this website is subject to, and constitutes
@@ -536,109 +531,137 @@ export function TermsAndConditionsComponent() {
               <h2 className="text-2xl font-bold mb-5 ">CONFIDENTIALITY</h2>
               <div className="flex flex-col gap-5">
                 <p className="text-muted-foreground text-lg">
-                As RealEstateIndia.com is an online platform so it cannot guarantee
-                confidentiality of information provided by Users who use the Site,
-                so any breach in privacy due to technical fault or any other means
-                is not the responsibility of RealEstateIndia.com.
+                  As RealEstateIndia.com is an online platform so it cannot
+                  guarantee confidentiality of information provided by Users who
+                  use the Site, so any breach in privacy due to technical fault
+                  or any other means is not the responsibility of
+                  RealEstateIndia.com.
                 </p>
                 <p className="text-muted-foreground text-lg">
-                The User is entitled access to his own data and information stored
-                in the database at RealEstateIndia.com (subject to prior confirmation
-                of identity) and may edit or amend such data and information at any time.
+                  The User is entitled access to his own data and information
+                  stored in the database at RealEstateIndia.com (subject to
+                  prior confirmation of identity) and may edit or amend such
+                  data and information at any time.
                 </p>
                 <p>
-                The Users need to be aware that when they voluntarily reveal identification 
-                oriented information (name, e-mail address) to anyone resulting in unsolicited 
-                messages from third parties then such interaction is beyond the control and 
-                liability of RealEstateIndia.com. RealEstateIndia.com is liable to share all 
-                information available with it in response to any legal proceedings including 
-                and not restricted to court orders, notices, subpoena, FIR etc.
+                  The Users need to be aware that when they voluntarily reveal
+                  identification oriented information (name, e-mail address) to
+                  anyone resulting in unsolicited messages from third parties
+                  then such interaction is beyond the control and liability of
+                  RealEstateIndia.com. RealEstateIndia.com is liable to share
+                  all information available with it in response to any legal
+                  proceedings including and not restricted to court orders,
+                  notices, subpoena, FIR etc.
                 </p>
                 <p>
-                The copyright, know how or any other related intellectual property to the Service 
-                or RealEstateIndia.com shall be the sole and exclusive property of the Company. In 
-                the event the User has contributed any content to RealEstateIndia.com in any manner 
-                whatsoever, the intellectual property of the same shall stand automatically assigned 
-                to the Company and the User shall have no right or claim over the same. In the event 
-                the User during the term of his agreement or any time thereafter, uses such intellectual 
-                property in any other website or related activity, the same can be construed to be an 
-                infringement of the intellectual property belonging to the Company and the Company shall 
-                have the right to legal recourse in this regard.
+                  The copyright, know how or any other related intellectual
+                  property to the Service or RealEstateIndia.com shall be the
+                  sole and exclusive property of the Company. In the event the
+                  User has contributed any content to RealEstateIndia.com in any
+                  manner whatsoever, the intellectual property of the same shall
+                  stand automatically assigned to the Company and the User shall
+                  have no right or claim over the same. In the event the User
+                  during the term of his agreement or any time thereafter, uses
+                  such intellectual property in any other website or related
+                  activity, the same can be construed to be an infringement of
+                  the intellectual property belonging to the Company and the
+                  Company shall have the right to legal recourse in this regard.
                 </p>
               </div>
               <div className="flex flex-col mt-5">
                 <h2 className="text-2xl font-bold mb-2 ">PRIVACY POLICY</h2>
                 <div className="flex flex-col gap-5">
                   <p>
-                  The information provided by the user of RealEstateIndia.com
-                  shall be in accordance to the respective laws. The information/data
-                  provided by the user may be used by all divisions/sister concerns/ventures
-                  of the RealEstateIndia.com to carry out the purpose of the project,
-                  whereas in no case it shall be communicated/ transformed/spread to any
-                  company/third party or whatsoever for any other commercial usage without
-                  the consent of the user.
+                    The information provided by the user of RealEstateIndia.com
+                    shall be in accordance to the respective laws. The
+                    information/data provided by the user may be used by all
+                    divisions/sister concerns/ventures of the
+                    RealEstateIndia.com to carry out the purpose of the project,
+                    whereas in no case it shall be communicated/
+                    transformed/spread to any company/third party or whatsoever
+                    for any other commercial usage without the consent of the
+                    user.
                   </p>
                   <p>
-                  Updating/modification/deletion of user's data/ information shall be done
-                  on the written request of the user himself or his representative or his
-                  authorized person only.
-                  By using this Site, the Users understand that all the information provided
-                  by you including and not limited to the company's information, property listing
-                  details are being submitted in the Site and by registering on this Site, you agree
-                  that the information posted by you is a public document that can be accessed by
-                  other Users of the Site. You agree and consent that RealEstateIndia.Com can use
-                  all the information provided by you to help you in the pursuit for find a buyer /
-                  seller by either forwarding the requirements to registered Users or by showcasing
-                  your property listing on the Site's search displays for the candidates (Visitors / Users)
-                  to see and contact.
+                    Updating/modification/deletion of user&apos;s data/
+                    information shall be done on the written request of the user
+                    himself or his representative or his authorized person only.
+                    By using this Site, the Users understand that all the
+                    information provided by you including and not limited to the
+                    company&apos;s information, property listing details are
+                    being submitted in the Site and by registering on this Site,
+                    you agree that the information posted by you is a public
+                    document that can be accessed by other Users of the Site.
+                    You agree and consent that RealEstateIndia.Com can use all
+                    the information provided by you to help you in the pursuit
+                    for find a buyer / seller by either forwarding the
+                    requirements to registered Users or by showcasing your
+                    property listing on the Site&apos;s search displays for the
+                    candidates (Visitors / Users) to see and contact.
                   </p>
                   <p>
-                  RealEstateIndia.com is committed to respecting the online privacy of its Users and 
-                  doesn't intend to sell, rent or share the Personal Information of Users to Third Party. 
-                  The Site shall not transfer any such information unless it is legally required or to 
-                  provide services to support your search for candidates. You agree to not hold RealEstateIndia.com 
-                  liable for any breach in privacy due to technical or any other means.
+                    RealEstateIndia.com is committed to respecting the online
+                    privacy of its Users and doesn&apos;t intend to sell, rent
+                    or share the Personal Information of Users to Third Party.
+                    The Site shall not transfer any such information unless it
+                    is legally required or to provide services to support your
+                    search for candidates. You agree to not hold
+                    RealEstateIndia.com liable for any breach in privacy due to
+                    technical or any other means.
                   </p>
                   <p>
-                  RealEstateIndia.com strives to provide a safe, secure User experience. The Site is 
-                  committed to protect your Privacy but cannot guarantee / promise the same and you understand 
-                  and agree that you assume all responsibility and risk for your use of the Site.
-                  Being an Intermediary, the role of the Site is limited to providing a platform for the 
-                  Users to interact and we have no control over the data usage practiced by the Users who use 
-                  the services of the Site.
+                    RealEstateIndia.com strives to provide a safe, secure User
+                    experience. The Site is committed to protect your Privacy
+                    but cannot guarantee / promise the same and you understand
+                    and agree that you assume all responsibility and risk for
+                    your use of the Site. Being an Intermediary, the role of the
+                    Site is limited to providing a platform for the Users to
+                    interact and we have no control over the data usage
+                    practiced by the Users who use the services of the Site.
                   </p>
                   <p>
-                  By using the Services of the Site you consent to collection, storage, and use of the 
-                  personal information you provide (including any changes thereto as provided by you) for 
-                  any of the Services offered by the Site and consent that RealEstateIndia.com can contact 
-                  your for offers, updates, service-related information, send newsletters, for feedback, 
-                  surveys, promotions, contests
+                    By using the Services of the Site you consent to collection,
+                    storage, and use of the personal information you provide
+                    (including any changes thereto as provided by you) for any
+                    of the Services offered by the Site and consent that
+                    RealEstateIndia.com can contact your for offers, updates,
+                    service-related information, send newsletters, for feedback,
+                    surveys, promotions, contests
                   </p>
                   <p>
-                  The pages on the Site utilize "cookies" and other tracking technologies mainly to improve 
-                  the User experience on our Site and analysis of traffic is undertaken to reveal the trends and statistics.
+                    The pages on the Site utilize &quot;cookies&quot; and other
+                    tracking technologies mainly to improve the User experience
+                    on our Site and analysis of traffic is undertaken to reveal
+                    the trends and statistics.
                   </p>
                   <p>
-                  RealEstateIndia.com advises its User to exercise complete caution while completing online 
-                  transactions and it is the sole responsibility of the User to verify and validate the 
-                  information present on the site as well as the people whom they choose to interact with. 
-                  RealEstateIndia.com shall not be responsible for any loss / damage due to negligence of the 
-                  User. You have sole authority to access and update all the information posted by you on the 
-                  
-                  Site and it is your responsibility to keep the same updated. It is strictly advised that Users 
-                  respect the Privacy of other Users as well as keep their profiles updated. Access to services of 
-                  the Site including updation / deletion of profile may be restricted / denied if it comes to the 
-                  notice of RealEstateIndia.com that this would violate anybody else's rights or if so requested by 
-                  a legal entity.
+                    RealEstateIndia.com advises its User to exercise complete
+                    caution while completing online transactions and it is the
+                    sole responsibility of the User to verify and validate the
+                    information present on the site as well as the people whom
+                    they choose to interact with. RealEstateIndia.com shall not
+                    be responsible for any loss / damage due to negligence of
+                    the User. You have sole authority to access and update all
+                    the information posted by you on the Site and it is your
+                    responsibility to keep the same updated. It is strictly
+                    advised that Users respect the Privacy of other Users as
+                    well as keep their profiles updated. Access to services of
+                    the Site including updation / deletion of profile may be
+                    restricted / denied if it comes to the notice of
+                    RealEstateIndia.com that this would violate anybody
+                    else&apos;s rights or if so requested by a legal entity.
                   </p>
                 </div>
                 <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold mb-2">DISCLOSURE OF INFORMATION</h2>
+                  <h2 className="text-2xl font-bold mb-2">
+                    DISCLOSURE OF INFORMATION
+                  </h2>
                   <div className="flex flex-col gap-5">
                     <p>
-                    We collect information from you which may be disclosed and transferred to external service 
-                    providers essential for providing services to us or directly to you. For instance, information 
-                    may be shared with:
+                      We collect information from you which may be disclosed and
+                      transferred to external service providers essential for
+                      providing services to us or directly to you. For instance,
+                      information may be shared with:
                     </p>
                     <div className="flex flex-col gap-5 p-5 text-lg">
                       <ul className="list-disc flex flex-col gap-4 text-lg px-6">
@@ -666,167 +689,200 @@ export function TermsAndConditionsComponent() {
                       </ul>
                     </div>
                     <p>
-                      Users of such websites are advised to read their privacy policies as our Privacy 
-                      Policy does not apply. Contact us at the provided email address if you wish to object 
-                      to any data processing purposes. However, kindly note that objecting or withdrawing 
-                      consent may result in discontinuation of services through our site.
-                      </p>
-                      <p>
-                      In relation to such disclosures, receiving parties have consented and confirmed:
-                      </p>
-                      <div className="flex flex-col gap-5 p-5 text-lg">
-                        <ul className="list-disc flex flex-col gap-4 text-lg px-6">
-                          {disclosure_of_info2.map((disclosure_info2, index) => (
-                            <li key={index} className="text-muted-foreground ">
-                              {disclosure_info2.text}
-                              {disclosure_info2.subcolumns.length > 0 && (
-                                <div className="p-5">
-                                  <ol className="flex flex-col gap-2 list-decimal px-5">
-                                    {disclosure_info2.subcolumns.map(
-                                      (subcolumn, index) => (
-                                        <li
-                                          key={index}
-                                          className="text-muted-foreground"
-                                        >
-                                          {subcolumn}
-                                        </li>
-                                      ),
-                                    )}
-                                  </ol>
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <p>
-                      We use strong security measures, like technical and organizational controls, 
-                      to keep your personal information safe from unauthorized access, disclosure, changes, 
-                      or deletion to the best of our efforts.
-                      </p>
-                      <p>
-                      By further using and accessing our site, you have with your free, explicit, informed, 
-                      and verifiable consent provided that you have agreed and accepted the clauses as mentioned above.
-                      </p>
+                      Users of such websites are advised to read their privacy
+                      policies as our Privacy Policy does not apply. Contact us
+                      at the provided email address if you wish to object to any
+                      data processing purposes. However, kindly note that
+                      objecting or withdrawing consent may result in
+                      discontinuation of services through our site.
+                    </p>
+                    <p>
+                      In relation to such disclosures, receiving parties have
+                      consented and confirmed:
+                    </p>
+                    <div className="flex flex-col gap-5 p-5 text-lg">
+                      <ul className="list-disc flex flex-col gap-4 text-lg px-6">
+                        {disclosure_of_info2.map((disclosure_info2, index) => (
+                          <li key={index} className="text-muted-foreground ">
+                            {disclosure_info2.text}
+                            {disclosure_info2.subcolumns.length > 0 && (
+                              <div className="p-5">
+                                <ol className="flex flex-col gap-2 list-decimal px-5">
+                                  {disclosure_info2.subcolumns.map(
+                                    (subcolumn, index) => (
+                                      <li
+                                        key={index}
+                                        className="text-muted-foreground"
+                                      >
+                                        {subcolumn}
+                                      </li>
+                                    ),
+                                  )}
+                                </ol>
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p>
+                      We use strong security measures, like technical and
+                      organizational controls, to keep your personal information
+                      safe from unauthorized access, disclosure, changes, or
+                      deletion to the best of our efforts.
+                    </p>
+                    <p>
+                      By further using and accessing our site, you have with
+                      your free, explicit, informed, and verifiable
+                      consent provided that you have agreed and accepted the
+                      clauses as mentioned above.
+                    </p>
                   </div>
                 </div>
                 <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold ">LIMITATION OF LIABILITY</h2>
+                  <h2 className="text-2xl font-bold ">
+                    LIMITATION OF LIABILITY
+                  </h2>
                   <div className="flex flex-col gap-5 p-5 text-lg">
-                        <ul className="list-disc flex flex-col gap-4 text-lg px-6">
-                          {limitation_of_liability.map((limitation, index) => (
-                            <li key={index} className="text-muted-foreground ">
-                              {limitation.text}
-                              {limitation.subcolumns.length > 0 && (
-                                <div className="p-5">
-                                  <ol className="flex flex-col gap-2 list-decimal px-5">
-                                    {limitation.subcolumns.map(
-                                      (subcolumn, index) => (
-                                        <li
-                                          key={index}
-                                          className="text-muted-foreground"
-                                        >
-                                          {subcolumn}
-                                        </li>
-                                      ),
-                                    )}
-                                  </ol>
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                    </div>      
-
+                    <ul className="list-disc flex flex-col gap-4 text-lg px-6">
+                      {limitation_of_liability.map((limitation, index) => (
+                        <li key={index} className="text-muted-foreground ">
+                          {limitation.text}
+                          {limitation.subcolumns.length > 0 && (
+                            <div className="p-5">
+                              <ol className="flex flex-col gap-2 list-decimal px-5">
+                                {limitation.subcolumns.map(
+                                  (subcolumn, index) => (
+                                    <li
+                                      key={index}
+                                      className="text-muted-foreground"
+                                    >
+                                      {subcolumn}
+                                    </li>
+                                  ),
+                                )}
+                              </ol>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
                 <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold mb-2">REFUND PROPERTY LEADS</h2>
+                  <h2 className="text-2xl font-bold mb-2">
+                    REFUND PROPERTY LEADS
+                  </h2>
                   <div className="flex flex-col gap-5">
                     <p>
-                    Request for refund of Property leads on account of non-contactable contact 
-                    details need to be brought in notice within 5 days of purchase, failing which the 
-                    request would not be entertained.
+                      Request for refund of Property leads on account of
+                      non-contactable contact details need to be brought in
+                      notice within 5 days of purchase, failing which the
+                      request would not be entertained.
                     </p>
                     <p>
-                    No refund requests owing to cancelled or fulfilled leads would be entertained as 
-                    these are beyond the scope of the Site since we have no role in monitoring the deal 
-                    finalization, transactions or preferences of the Users.
+                      No refund requests owing to cancelled or fulfilled leads
+                      would be entertained as these are beyond the scope of the
+                      Site since we have no role in monitoring the deal
+                      finalization, transactions or preferences of the Users.
                     </p>
                     <p>
-                    The refund request cannot exceed 25% of the assigned Property leads quota and the request 
-                    can be processed directly via the member folder in which the refund option would be inaccessible 
-                    once the limit is exceeded irrespective of the reason cited for refund.
+                      The refund request cannot exceed 25% of the assigned
+                      Property leads quota and the request can be processed
+                      directly via the member folder in which the refund option
+                      would be inaccessible once the limit is exceeded
+                      irrespective of the reason cited for refund.
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold ">WEBSITE DESIGNING SERVICES</h2>
+                  <h2 className="text-2xl font-bold ">
+                    WEBSITE DESIGNING SERVICES
+                  </h2>
                   <div className="flex flex-col gap-5">
                     <p>
-                    Website designing service is one of the deliverables with some of the Paid Services and the 
-                    Site reserves the sole rights on its technical maintenance. Each User hereby agrees to indemnify 
-                    and save the Site/Company, its affiliates, directors, officers and employees harmless, from any 
-                    and all losses, claims, liabilities (including legal costs on a full indemnity basis) which may 
-                    arise due to interruptions because of Third Party Services, technical errors while uploading or 
-                    after hosting of website.
+                      Website designing service is one of the deliverables with
+                      some of the Paid Services and the Site reserves the sole
+                      rights on its technical maintenance. Each User hereby
+                      agrees to indemnify and save the Site/Company, its
+                      affiliates, directors, officers and employees harmless,
+                      from any and all losses, claims, liabilities (including
+                      legal costs on a full indemnity basis) which may arise due
+                      to interruptions because of Third Party Services,
+                      technical errors while uploading or after hosting of
+                      website.
                     </p>
                     <p>
-                    As Website designing service is a free service with some of the Paid Services, hence the Site 
-                    retains the sole rights of all the technical details including FTP details. No claim(s) shall be 
-                    entertained regarding the same. Since the data of the template based website is driven through the 
-                    centralized database of the Site, hence it is non-transferable on any other server and any such 
-                    attempt would render the website non-functional.
+                      As Website designing service is a free service with some
+                      of the Paid Services, hence the Site retains the sole
+                      rights of all the technical details including FTP details.
+                      No claim(s) shall be entertained regarding the same. Since
+                      the data of the template based website is driven through
+                      the centralized database of the Site, hence it is
+                      non-transferable on any other server and any such attempt
+                      would render the website non-functional.
                     </p>
                     <p>
-                    The Users hereby agree to extend full cooperation in assimilation of the information required for site 
-                    development and approve of correspondence by phone/mail. Reminder mails would be sent if the Users do 
-                    not respond to calls/mails and/or do not provide the details/material requested and/or do not provide 
-                    necessary approvals/feedbacks on progress of website/incomplete material/ incomplete images/layout/ 
-                    hosting of website etc. The website designing service would be terminated / lead as per the company 
-                    policy if no revert is received from the User after the 2nd reminder mail. Re activation of website 
-                    designing services / request for modification would be only on paid basis.
+                      The Users hereby agree to extend full cooperation in
+                      assimilation of the information required for site
+                      development and approve of correspondence by phone/mail.
+                      Reminder mails would be sent if the Users do not respond
+                      to calls/mails and/or do not provide the details/material
+                      requested and/or do not provide necessary
+                      approvals/feedbacks on progress of website/incomplete
+                      material/ incomplete images/layout/ hosting of website
+                      etc. The website designing service would be terminated /
+                      lead as per the company policy if no revert is received
+                      from the User after the 2nd reminder mail. Re activation
+                      of website designing services / request for modification
+                      would be only on paid basis.
                     </p>
                     <p>
-                    On completion of the website development, the temporary link would be sent to the Users and modifications 
-                    would be entertained only if the same are sent within the next 5 days. On lapse of the 5 days, if no 
-                    feedback is received, it would be deemed as consent for hosting the site on the domain.
+                      On completion of the website development, the temporary
+                      link would be sent to the Users and modifications would be
+                      entertained only if the same are sent within the next 5
+                      days. On lapse of the 5 days, if no feedback is received,
+                      it would be deemed as consent for hosting the site on the
+                      domain.
                     </p>
-                    <p>All changes, after website hosting would be undertaken on paid basis.</p>
                     <p>
-                    Any exception / flexibility in the above circumstances would be at the sole discretion 
-                    of the Site and would require a written request from the User.
+                      All changes, after website hosting would be undertaken on
+                      paid basis.
+                    </p>
+                    <p>
+                      Any exception / flexibility in the above circumstances
+                      would be at the sole discretion of the Site and would
+                      require a written request from the User.
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-col mt-5">
                   <h2 className="text-2xl font-bold ">DISCLAIMER</h2>
                   <div className="flex flex-col gap-5 p-5 text-lg">
-                        <ul className="list-disc flex flex-col gap-4 text-lg px-6">
-                          {disclaimer.map((dis, index) => (
-                            <li key={index} className="text-muted-foreground ">
-                              {dis.text}
-                              {dis.subcolumns.length > 0 && (
-                                <div className="p-5">
-                                  <ol className="flex flex-col gap-2 list-decimal px-5">
-                                    {dis.subcolumns.map(
-                                      (subcolumn, index) => (
-                                        <li
-                                          key={index}
-                                          className="text-muted-foreground"
-                                        >
-                                          {subcolumn}
-                                        </li>
-                                      ),
-                                    )}
-                                  </ol>
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                    </div>
+                    <ul className="list-disc flex flex-col gap-4 text-lg px-6">
+                      {disclaimer.map((dis, index) => (
+                        <li key={index} className="text-muted-foreground ">
+                          {dis.text}
+                          {dis.subcolumns.length > 0 && (
+                            <div className="p-5">
+                              <ol className="flex flex-col gap-2 list-decimal px-5">
+                                {dis.subcolumns.map((subcolumn, index) => (
+                                  <li
+                                    key={index}
+                                    className="text-muted-foreground"
+                                  >
+                                    {subcolumn}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-            </div>
+              </div>
             </div>
           </div>
         </div>

@@ -25,13 +25,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY", "django-insecure-e$23ght74@j_hc1anrk%70hk0u$krn5q5rvxk@n23cw_)z2p9m")
+    "DJANGO_SECRET_KEY",
+    "django-insecure-e$23ght74@j_hc1anrk%70hk0u$krn5q5rvxk@n23cw_)z2p9m",
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["http://localhost:3000", "*", "reiddd.pythonanywhere.com", "https://elitezones.vercel.app",
-                 "elitezones.vercel.app", "elitezones-rohithk2003-rohithk2003s-projects.vercel.app"]
+ALLOWED_HOSTS = [
+    "https://www.elitezones.in",
+    "www.elitezones.in",
+    "reiddd.pythonanywhere.com",
+    "elitezones-a150c34b2e3c.herokuapp.com",
+    "https://elitezones.vercel.app",
+    "elitezones.vercel.app",
+    "elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
+]
 
 # Application definition
 
@@ -97,18 +106,18 @@ WSGI_APPLICATION = "elitezones.wsgi.application"
 # Add these at the top of your settings.py
 
 
-if (os.getenv("POSTGRES") == "TRUE"):
+if os.getenv("POSTGRES") == "TRUE":
 
     DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': getenv('PGDATABASE'),
-            'USER': getenv('PGUSER'),
-            'PASSWORD': getenv('PGPASSWORD'),
-            'HOST': getenv('PGHOST'),
-            'PORT': getenv('PGPORT', 5432),
-            'OPTIONS': {
-                'sslmode': 'require',
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": getenv("PGDATABASE"),
+            "USER": getenv("PGUSER"),
+            "PASSWORD": getenv("PGPASSWORD"),
+            "HOST": getenv("PGHOST"),
+            "PORT": getenv("PGPORT", 5432),
+            "OPTIONS": {
+                "sslmode": "require",
             },
         }
     }
@@ -168,10 +177,20 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000", "https://global-scholars.pages.dev", "https://www.elitezonesproperties.com","https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones.vercel.app", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+    "http://localhost:3000",
+    "https://global-scholars.pages.dev",
+    "https://www.elitezones.in",
+    "https://elitezones-a150c34b2e3c.herokuapp.com",
+    "https://elitezones.vercel.app",
+    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
 ]
 CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000", "https://global-scholars.pages.dev", "https://www.elitezonesproperties.com", "https://elitezones.vercel.app", "https://elitezones-a150c34b2e3c.herokuapp.com", "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app"
+    "http://localhost:3000",
+    "https://global-scholars.pages.dev",
+    "https://www.elitezones.in",
+    "https://elitezones.vercel.app",
+    "https://elitezones-a150c34b2e3c.herokuapp.com",
+    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
 ]
 CORS_ALLOW_HEADERS = [
     "Authorization",
@@ -191,15 +210,15 @@ CSRF_COOKIE_SECURE = True
 AUTH_USER_MODEL = "api.User"
 
 REST_FRAMEWORK = {
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',
-        'rest_framework.permissions.IsAdminUser',
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "rest_framework.permissions.IsAdminUser",
     ],
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
 }
 STATIC_URL = "/staticfiles/"
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
