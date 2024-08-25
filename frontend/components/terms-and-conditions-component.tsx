@@ -101,6 +101,61 @@ const disclosure_of_info2 = [
   },
 ];
 
+const use_of_data = [
+  {
+    text: "Use any data and information supplied by the User in connection with this Agreement for the Company's own purpose, to the company supplying such data and information to any other associated companies or selected third parties including search engines.",
+    subcolumns: [],
+  },
+  {
+    text: "Use any data furnished by the User in order to float offers or send mails regarding specific services and such mails may not been proclaimed or deemed to be unsolicited communique.",
+    subcolumns: [],
+  },
+  {
+    text: "Allow all data and information supplied by the User in using the Service to remain at RealEstateIndia.com for the use of the Company in accordance with service agreement with the User, notwithstanding the termination or suspension of the Service to the User herein. Unless the User informs the Company to delete all such data and information following the termination or suspension of the Service to the User, such data and information remain in the Company's property, records and databases.",
+    subcolumns: [],
+  },
+];
+
+const suspension = [
+  {
+    text: "If there is any breach of the provisions of this Agreement by the User(s).",
+    subcolumns: [],
+  },
+  {
+    text: "If the information provided by the User(s) is untrue, inaccurate or is not current or complete, or if the User(s) unlawfully uses another person's or business entity's name or impersonates another person or business identity in any manner.",
+    subcolumns: [],
+  },
+  {
+    text: "If the User's actions may cause financial loss or legal liability to other User(s), or RealestateIndia.com or its affiliates.",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) is engaged in misuse or fraudulent use of the Services or involved in illegal / prohibited / inappropriate communications / activities / transactions",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) posts any material that is unrelated to the services extended by the Site or uses the Site for spamming",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) is involved in unauthorized access, use, modification, or control of the Site database, network or related services.",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) accesses another User(s) account by obtaining another registered User(s) Username and/or Password.",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) infringes the intellectual property rights of any other person or business entity.",
+    subcolumns: [],
+  },
+  {
+    text: "If the User(s) activity that may not be in accordance with the ethics and honest business practices.",
+    subcolumns: [],
+  },
+
+];
+
 const limitation_of_liability = [
   {
     text: "RealEstateIndia.com only offers a platform to showcase the property / project listings and has no role in any transaction or communications and hence shall not be liable for any loss or damage of any sort arising out of the use and/or temporary or permanent discontinuation of its services. Notwithstanding anything to the contrary contained herein, RealEstateIndia.com, liability to you for any cause whatsoever, and regardless of the form of the action, will at all times be limited to the amount paid, if any, by you to RealEstateIndia.com, for the Service during the term of membership.",
@@ -208,8 +263,8 @@ export function TermsAndConditionsComponent() {
             to be bound by these terms and conditions and our privacy policy.
           </p>
           <div className="space-y-4 text-lg">
-            <div>
-              <h2 className="text-2xl font-bold mb-5">1. Use of the Website</h2>
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1">Use of the Website</h2>
               <div className="flex flex-col gap-5">
                 <p className="text-muted-foreground">
                   The website, www.elitezonesproperties.com (&quot;Site&quot;)is
@@ -237,8 +292,8 @@ export function TermsAndConditionsComponent() {
                 </p>
               </div>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-5 ">2. Definition Clause</h2>
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">Definition Clause</h2>
               <div className="flex flex-col gap-5 ">
                 <p className="text-muted-foreground text-lg">
                   <span className="font-bold">User:</span>
@@ -404,9 +459,9 @@ export function TermsAndConditionsComponent() {
                 </p>
               </div>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-5 ">
-                3. User&apos;s Obligations
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">
+                User&apos;s Obligations
               </h2>
               <div className="flex flex-col gap-5 p-5 text-lg">
                 <ul className="list-disc flex flex-col gap-5 text-xl">
@@ -418,9 +473,9 @@ export function TermsAndConditionsComponent() {
                 </ul>
               </div>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-5 ">
-                4. PROPRIETARY RIGHTS IN CONTENT ON REALESTATEINDIA.COM
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">
+                PROPRIETARY RIGHTS IN CONTENT ON REALESTATEINDIA.COM
               </h2>
               <p className="text-muted-foreground text-lg">
                 RealEstateIndia.com owns and retains other proprietary rights in
@@ -433,9 +488,9 @@ export function TermsAndConditionsComponent() {
                 permission.
               </p>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-5 ">
-                5. INTELLECTUAL PROPERTY RIGHTS
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">
+                INTELLECTUAL PROPERTY RIGHTS
               </h2>
               <p className="text-muted-foreground text-lg">
                 All logos, brands, trademarks, registered marks
@@ -455,8 +510,8 @@ export function TermsAndConditionsComponent() {
                 prevailing laws of India.
               </p>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-5 ">PROHIBITED USE</h2>
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">PROHIBITED USE</h2>
               <div className="flex flex-col gap-5 p-5 text-lg px-6">
                 <ul className="list-disc flex flex-col gap-4 text-lg">
                   {prohibitedUse.map((prohibiteduser, index) => (
@@ -500,8 +555,8 @@ export function TermsAndConditionsComponent() {
               recover the loss suffered by the Company and the harm caused to
               the goodwill of the Company, due to such violation by the User.
             </p>
-            <div className="flex flex-col">
-              <h2 className="text-2xl font-bold mb-5 ">COPYRIGHT POLICY</h2>
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">COPYRIGHT POLICY</h2>
               <p>
                 You may not post, distribute, or reproduce in any way any
                 copyrighted material, trademarks, or other proprietary
@@ -527,8 +582,8 @@ export function TermsAndConditionsComponent() {
                 Contact Us section on the site.
               </p>
             </div>
-            <div className="flex flex-col ">
-              <h2 className="text-2xl font-bold mb-5 ">CONFIDENTIALITY</h2>
+            <div className="flex flex-col mt-9">
+              <h2 className="text-2xl font-bold mb-1 ">CONFIDENTIALITY</h2>
               <div className="flex flex-col gap-5">
                 <p className="text-muted-foreground text-lg">
                   As RealEstateIndia.com is an online platform so it cannot
@@ -568,8 +623,8 @@ export function TermsAndConditionsComponent() {
                   Company shall have the right to legal recourse in this regard.
                 </p>
               </div>
-              <div className="flex flex-col mt-5">
-                <h2 className="text-2xl font-bold mb-2 ">PRIVACY POLICY</h2>
+              <div className="flex flex-col mt-9">
+                <h2 className="text-2xl font-bold mb-1 ">PRIVACY POLICY</h2>
                 <div className="flex flex-col gap-5">
                   <p>
                     The information provided by the user of RealEstateIndia.com
@@ -652,8 +707,8 @@ export function TermsAndConditionsComponent() {
                     else&apos;s rights or if so requested by a legal entity.
                   </p>
                 </div>
-                <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold mb-2">
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1">
                     DISCLOSURE OF INFORMATION
                   </h2>
                   <div className="flex flex-col gap-5">
@@ -739,8 +794,8 @@ export function TermsAndConditionsComponent() {
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold ">
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1">
                     LIMITATION OF LIABILITY
                   </h2>
                   <div className="flex flex-col gap-5 p-5 text-lg">
@@ -769,8 +824,8 @@ export function TermsAndConditionsComponent() {
                     </ul>
                   </div>
                 </div>
-                <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold mb-2">
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1">
                     REFUND PROPERTY LEADS
                   </h2>
                   <div className="flex flex-col gap-5">
@@ -795,8 +850,8 @@ export function TermsAndConditionsComponent() {
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-col mt-5">
-                  <h2 className="text-2xl font-bold ">
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1">
                     WEBSITE DESIGNING SERVICES
                   </h2>
                   <div className="flex flex-col gap-5">
@@ -856,7 +911,7 @@ export function TermsAndConditionsComponent() {
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-col mt-5">
+                <div className="flex flex-col mt-9">
                   <h2 className="text-2xl font-bold ">DISCLAIMER</h2>
                   <div className="flex flex-col gap-5 p-5 text-lg">
                     <ul className="list-disc flex flex-col gap-4 text-lg px-6">
@@ -880,6 +935,255 @@ export function TermsAndConditionsComponent() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                </div>
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1">
+                     USE OF DATA
+                  </h2>
+                  <p className="text-muted-foreground text-lg">
+                  The User hereby agrees and irrevocably authorizes the Company to:
+                  </p>
+                  <div className="flex flex-col gap-5 p-5 text-lg">
+                    <ul className="list-disc flex flex-col gap-4 text-lg px-6">
+                      {use_of_data.map((dis, index) => (
+                        <li key={index} className="text-muted-foreground ">
+                          {dis.text}
+                          {dis.subcolumns.length > 0 && (
+                            <div className="p-5">
+                              <ol className="flex flex-col gap-2 list-decimal px-5">
+                                {dis.subcolumns.map((subcolumn, index) => (
+                                  <li
+                                    key={index}
+                                    className="text-muted-foreground"
+                                  >
+                                    {subcolumn}
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  GRIEVANCE REDRESSAL
+                  </h2>
+                  <p className="text-muted-foreground text-lg">
+                  For any Grievance and/or escalation of complaint you may contact our designated <br/> Grievance Officer : Mrs. Shilpa Anand at email : grievance.officer@weblink.in.<br/>
+                  <b>Please note :</b> All complaints to the Grievance Officer shall be made in writing with providing a detailed complaint including all the details and documents as or if you wanted to provide.
+                  </p>
+                </div>
+                <div  className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  RERA DISCLAIMER
+                  </h2>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-muted-foreground text-lg">
+                    The Users who are sellers such as Project Developers / Builders / Real Estate Agents shall
+                    obtain necessary registration under the said Act and ensure all necessary compliance with the rules,
+                    regulations and guidelines of RERA Act 2016. It is mandatory that these Users disclose all the requisite
+                    information and relevant details as prescribed in the RERA Act 2016. RealEstateIndia.Com neither guarantees
+                    nor offers any warranty about the information including RERA credentials posted by the Project Developers /
+                    Builders / Real Estate Agents as well as their compliance.
+                    </p>
+                    <p>
+                    The Site recommends that the Users refer the respective RERA websites, as may be applicable, of the
+                    respective State where the Project / Property is registered for complete procedures as well as accurate
+                    information related Project / Property posted on the Site by Project Developers / Builders / Real Estate
+                    Agents and advises the Users to take all efforts to make necessary verifications before proceeding for
+                    finalization / transactions.
+                    In no event the Site will be liable for any damages including, without limitation, indirect or
+                    consequential damages, any claims arising due to inaccurate / discrepant information posted on the Site.
+                    </p>
+                    <p>
+                    The Company makes no representations and warranties of any kind, whether expressed or implied, for the 
+                    Services and in relation to the accuracy or quality of any information transmitted or obtained at RealEstateIndia.com.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  INDEMNITY
+                  </h2>
+                  <p className="text-muted-foreground text-lg">
+                  You agree to indemnify and hold RealEstateIndia.com, its subsidiaries, affiliates, officers, agents, and other 
+                  partners and employees, harmless from any loss, liability, claim, or demand, including reasonable attorney's fees, 
+                  made by any third party due to or arising out of your use of the Service in violation of this Agreement and/or 
+                  arising from a breach of these Terms of Use and/or any breach of your representations and warranties set forth above.
+                  </p>
+                </div>
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  VARIATION
+                  </h2>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-muted-foreground text-lg">
+                    The Company reserves the right to amend the terms and conditions contained herein and in the Services Guide at
+                    any time upon notice (in such form as may be determined by the Company) to the User.
+                    </p>
+                    <p>
+                    The Terms and Conditions of this agreement will be updated from time to time and posted at RealEstateIndia.com.
+                    The User should visit the site periodically to review the Terms and Conditions. For the avoidance of doubt, the
+                    User's continued use of the Service constitutes an affirmation and acknowledgement of the amended terms and conditions.
+                    </p>
+                  </div>
+                </div>
+                <div  className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  PAYMENT AND REFUND POLICY
+                  </h2>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-muted-foreground text-lg">
+                    <b>Payment for memberships:</b><br/>
+                    All payments for services at RealEstateIndia.Com have to be made in favour of "Weblink .IN Pvt. Ltd." only.
+                    All payments need to be made on 100% advance basis to continue to use uninterrupted Paid Services.
+                    </p>
+                    <p>
+                    We have not authorized any individual or organization to collect payments in any other name
+                    (i.e. any other individual or organization name) or via personal Western Union or personal Paypal Accounts
+                    for any services rendered by RealEstateIndia.Com. You are informed that under no circumstances will
+                    RealEstateIndia.Com be liable for any damage caused due to your transactions / payments made to / in favour
+                    of such fraudulent individuals or organizations. To protect your interests, please contact us immediately if
+                    any such fraudulent individual or organization tries to mislead you.
+                    </p>
+                    <p>
+                    The User, who is liable to pay Subscription Fees, shall pay it on demand even if the User disputes the same 
+                    for any reason. In the event that the Company deciding the dispute to be in the User's favor, the Company 
+                    shall refund to the User any excess amount paid by the Member free of interest. In the event of late payment 
+                    by the User of any sums due under this Agreement, the Membership and the services would stand terminated.
+                    </p>
+                    <p>
+                    <b>Refund / Money Back Policy:</b><br/>
+                    Once subscribed, the payment made by the User for Paid service is not refundable and no claim for 
+                    refund would be entertained. RealEstateIndia.Com neither offers any guarantees for the accuracy, 
+                    timeliness, authenticity nor advocates any of the content posted by the other Users. All the services are on 
+                    a best effort basis.
+                    </p>
+                    <p>
+                    <b>Refund on the basis of fraudulent transactions:</b><br/>
+                    The User is solely responsible for maintaining confidentiality, as well as all the activities and 
+                    transmission performed through his My Folder. He/she shall be solely responsible for carrying out any 
+                    online or off-line transaction involving credit cards / debit cards or such other forms of instruments or 
+                    documents for making such transactions. RealEstateIndia.Com assumes no responsibility or liability for their 
+                    improper use of information relating to such usage of credit cards / debit cards used by the subscriber online 
+                    / off-line.
+                    </p>
+                    <p>
+                    <b>Refund on the basis of change in preference / delay in process:</b><br/>
+                    As we at RealEstateIndia.Com keep up high interactions with our clients and carry out the entire process with their approval thus there is no provision for any kind of full or partial refund.
+                    <br/>
+                    Once an order is placed it cannot be cancelled as it is sent for processing immediately. Your personal preferences changed in the course of time, cannot serve a reason for refund or charge back.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  SUSPENSION / TERMINATION OF SERVICES
+                  </h2>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-muted-foreground text-lg">
+                    RealestateIndia.com reserves the right to partially suspend the User's access to certain features, panels,
+                    access points or fully terminate a User's Account at any time without assigning any reason or notice to the
+                    User (Free and Paid Members) in order to protect the interests of other Users of RealestateIndia.com and / or
+                    the interests of RealestateIndia.com.
+                    </p>
+                    <p>
+                    Termination or suspension either fully or partially as deemed fit by RealestateIndia.com may be on reasonable grounds to suspect / on receipt of complaint / a belief / an investigation / a
+                    notification from law-making bodies or governing authorities and can be done for the following reasons:
+                    </p>
+                    <div className="flex flex-col gap-1 p-5 text-lg">
+                      <ul className="list-disc flex flex-col gap-4 text-lg px-6">
+                        {suspension.map((dis, index) => (
+                          <li key={index} className="text-muted-foreground ">
+                            {dis.text}
+                            {dis.subcolumns.length > 0 && (
+                              <div className="p-5">
+                                <ol className="flex flex-col gap-2 list-decimal px-5">
+                                  {dis.subcolumns.map((subcolumn, index) => (
+                                    <li
+                                    key={index}
+                                    className="text-muted-foreground"
+                                    >
+                                      {subcolumn}
+                                    </li>
+                                  ))}
+                                </ol>
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <p>
+                    With such termination, the User(s) would lose the authority to use the Free and Paid Services 
+                    of the Site and would not be entitled to register again with new User information unless permitted by 
+                    RealestateIndia.com in writing. No membership charges / subscription fee paid by the User(s) will be 
+                    refunded in case of termination. The User(s) acknowledge and agree that any direct or indirect damage 
+                    caused due to such termination are not a liability of RealestateIndia.com.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-col mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  USER DISPUTES
+                  </h2>
+                  <div className="flex flex-col gap-5">
+                    <p className="text-muted-foreground text-lg">
+                    The Users are solely responsible for your interactions at RealEstateIndia.com and RealEstateIndia.com
+                    reserves the right, but has no obligation, to monitor disputes between Members.
+                    </p>
+                    <p>
+                    RealEstateIndia.com will not be party to any legal proceedings between User and any other registered or
+                    free User for any transactions through the Site. RealEstateIndia.com will always abide by governing / legal
+                    authorities order and cooperate fully through the process, but the costs of the same shall be recovered from
+                    the party that has implicated RealEstateIndia.com in such case.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  MATTER OF DISPUTES AND JURISDICTIONAL ASPECTS
+                  </h2>
+                  <p className="text-muted-foreground text-lg">
+                  For any kind of legal dispute related to RealEstateIndia.com would be dealt in only territory of Delhi. 
+                  All the legal issues are subjected only to pertinent contemporary's laws in force at New Delhi to the 
+                  jurisdiction of courts located in New Delhi only.
+                  </p>
+                </div>
+                <div className="mt-9">
+                  <h2 className="text-2xl font-bold mb-1 ">
+                  GOVERNING LAW AND JURISDICTION
+                  </h2>
+                  <p className="text-muted-foreground text-lg">
+                  This Agreement and any dispute or matter arising from incidental use RealEstateIndia.com is 
+                  governed by the laws of India and the User and the Company hereby submit to the exclusive jurisdiction 
+                  of the courts at Delhi, India. This Agreement, accepted upon use of the Site and further affirmed by 
+                  becoming a User of the RealEstateIndia.com, contains the entire agreement between you and RealEstateIndia.com 
+                  regarding the use of the Site and/or the Service. If any provision of this Agreement is held invalid, the 
+                  remainder of this Agreement shall continue in full force and effect.<br/>
+                  </p>
+                  <p className="text-sm ">
+                  Note: Being an Intermediary, the role of RealEstateIndia.Com is limited to provide an online platform that 
+                  is acting in the capacity of a search engine or advertising agency only, for the Users to showcase their 
+                  property related information and interact for sale and buying purposes. The Users displaying their properties 
+                  / projects for sale are solely responsible for the posted contents including the RERA compliance. The Users would 
+                  be responsible for all necessary verifications prior to any transaction(s). We do not guarantee, control, be 
+                  party in manner to any of the Users and shall neither be responsible nor liable for any disputes / damages / 
+                  disagreements arising from any transactions
+                  </p>
+                  <div className="text-sm flex flex-rox gap-1 text-blue-500 underline mt-1">
+                    <a href="https://www.realestateindia.com/">Home</a><p>|</p>
+                    <a href="https://www.realestateindia.com/aboutus.htm">About us</a><p>|</p>
+                    <a href="https://www.realestateindia.com/contactus.htm">Contact us</a><p>|</p>
+                    <a href="https://www.realestateindia.com/feedback.htm">Feedback</a><p>|</p>
+                    <a href="https://www.realestateindia.com/complaint.htm">Complaints</a><p>|</p>
+                    <a href="https://www.realestateindia.com/terms-conditions.htm">Terms and conditions</a><p>|</p>
+                    <a href="https://www.realestateindia.com/testimonials.htm">Testimonials</a><p>|</p>
+                    <a href="https://www.realestateindia.com/sitemap.htm">Sitemap</a>
                   </div>
                 </div>
               </div>
