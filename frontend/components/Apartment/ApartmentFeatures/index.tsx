@@ -46,7 +46,7 @@ const featuresData: apartmentFeaturesType = {
   property_type: "apartment",
   balcony: 1,
   id: 0,
-  no_of_bedrooms: 1,
+  // no_of_bedrooms: 1,
   posted_on: null,
 };
 

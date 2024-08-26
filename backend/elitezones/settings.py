@@ -40,6 +40,7 @@ ALLOWED_HOSTS = [
     "https://elitezones.vercel.app",
     "elitezones.vercel.app",
     "elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
+    # "127.0.0.1",
 ]
 
 # Application definition
