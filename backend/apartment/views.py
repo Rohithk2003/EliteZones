@@ -29,7 +29,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
-        page = request.query_params.get('page', 1)
+        page = request.query_params.get("page", 1)
         paginator = Paginator(queryset, 15)
         try:
             apartments = paginator.page(page)
@@ -43,17 +43,18 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
 
     def get_queryset(self):
         queryset = Apartment.objects.all().order_by("-date_posted")
-        search = self.request.query_params.get('search', None)
-        bed = self.request.query_params.get('bed', None)
-        city = self.request.query_params.get('city', None)
-        cost_min = self.request.query_params.get('cost_min', None)
-        cost_max = self.request.query_params.get('cost_max', None)
-        property_type = self.request.query_params.get('property_type', None)
+        search = self.request.query_params.get("search", None)
+        bed = self.request.query_params.get("bed", None)
+        city = self.request.query_params.get("city", None)
+        cost_min = self.request.query_params.get("cost_min", None)
+        cost_max = self.request.query_params.get("cost_max", None)
+        property_type = self.request.query_params.get("property_type", None)
+        price_range = self.request.query_params.get("price_range", None)
         if search:
             queryset = queryset.filter(
-                Q(name__contains=search) |
-                Q(location__contains=search) |
-                Q(nearby__area__contains=search)
+                Q(name__contains=search)
+                | Q(location__contains=search)
+                | Q(nearby__area__contains=search)
             ).distinct()
         try:
             if cost_max:
@@ -72,19 +73,28 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
             queryset = queryset.filter(city=city)
         if property_type:
             get_all_apartments = ApartmentFeatures.objects.filter(
-                property_type=property_type.lower()).values_list("apartment_id", flat=True)
+                property_type=property_type.lower()
+            ).values_list("apartment_id", flat=True)
             queryset = queryset.filter(id__in=get_all_apartments)
-
+        if price_range:
+            val = price_range.lower()
+            if val == "high to low":
+                print("dddddddddddddddddddd")
+                queryset = queryset.order_by("-cost")
+            else:
+                queryset = queryset.order_by("cost")
         return queryset
 
     def get_paginated_response(self, data, paginator, page):
-        return response.Response({
-            'count': paginator.count,
-            'total_pages': paginator.num_pages,
-            'current_page': page.number,
-            'apartments_on_current_page': len(page.object_list),
-            'results': data,
-        })
+        return response.Response(
+            {
+                "count": paginator.count,
+                "total_pages": paginator.num_pages,
+                "current_page": page.number,
+                "apartments_on_current_page": len(page.object_list),
+                "results": data,
+            }
+        )
 
 
 class ApartmentView(generics.RetrieveAPIView):
@@ -117,8 +127,10 @@ class AppointmentListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         apartment_id = self.request.data.get("apartment_id")
-        serializer.save(user_id=self.request.user,
-                        apartment_id=Apartment.objects.get(id=apartment_id))
+        serializer.save(
+            user_id=self.request.user,
+            apartment_id=Apartment.objects.get(id=apartment_id),
+        )
 
     def get_queryset(self):
         return Appointment.objects.filter()
@@ -153,8 +165,7 @@ class ApartmentCreateView(generics.CreateAPIView):
                 apartment.images.add(apartment_image)
             if not user.is_staff:
                 if user.token < 1:
-                    raise ValidationError(
-                        {"Error": "User does not have enough tokens"})
+                    raise ValidationError({"Error": "User does not have enough tokens"})
                 else:
                     user.token -= 1
                     user.save()
@@ -177,8 +188,7 @@ class ApartmentUpdateView(generics.UpdateAPIView):
             amneties_data = json.loads(amneties_data)
             instance.amenities.clear()
             for amnety_data in amneties_data:
-                amnety, created = Amnety.objects.get_or_create(
-                    amnety=amnety_data)
+                amnety, created = Amnety.objects.get_or_create(amnety=amnety_data)
                 if not instance.amenities.filter(id=amnety.id).exists():
                     instance.amenities.add(amnety)
             instance.save()
@@ -186,8 +196,7 @@ class ApartmentUpdateView(generics.UpdateAPIView):
         if nearby_data:
             nearby_data = json.loads(nearby_data)
             for nearby_info in nearby_data:
-                nearby, created = Nearby.objects.get_or_create(
-                    area=nearby_info)
+                nearby, created = Nearby.objects.get_or_create(area=nearby_info)
                 if not instance.nearby.filter(id=nearby.id).exists():
                     instance.nearby.add(nearby)
             instance.save()
@@ -213,10 +222,12 @@ class ApartmentFeaturesUpdateView(generics.UpdateAPIView):
         instance = self.get_object()
         if preferred_tenant_data:
             preferred_tenant, created = Tenant.objects.get_or_create(
-                tenant=preferred_tenant_data)
+                tenant=preferred_tenant_data
+            )
         if possession_data:
             possession_data, created = Possession.objects.get_or_create(
-                possession=possession_data)
+                possession=possession_data
+            )
         instance.preferred_tenant = preferred_tenant
         instance.possession = possession_data
         instance.save()
@@ -243,17 +254,20 @@ class ApartmentFeaturesCreateView(generics.CreateAPIView):
         possession_data = self.request.data.get("possession", None)
         if preferred_tenant_data:
             preferred_tenant, created = Tenant.objects.get_or_create(
-                tenant=preferred_tenant_data)
+                tenant=preferred_tenant_data
+            )
         else:
             raise ValidationError({"Error": "Preferred tenant is required"})
         if possession_data:
             possession_data, created = Possession.objects.get_or_create(
-                possession=possession_data)
+                possession=possession_data
+            )
         else:
             raise ValidationError({"Error": "Possession is required"})
         if serializer.is_valid(raise_exception=True):
-            serializer.save(preferred_tenant=preferred_tenant,
-                            possession=possession_data)
+            serializer.save(
+                preferred_tenant=preferred_tenant, possession=possession_data
+            )
 
 
 class ApartmentOverviewCreateView(generics.CreateAPIView):

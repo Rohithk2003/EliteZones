@@ -25,8 +25,8 @@ const navOptions = [
     link: "/apartment?search=commercial",
   },
   {
-    name: "IT Parks",
-    link: "/apartment?search=it park",
+    name: "IT Tech Parks",
+    link: "/apartment?search=it tech parks",
   },
 
   {
@@ -111,7 +111,13 @@ const Navbar = async () => {
                   href="tel:9876543210"
                   className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
                 >
-                  +91 98765 43210
+                  +91 9916410832
+                </a>
+                <a
+                  href="tel:9876543210"
+                  className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
+                >
+                  +91 8618461729
                 </a>
               </div>
               <div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">

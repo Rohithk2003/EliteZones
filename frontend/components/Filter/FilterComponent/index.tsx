@@ -26,6 +26,11 @@ const filterProps = [
     values: ["Apartment", "House", "Individual"],
   },
   {
+    name: "Price",
+    path: "price_range",
+    values: ["Low to High", "High to Low"],
+  },
+  {
     name: "Min Price",
     path: "cost_min",
     values: ["0", "50,000", "1,00,000", "2,00,000", "5,00,000"],
@@ -57,10 +62,11 @@ export default function FilterComponent() {
     } else {
       params.delete("search");
     }
-    if (!(pathname === "/")) {
+    if (pathname !== "/") {
       replace(`${pathname}?${params.toString()}`);
     } else {
-      replace(`${websiteUrl}${pathname}/apartment?${params.toString()}`);
+      console.log(`${websiteUrl}/apartment?${params.toString()}`);
+      replace(`${websiteUrl}/apartment?${params.toString()}`);
     }
   }, 200);
 

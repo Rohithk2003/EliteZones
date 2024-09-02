@@ -30,7 +30,6 @@ const Apartment_list = () => {
   const { replace } = useRouter();
   const [lastPage, setLastPage] = useState(0);
 
-  // Intersection Observer hooks
   const { ref: filterRef, inView: filterInView } = useInView({
     threshold: 0,
     triggerOnce: true,
@@ -63,6 +62,9 @@ const Apartment_list = () => {
     }
     if (searchParams.get("property_type")) {
       query += `&property_type=${searchParams.get("property_type")}`;
+    }
+    if (searchParams.get("price_range")) {
+      query += `&price_range=${searchParams.get("price_range")}`;
     }
     return query;
   };

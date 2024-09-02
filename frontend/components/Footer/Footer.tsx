@@ -71,7 +71,7 @@ export default function Footer() {
             <div className="text-white font-bold font-inter text-[20px] ">
               Contact
             </div>
-            <hr className=" bg-read_more_button h-[2px] border-0  md:w-32 w-3/4 bg-[#028090]"></hr>
+            <hr className=" bg-read_more_button h-[2px] border-0  md:w-60 w-3/4 bg-[#028090]"></hr>
             <ul className="flex flex-col gap-6">
               <li className="flex flex-row gap-2 text-white  font-[400] text-[17px] font-inter">
                 <CiMail className="text-white" size={20} />
@@ -79,11 +79,18 @@ export default function Footer() {
               </li>
               <li className="flex flex-row text-white font-[400]  gap-2 text-[17px] font-inter">
                 <FaPhone className="text-white" size={16} />
-                <p>+91 98765 43210</p>
+                <p>+91 9916410832</p>
               </li>
-              <li className="flex flex-row gap-2 text-white font-[400]  text-[17px] font-inter">
+              <li className="flex flex-row text-white font-[400]  gap-2 text-[17px] font-inter">
+                <FaPhone className="text-white" size={16} />
+                <p>+91 8618461729</p>
+              </li>
+              <li className="flex flex-row gap-2 text-white font-[400]text-[17px] font-inter">
                 <CiLocationOn className="text-white" size={20} />
-                <p>Address</p>
+                <p className="max-w-56">
+                  Jbr Tech Park, Plot No. 77, 6th Rd, EPIP Zone, Whitefield,
+                  Bengaluru, Karnataka 560066
+                </p>
               </li>
             </ul>
           </div>

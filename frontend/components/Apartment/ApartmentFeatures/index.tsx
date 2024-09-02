@@ -46,8 +46,9 @@ const featuresData: apartmentFeaturesType = {
   property_type: "apartment",
   balcony: 1,
   id: 0,
-  no_of_bedrooms: 1,
+  // no_of_bedrooms: 1,
   posted_on: null,
+  no_of_bedrooms: 0,
 };
 
 const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
@@ -421,6 +422,8 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                                 family
                               </option>
                               <option value="bachelors">bachelors</option>
+                              <option value="bachelors">Business</option>
+                              <option value="bachelors">Company</option>
                               <option value="senior citizens">
                                 senior citizens
                               </option>
