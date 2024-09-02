@@ -314,12 +314,16 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                     <option selected defaultChecked value={1}>
                       1
                     </option>
-                    <option value={2}>2</option>
-                    <option value={3}>3</option>
-                    <option value={4}>4</option>
+                    {Array.from({ length: 10 }, (_, i) => i + 2).map(
+                      (val, index) => (
+                        <option selected={val === 2} key={val} value={val}>
+                          {val}
+                        </option>
+                      ),
+                    )}
                   </select>
                 ) : (
-                  <p>{bedroom.toString()}</p>
+                  <p>{bedroom.toString()}d</p>
                 )}
                 <p className="text-gray-400 text-sm">
                   {"Bedrooms".replace(/_/g, " ")}
