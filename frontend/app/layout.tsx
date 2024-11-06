@@ -6,7 +6,6 @@ import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 import { GeistSans } from "geist/font/sans";
 import "react-multi-carousel/lib/styles.css";
-
 const inter = Inter({ subsets: ["latin"] });
 import { GeistMono } from "geist/font/mono";
 export const metadata: Metadata = {
@@ -35,9 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.className} ${GeistMono.variable} ${GeistSans.variable} relative`}
-      >
+      <body className={`${inter.className} relative`}>
         <AuthProvider>
           <Navbar />
           {children}
