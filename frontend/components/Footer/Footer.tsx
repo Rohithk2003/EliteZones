@@ -1,6 +1,11 @@
 import { FaLinkedinIn, FaPhone } from "react-icons/fa";
 
-import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa6";
+import {
+  FaBuilding,
+  FaFacebookF,
+  FaInstagram,
+  FaTwitter,
+} from "react-icons/fa6";
 import { CiLocationOn, CiMail } from "react-icons/ci";
 import React from "react";
 import styles from "./Footer.module.css";
@@ -39,36 +44,36 @@ export default function Footer() {
   return (
     <footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
       <div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
-        <div className="md:w-auto w-full">
-          <div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 lg:ml-[180px]">
-            <div className="flex flex-row justify-start items-center ">
-              {/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
-              <div className={styles.logomain}>
-                <Image
-                  className={styles.footer_logo}
-                  src={footer_logo}
-                  alt="elite-zones footer_logo | - House,plots,villas and flats for sale in bangalore "
-                />
+        <div className="grid 2xl:grid-cols-4 xl:grid-cols-3 lg:grid-cols-2 sm:grid-cols-2 grid-cols-1 sm:place-content-start place-content-center lg:pr-20  md:w-auto w-full  gap-10">
+          <div className="md:w-auto w-full mr-20 ">
+            <div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 lg:ml-[180px]">
+              <div className="flex flex-row justify-start items-center ">
+                {/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
+                <div className={styles.logomain}>
+                  <Image
+                    className={styles.footer_logo}
+                    src={footer_logo}
+                    alt="elite-zones footer_logo | - House,plots,villas and flats for sale in bangalore "
+                  />
+                </div>
+                <div
+                  className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
+                ></div>
               </div>
-              <div
-                className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
-              ></div>
-            </div>
-            <div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px]">
-              <p>Do you have any questions?</p>
-              <p> Please let us know</p>
-            </div>
-            <div className="flex flex-row gap-4 py-4 justify-center items-center w-full">
-              <a href="https://www.instagram.com/elitezones_bangalore_property">
-                <FaInstagram className="text-gray-400" size={30} />
-              </a>
-              {/* <FaInstagram className="text-gray-400" /> */}
-              {/* <FaLinkedinIn className="text-gray-400" /> */}
-              {/* <FaTwitter className="text-gray-400" /> */}
+              <div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px]">
+                <p>Do you have any questions?</p>
+                <p> Please let us know</p>
+              </div>
+              <div className="flex flex-row gap-4 py-4 justify-center items-center w-full">
+                <a href="https://www.instagram.com/elitezones_bangalore_property">
+                  <FaInstagram className="text-gray-400" size={30} />
+                </a>
+                {/* <FaInstagram className="text-gray-400" /> */}
+                {/* <FaLinkedinIn className="text-gray-400" /> */}
+                {/* <FaTwitter className="text-gray-400" /> */}
+              </div>
             </div>
           </div>
-        </div>
-        <div className="grid 2xl:grid-cols-3 lg:grid-cols-2 sm:grid-cols-1 lg:pr-20  md:w-auto w-full  gap-10">
           <div className="flex flex-col  items-start  md:w-max w-full gap-5">
             <div className="text-white font-bold font-inter text-[20px] ">
               Contact
@@ -87,10 +92,13 @@ export default function Footer() {
                 <FaPhone className="text-white" size={16} />
                 <p>+91 8618461729</p>
               </li>
-              <li className="flex flex-row text-white font-[400]  gap-2 text-[14px] font-inter">
+              <li className="flex flex-row text-white max-w-56  font-[400]  gap-2 text-[17px] font-inter">
+                <div>
+                  <FaBuilding className="text-white " size={20} />
+                </div>
                 <p>Mahijha properties management consultancy pvt ltd</p>
               </li>
-              <li className="flex flex-row gap-2 text-white font-[400]text-[17px] font-inter">
+              <li className="flex flex-row gap-2 text-white font-[400] text-[17px] font-inter">
                 <CiLocationOn className="text-white" size={20} />
                 <p className="max-w-56">
                   Jbr Tech Park, Plot No. 77, 6th Rd, EPIP Zone, Whitefield,

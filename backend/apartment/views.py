@@ -225,7 +225,6 @@ class ApartmentUpdateView(generics.UpdateAPIView):
 
         images = request.FILES.getlist("images")
         if images:
-            instance.images.clear()
             for image in images:
                 apartment_image = ApartmentImage.objects.create(image=image)
                 instance.images.add(apartment_image)

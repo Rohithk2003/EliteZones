@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 export default function AddApartmentForm() {
   const { update } = useSession();
   const [showLoading, setShowLoading] = React.useState(false);
+  const [type, SetType] = React.useState("Residential");
   const handleSubmit = async (formData: FormData) => {
     const res: any = await addApartment(formData);
     let message = "";
@@ -152,20 +153,23 @@ export default function AddApartmentForm() {
                   placeholder="94101"
                 />
               </div>
-              <div className="grid gap-2">
-                <label
-                  className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-                  htmlFor="zip"
-                >
-                  No of bedrooms
-                </label>
-                <input
-                  className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  id="toilet"
-                  name="no_of_bedrooms"
-                  placeholder="94101"
-                />
-              </div>
+              {type === "Residential" ||
+                (type == "Villas" && (
+                  <div className="grid gap-2">
+                    <label
+                      className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+                      htmlFor="zip"
+                    >
+                      No of bedrooms
+                    </label>
+                    <input
+                      className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      id="toilet"
+                      name="no_of_bedrooms"
+                      placeholder="94101"
+                    />
+                  </div>
+                ))}
             </div>
             <div className="flex flex-col gap-4 md:col-span-2">
               <div className="grid gap-2 col-span-2">
@@ -178,17 +182,26 @@ export default function AddApartmentForm() {
                 <select
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   id="type"
+                  value={type}
+                  onChange={(e) => SetType(e.target.value)}
                   name="nearby"
                 >
-                  <option value="Residential">Residential Apartment</option>
+                  <option value="Residential Rental">Residential Rental</option>
+                  <option value="Residential Lease">Residential Lease</option>
+                  <option value="Residential Re-Sale">
+                    Residential Re-Sale
+                  </option>
+                  <option value="Residential Pre Launch">
+                    Residential Pre Launch
+                  </option>
+                  <option value="Commercial ">Commercial Rental</option>
+                  <option value="Commercial">Commercial Lease</option>
+                  <option value="Commercial">Commercial Re-Sale</option>
+                  <option value="Commercial">Commercial Pre Launch</option>
                   <option value="Agricultural">Agricultural</option>
                   <option value="IT Tech Parks">IT Tech Parks</option>
                   <option value="Villas">Villas</option>
                   <option value="Warehouses">Warehouses</option>
-                  <option value="Rental Property">Rental property</option>
-                  <option value="Re-Sale Property">Re-Sale Property</option>
-                  <option value="Pre Launch">Pre Launch</option>
-                  <option value="Pre Launch">Lease Property</option>
                 </select>
               </div>
               <div className="grid gap-2 col-span-2">
