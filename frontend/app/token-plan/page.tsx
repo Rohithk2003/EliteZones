@@ -1,11 +1,116 @@
 "use client";
 import PopupModel from "@/components/Model";
+import axios from "axios";
+import { Session } from "next-auth";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
 import React, { useEffect } from "react";
 import { Bounce, toast, ToastContainer } from "react-toastify";
+import api from "../api";
+import { backendUrl } from "@/constants/urls";
+const initializeRazorpay = () => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
 
+    script.onload = () => {
+      resolve(true);
+    };
+    script.onerror = () => {
+      resolve(false);
+    };
+
+    document.body.appendChild(script);
+  });
+};
+const makePayment = async (
+  update: any,
+  session: Session | null,
+  amountToBePaid: number,
+) => {
+  const res = await initializeRazorpay();
+  if (!session) {
+    alert("Please login");
+    return;
+  }
+  if (!res) {
+    alert("Razorpay SDK Failed to load");
+    return;
+  }
+  console.log(session.access);
+  try {
+    const result = await axios.post(
+      `${backendUrl}/apartment/razorpay_order`,
+      {
+        amount: amountToBePaid,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${session.access}`,
+        },
+      },
+    );
+    const {
+      merchantId = null,
+      amount = null,
+      currency = null,
+      orderId = null,
+    } = result.data;
+
+    const options = {
+      key: merchantId,
+      amount: amount.toString(),
+      currency: currency,
+      name: "Elite Zones",
+      description: "Test Transaction",
+      order_id: orderId,
+      handler: async function (response: any) {
+        let payment_id = response.razorpay_payment_id;
+        let order_id = response.razorpay_order_id;
+        let signature = response.razorpay_signature;
+        const res = await api.post(
+          `${backendUrl}/apartment/razorpay_callback`,
+
+          {
+            razorpay_payment_id: payment_id,
+            razorpay_order_id: order_id,
+            razorpay_signature: signature,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${session.access}`,
+            },
+          },
+        );
+        console.log(res);
+        if (res.data.status == "Payment Done") {
+          await update({ token: 1 });
+          toast("Successfully allocated token");
+          window.location.href = "/add-apartment";
+        } else {
+          toast(
+            "Payment failed please try again.If amount is deducted contact support",
+          );
+        }
+      },
+      redirect: true,
+      notes: {
+        address: "None",
+      },
+      theme: {
+        color: "#61dafb",
+      },
+    };
+
+    const paymentObject = new window.Razorpay(options);
+    paymentObject.open();
+  } catch (e) {
+    console.log(e);
+    toast("Please log out and login again");
+    return;
+  }
+};
 export default function TokenPlan() {
   const params = useSearchParams();
   const [title, setTitle] = React.useState(
@@ -17,7 +122,7 @@ export default function TokenPlan() {
       : "You have to buy a plan to add an apartment",
   );
   const [showModel, setShowModel] = React.useState(false);
-  const { data } = useSession();
+  const { data, update } = useSession();
   useEffect(() => {
     console.log(data);
   }, [data]);
@@ -46,14 +151,14 @@ export default function TokenPlan() {
             </div>
             <div className=" place-items-center gap-6">
               <div
-                className="rounded-lg border bg-card max-w-4xl text-card-foreground shadow-sm"
+                className="rounded-lg border bg-card max-w-7xl w-full text-card-foreground shadow-sm"
                 data-v0-t="card"
               >
                 <div className="p-6 grid gap-4">
                   <h3 className="whitespace-nowrap text-2xl font-semibold leading-none tracking-tight">
                     Plan
                   </h3>
-                  <div className="text-4xl font-bold">₹ 999</div>
+                  <div className="text-4xl font-bold">₹ 199</div>
                 </div>
                 <div className="max-w-2xl flex justify-start px-6 items-center">
                   <ul role="list" className="space-y-5 list-disc my-7">
@@ -70,12 +175,14 @@ export default function TokenPlan() {
                   </ul>
                 </div>
                 <div className="flex items-center p-6">
-                  <a
-                    href={"/payment?plan=add-basic"}
-                    className="inline-flex  hover:bg-main/50 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white  hover:bg-main h-10 px-4 py-2 w-full"
+                  <div
+                    onClick={() => {
+                      makePayment(update, data, 199);
+                    }}
+                    className="hover:cursor-pointer inline-flex  hover:bg-main/50 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white  hover:bg-main h-10 px-4 py-2 w-full"
                   >
                     Select
-                  </a>
+                  </div>
                 </div>
               </div>
             </div>

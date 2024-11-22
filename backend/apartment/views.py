@@ -1,13 +1,25 @@
+import razorpay
 from rest_framework import generics
 from rest_framework import permissions
 from .serializers import *
 from rest_framework.exceptions import NotFound
 from rest_framework import response
+from rest_framework import response as rest_response
+
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.db.models import Q
 from rest_framework import status
+from rest_framework.views import APIView
+from datetime import datetime
 import json
 from rest_framework.exceptions import ValidationError
+import os
+from django.utils import timezone
+
+RAZOR_KEY_ID = os.getenv("RAZORPAY_API_KEY_ID", None)
+RAZOR_KEY_SECRET = os.getenv("RAZORPAY_API_KEY_SECRET", None)
+# Creating Razorpay Client instance.
+razorpay_client = razorpay.Client(auth=(RAZOR_KEY_ID, RAZOR_KEY_SECRET))
 
 
 class ApartmentCreateListView(generics.ListCreateAPIView):
@@ -86,7 +98,7 @@ class ApartmentCreateListView(generics.ListCreateAPIView):
         return queryset
 
     def get_paginated_response(self, data, paginator, page):
-        return response.Response(
+        return rest_response.Response(
             {
                 "count": paginator.count,
                 "total_pages": paginator.num_pages,
@@ -183,7 +195,17 @@ class ApartmentUpdateView(generics.UpdateAPIView):
         amneties_data = request.data.get("amenities")
         nearby_data = request.data.get("nearby")
         instance: Apartment = self.get_object()
-
+        delete_ids = request.data.get("deleteID", [])
+        if delete_ids:
+            delete_ids = json.loads(delete_ids)  # Ensure the input is a list
+            for image_id in delete_ids:
+                try:
+                    image = instance.images.get(id=image_id)
+                    image.delete()
+                except ApartmentImage.DoesNotExist:
+                    raise ValidationError(
+                        f"Image with ID {image_id} does not exist in this apartment."
+                    )
         if amneties_data:
             amneties_data = json.loads(amneties_data)
             instance.amenities.clear()
@@ -203,6 +225,7 @@ class ApartmentUpdateView(generics.UpdateAPIView):
 
         images = request.FILES.getlist("images")
         if images:
+            instance.images.clear()
             for image in images:
                 apartment_image = ApartmentImage.objects.create(image=image)
                 instance.images.add(apartment_image)
@@ -220,6 +243,7 @@ class ApartmentFeaturesUpdateView(generics.UpdateAPIView):
         preferred_tenant_data = request.data.get("preferred_tenant")
         possession_data = request.data.get("possession")
         instance = self.get_object()
+
         if preferred_tenant_data:
             preferred_tenant, created = Tenant.objects.get_or_create(
                 tenant=preferred_tenant_data
@@ -303,3 +327,102 @@ class AdminListApartmentsView(generics.ListAPIView):
 
     def get_queryset(self):
         return Apartment.objects.all()
+
+
+class RazorpayPaymentView(APIView):
+
+    http_method_names = ("post",)
+
+    @staticmethod
+    def post(request, *args, **kwargs):
+        request_data = request.data
+        user = request.user
+        if not user.is_authenticated:
+            raise ValidationError({"Error": "User is not authenticated"})
+        amount = request_data.get("amount")
+        razorpay_order = razorpay_client.order.create(
+            {"amount": int(amount) * 100, "currency": "INR", "payment_capture": "1"}
+        )
+
+        order = RazorpayPayment.objects.create(
+            user_id=user, amount=amount, provider_order_id=razorpay_order["id"]
+        )
+
+        data = {
+            "name": user.username,
+            "merchantId": RAZOR_KEY_ID,
+            "amount": amount,
+            "currency": "INR",
+            "orderId": razorpay_order["id"],
+        }
+
+        return rest_response.Response(data, status=status.HTTP_200_OK)
+
+
+class RazorpayCallback(APIView):
+
+    @staticmethod
+    def post(request, *args, **kwargs):
+
+        # geting data form request
+        response = request.data
+        user = request.user
+        if not user.is_authenticated:
+            raise ValidationError({"Error": "User is not authenticated"})
+        if "razorpay_signature" in response:
+
+            data = razorpay_client.utility.verify_payment_signature(response)
+
+            if data:
+                payment_object = RazorpayPayment.objects.get(
+                    provider_order_id=response.get("razorpay_order_id")
+                )
+                payment_object.status = PaymentStatus.SUCCESS
+                payment_object.payment_id = response["razorpay_payment_id"]
+                payment_object.signature_id = response["razorpay_signature"]
+                payment_object.date = timezone.now()
+                user = request.user
+                amount = payment_object.amount
+                if int(amount) == 3000:
+                    user.credits += 10
+                elif int(amount) == 10000:
+                    user.credits += 50
+                else:
+                    user.token = 1
+                user.save()
+                payment_object.save()
+
+                return rest_response.Response(
+                    {"status": "Payment Done"}, status=status.HTTP_200_OK
+                )
+            else:
+                return rest_response.Response(
+                    {"status": "Signature Mismatch!"},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        else:
+            error_code = response["error[code]"]
+            error_description = response["error[description]"]
+            error_source = response["error[source]"]
+            error_reason = response["error[reason]"]
+            error_metadata = json.loads(response["error[metadata]"])
+
+            razorpay_payment = RazorpayPayment.objects.get(
+                provider_order_id=error_metadata["order_id"]
+            )
+            razorpay_payment.payment_id = error_metadata["payment_id"]
+            razorpay_payment.signature_id = "None"
+            razorpay_payment.status = PaymentStatus.FAILURE
+            razorpay_payment.save()
+
+            error_status = {
+                "error_code": error_code,
+                "error_description": error_description,
+                "error_source": error_source,
+                "error_reason": error_reason,
+            }
+
+            return rest_response.Response(
+                {"error_data": error_status}, status=status.HTTP_401_UNAUTHORIZED
+            )

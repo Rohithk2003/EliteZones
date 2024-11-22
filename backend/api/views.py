@@ -10,6 +10,7 @@ from django.http import JsonResponse
 from django.db.models import F
 from django.utils import timezone
 from datetime import timedelta
+from apartment.models import RazorpayPayment
 
 
 class ExampleTokenObtainPairView(TokenObtainPairView):
@@ -43,13 +44,13 @@ class UpdateCredits(generics.UpdateAPIView):
     lookup_field = "id"
 
 
-# def TokenPlanView(request):
-#     if (request.method == "GET"):
-#         print(request.user)
-#         if (request.user.is_authenticated):
-#             return JsonResponse({"status": "active"})
-#         else:
-#             return JsonResponse({"status": "inactive"})
+# # def TokenPlanView(request):
+# #     if (request.method == "GET"):
+# #         print(request.user)
+# #         if (request.user.is_authenticated):
+# #             return JsonResponse({"status": "active"})
+# #         else:
+# #             return JsonResponse({"status": "inactive"})
 class TokenPlanView(generics.GenericAPIView):
     serializer_class = UserSerializer
     permission_classes = [AllowAny]
@@ -59,45 +60,40 @@ class TokenPlanView(generics.GenericAPIView):
     def get(self, request, *args, **kwargs):
         user = self.request.user
         print(self.request.user)
-        paymentsMade = Payment.objects.filter(user=user)
-        addApartmentsValidity = AddApartmentPayment.objects.filter(
-            payment_id__in=paymentsMade
-        ).last()
+        paymentsMade = RazorpayPayment.objects.filter(user_id=user).last()
         current_date = timezone.now().date()
-        print(paymentsMade)
-        if addApartmentsValidity:
-            payment_date = addApartmentsValidity.payment_id.payment_date.date()
-            if payment_date + timedelta(days=90) > current_date:
-                return JsonResponse({"status": "active"})
+        payment_date = paymentsMade.date.date()
+        if payment_date + timedelta(days=90) > current_date:
+            return JsonResponse({"status": "active"})
         return JsonResponse({"status": "inactive"})
 
 
-class PaymentView(generics.ListCreateAPIView):
-    serializer_class = PaymentSerializer
-    permission_classes = [AllowAny]
-    queryset = Payment.objects.all()
+# class PaymentView(generics.ListCreateAPIView):
+#     serializer_class = PaymentSerializer
+#     permission_classes = [AllowAny]
+#     queryset = Payment.objects.all()
 
-    def perform_create(self, serializer):
-        user = self.request.user
-        serializer.save(user=user)
-        return super().perform_create(serializer)
+#     def perform_create(self, serializer):
+#         user = self.request.user
+#         serializer.save(user=user)
+#         return super().perform_create(serializer)
 
 
-class TokenView(generics.ListCreateAPIView):
-    serializer_class = AddApartmentPaymentSerializer
-    permission_classes = [AllowAny]
-    queryset = AddApartmentPayment.objects.all()
+# class TokenView(generics.ListCreateAPIView):
+#     serializer_class = AddApartmentPaymentSerializer
+#     permission_classes = [AllowAny]
+#     queryset = AddApartmentPayment.objects.all()
 
-    def perform_create(self, serializer):
-        payment_id = self.request.data.get("payment_id")
-        payment = Payment.objects.get(id=payment_id)
-        payment_date = payment.payment_date.date()
-        current_date = timezone.now().date()
-        if payment_date + timedelta(days=90) > current_date:
-            serializer.save(payment_id=payment, payment_valid=True)
-            user = payment.user
-            user.token = 1
-            user.save()
-        else:
-            serializer.save(payment_id=payment, payment_valid=False)
-        return super().perform_create(serializer)
+#     def perform_create(self, serializer):
+#         payment_id = self.request.data.get("payment_id")
+#         payment = Payment.objects.get(id=payment_id)
+#         payment_date = payment.payment_date.date()
+#         current_date = timezone.now().date()
+#         if payment_date + timedelta(days=90) > current_date:
+#             serializer.save(payment_id=payment, payment_valid=True)
+#             user = payment.user
+#             user.token = 1
+#             user.save()
+#         else:
+#             serializer.save(payment_id=payment, payment_valid=False)
+#         return super().perform_create(serializer)

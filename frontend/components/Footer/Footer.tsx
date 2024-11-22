@@ -58,15 +58,17 @@ export default function Footer() {
               <p>Do you have any questions?</p>
               <p> Please let us know</p>
             </div>
-            <div className="flex flex-row gap-4 py-4 justify-between items-center w-full">
-              <FaFacebookF className="text-gray-400" />
-              <FaInstagram className="text-gray-400" />
-              <FaLinkedinIn className="text-gray-400" />
-              <FaTwitter className="text-gray-400" />
+            <div className="flex flex-row gap-4 py-4 justify-center items-center w-full">
+              <a href="https://www.instagram.com/elitezones_bangalore_property">
+                <FaInstagram className="text-gray-400" size={30} />
+              </a>
+              {/* <FaInstagram className="text-gray-400" /> */}
+              {/* <FaLinkedinIn className="text-gray-400" /> */}
+              {/* <FaTwitter className="text-gray-400" /> */}
             </div>
           </div>
         </div>
-        <div className="grid xl:grid-cols-3 lg:grid-cols-2 md:grid-cols-1 lg:pr-20  md:w-auto w-full  gap-10">
+        <div className="grid 2xl:grid-cols-3 lg:grid-cols-2 sm:grid-cols-1 lg:pr-20  md:w-auto w-full  gap-10">
           <div className="flex flex-col  items-start  md:w-max w-full gap-5">
             <div className="text-white font-bold font-inter text-[20px] ">
               Contact
@@ -84,6 +86,9 @@ export default function Footer() {
               <li className="flex flex-row text-white font-[400]  gap-2 text-[17px] font-inter">
                 <FaPhone className="text-white" size={16} />
                 <p>+91 8618461729</p>
+              </li>
+              <li className="flex flex-row text-white font-[400]  gap-2 text-[14px] font-inter">
+                <p>Mahijha properties management consultancy pvt ltd</p>
               </li>
               <li className="flex flex-row gap-2 text-white font-[400]text-[17px] font-inter">
                 <CiLocationOn className="text-white" size={20} />

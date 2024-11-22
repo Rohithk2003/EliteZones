@@ -42,19 +42,19 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         return token
 
 
-class PaymentSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)
+# class PaymentSerializer(serializers.ModelSerializer):
+#     user = UserSerializer(read_only=True)
 
-    class Meta:
-        model = Payment
-        fields = "__all__"
+#     class Meta:
+#         model = Payment
+#         fields = "__all__"
 
 
-class AddApartmentPaymentSerializer(serializers.ModelSerializer):
-    payment_id = PaymentSerializer(read_only=True)
-    payment_valid = serializers.BooleanField(read_only=True)
-    user = UserSerializer(read_only=True)
+# class AddApartmentPaymentSerializer(serializers.ModelSerializer):
+#     payment_id = PaymentSerializer(read_only=True)
+#     payment_valid = serializers.BooleanField(read_only=True)
+#     user = UserSerializer(read_only=True)
 
-    class Meta:
-        model = AddApartmentPayment
-        fields = "__all__"
+#     class Meta:
+#         model = AddApartmentPayment
+#         fields = "__all__"

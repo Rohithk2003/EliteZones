@@ -324,7 +324,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                     )}
                   </select>
                 ) : (
-                  <p>{bedroom.toString()}d</p>
+                  <p>{bedroom.toString()}</p>
                 )}
                 <p className="text-gray-400 text-sm">
                   {"Bedrooms".replace(/_/g, " ")}
@@ -334,7 +334,12 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
 
             {features &&
               Object.entries(features)
-                .filter(([key]) => key !== "apartment_id" && key !== "id")
+                .filter(
+                  ([key]) =>
+                    key !== "apartment_id" &&
+                    key !== "id" &&
+                    key != "no_of_bedrooms",
+                )
                 .map(([key, value], index) => (
                   <div
                     key={index}
@@ -510,7 +515,6 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
           <div className="flex  flex-row gap-1 justify-center w-full">
             <div
               onClick={() => {
-                alert(credits);
                 if (credits < 1) {
                   window.location.href = `/plans?redirecturl=apartment/${apartment_id}`;
                 } else {

@@ -36,21 +36,21 @@ export function SidebarFilters() {
   };
 
   const filterProps = [
-    {
-      name: "Type",
-      path: "type",
-      values: ["Buy", "Sell"],
-    },
+    // {
+    //   name: "Type",
+    //   path: "type",
+    //   values: ["Buy", "Sell"],
+    // },
     {
       name: "City",
       path: "city",
       values: ["Bangalore", "Mumbai", "Kochi"],
     },
-    {
-      name: "Property type",
-      path: "property_type",
-      values: ["Apartment", "House", "Individual"],
-    },
+    // {
+    //   name: "Property type",
+    //   path: "property_type",
+    //   values: ["Apartment", "House", "Individual"],
+    // },
     {
       name: "Min Price",
       path: "cost_min",

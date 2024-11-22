@@ -18,15 +18,15 @@ const navOptions = [
   },
   {
     name: "Residential",
-    link: "/apartment?search=residential",
+    link: "/apartment?search=Residential",
   },
   {
     name: "Commercial",
-    link: "/apartment?search=commercial",
+    link: "/apartment?search=Commercial",
   },
   {
     name: "IT Tech Parks",
-    link: "/apartment?search=it tech parks",
+    link: "/apartment?search=IT Tech Parks",
   },
 
   {
@@ -35,7 +35,7 @@ const navOptions = [
   },
   {
     name: "Agriculture",
-    link: "/apartment?search=agriculture",
+    link: "/apartment?search=Agriculture",
   },
   {
     name: "Post property",
@@ -122,9 +122,9 @@ const Navbar = async () => {
               </div>
               <div className="flex flex-row font-source justify-center items-center p-[6px] gap-3 ">
                 <CiMail className="text-primary" size={22} />
-                <a href="mailto:info@globalscholars.com">
+                <a href="mailto:elitezonescontact@gmail.com">
                   <div className="text-[14px] text-text_secondary font-handsiliguri font-[400]">
-                    info@elitezones.com
+                    elitezonescontact@gmail.com
                   </div>
                 </a>
               </div>

@@ -180,13 +180,15 @@ export default function AddApartmentForm() {
                   id="type"
                   name="nearby"
                 >
-                  <option selected value="Apartment">
-                    Apartment
-                  </option>
-                  <option value="Residential">Residential</option>
+                  <option value="Residential">Residential Apartment</option>
                   <option value="Agricultural">Agricultural</option>
-                  <option value="IT Parks">IT Tech Parks</option>
+                  <option value="IT Tech Parks">IT Tech Parks</option>
+                  <option value="Villas">Villas</option>
                   <option value="Warehouses">Warehouses</option>
+                  <option value="Rental Property">Rental property</option>
+                  <option value="Re-Sale Property">Re-Sale Property</option>
+                  <option value="Pre Launch">Pre Launch</option>
+                  <option value="Pre Launch">Lease Property</option>
                 </select>
               </div>
               <div className="grid gap-2 col-span-2">
@@ -213,7 +215,7 @@ export default function AddApartmentForm() {
                     }}
                     className="inline-flex items-center w-32 h-10 justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white hover:bg-main/90 px-4 py-2"
                   >
-                    {showLoading ? "Saving.." : "List Apartment"}
+                    {showLoading ? "Saving.." : "Submit"}
                   </button>
                   {showLoading && (
                     <div className="w-32 h-full bg-black opacity-[0.5] absolute top-0 left-0 z-10"></div>

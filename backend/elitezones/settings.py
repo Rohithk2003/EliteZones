@@ -35,6 +35,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "https://www.elitezones.in",
     "www.elitezones.in",
+    "elitezones-production.up.railway.app",
     "reiddd.pythonanywhere.com",
     "elitezones-a150c34b2e3c.herokuapp.com",
     "https://elitezones.vercel.app",
@@ -90,23 +91,24 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "elitezones.wsgi.application"
 
-# Database
-# https://docs.djangoproject.com/en/5.0/ref/settings/#databases
-
-
-# DATABASES = {
-#     "default": {
-#         'ENGINE': 'django.db.backends.postgresql',
-#        'NAME': "elite_zones",
-#        'USER': 'postgres',
-#        'PASSWORD': '259956',
-#        'HOST': 'localhost',
-#        'PORT': '5432',
+# if os.getenv("USE_RDS") == "TRUE":
+#     CACHES = {
+#         "default": {
+#             "BACKEND": "django.core.cache.backends.redis.RedisCache",
+#             "LOCATION": os.getenv("REDIS_CACHE_DATABASE_URL"),
+#             "KEY_PREFIX": "my_prefix",
+#         }
 #     }
-# }
-# Add these at the top of your settings.py
-
-
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {"anon": "1000000/day", "user": "10000000/day"},
+}
 if os.getenv("POSTGRES") == "TRUE":
 
     DATABASES = {
@@ -177,31 +179,42 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "https://global-scholars.pages.dev",
-    "https://www.elitezones.in",
-    "https://elitezones-a150c34b2e3c.herokuapp.com",
-    "https://elitezones.vercel.app",
-    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
-]
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
-    "https://global-scholars.pages.dev",
-    "https://www.elitezones.in",
-    "https://elitezones.vercel.app",
-    "https://elitezones-a150c34b2e3c.herokuapp.com",
-    "https://elitezones-rohithk2003-rohithk2003s-projects.vercel.app",
-]
+if os.getenv("PRODUCTION") == "FALSE":
+    CORS_ALLOWED_ORIGINS = [
+        "https://elitezones.in",
+        "https://www.tritoneduconsult.in",
+        "http://localhost:3000",
+    ]
+    CSRF_TRUSTED_ORIGINS = [
+        "https://elitezones.in",
+        "https://www.elitezones.in",
+        "http://localhost:3000",
+    ]
+else:
+    CORS_ALLOWED_ORIGINS = [
+        "https://elitezones.in",
+        "https://www.elitezones.in",
+        "https://elitezones-production.up.railway.app",
+    ]
+    CSRF_TRUSTED_ORIGINS = [
+        "https://elitezones.in",
+        "https://elitezones-production.up.railway.app",
+        "https://www.elitezones.in",
+    ]
+
 CORS_ALLOW_HEADERS = [
     "Authorization",
     "Content-Type",
     "credentials",
+    "access-control-allow-origin",
     "X-CSRFToken",
 ]
+MEDIA_S3_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID", default=None)
+MEDIA_S3_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY", default=None)
+MEDIA_S3_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", default=None)
 
 CORS_ALLOW_CREDENTIALS = True
-SESSION_COOKIE_SAMESITE = None
+SESSION_COOKIE_SAMESITE = False
 CSRF_COOKIE_HTTPONLY = True
 SESSION_COOKIE_HTTPONLY = True
 CORS_EXPOSE_HEADERS = ["Content-Type", "X-CSRFToken"]
@@ -209,17 +222,34 @@ CSRF_COOKIE_SAMESITE = "None"
 CSRF_COOKIE_SECURE = True
 
 AUTH_USER_MODEL = "api.User"
+# REST_FRAMEWORK = {
+#     "DEFAULT_PAGINATION_CLASS": "path.to.BlogPagination",
+#     "PAGE_SIZE": 10,
+# }
 
-REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
-        "rest_framework.permissions.IsAdminUser",
-    ],
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
-    ],
-}
-STATIC_URL = "/staticfiles/"
+
+USE_S3 = os.environ.get("USE_S3") == "TRUE"
+
+# aws settings
+AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+AWS_STORAGE_BUCKET_NAME = os.environ.get("AWS_STORAGE_BUCKET_NAME")
+AWS_S3_FILE_OVERWRITE = False
+AWS_DEFAULT_ACL = "public-read"
+AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.eu-north-1.amazonaws.com"
+AWS_S3_OBJECT_PARAMETERS = {"CacheControl": "max-age=86400"}
+# s3 static settings
+STATIC_LOCATION = "static"
+STATIC_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/{STATIC_LOCATION}/"
+STATICFILES_STORAGE = "elitezones.storage_backends.StaticStorage"
+# s3 public media settings
+PUBLIC_MEDIA_LOCATION = "media"
+MEDIA_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/{PUBLIC_MEDIA_LOCATION}/"
+DEFAULT_FILE_STORAGE = "elitezones.storage_backends.PublicMediaStorage"
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+STATICFILES_DIRS = (os.path.join(BASE_DIR, "static"),)
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+]

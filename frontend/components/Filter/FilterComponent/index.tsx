@@ -10,21 +10,21 @@ import { LuSettings2 } from "react-icons/lu";
 import { websiteUrl } from "@/constants/urls";
 
 const filterProps = [
-  {
-    name: "Type",
-    path: "type",
-    values: ["Buy", "Sell"],
-  },
+  // {
+  //   name: "Type",
+  //   path: "type",
+  //   values: ["Buy", "Sell"],
+  // },
   {
     name: "City",
     path: "city",
     values: ["Bangalore", "Mumbai", "Kochi"],
   },
-  {
-    name: "Property type",
-    path: "property_type",
-    values: ["Apartment", "House", "Individual"],
-  },
+  // {
+  //   name: "Property type",
+  //   path: "property_type",
+  //   values: ["Apartment", "House", "Individual"],
+  // },
   {
     name: "Price",
     path: "price_range",
@@ -109,7 +109,7 @@ export default function FilterComponent() {
         onClick={() => {
           setShowFilterSidebar(!showFilterSidebar);
         }}
-        className=" w-28 font-inter test text-sm h-10 border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 md:rounded-full p-4 text-center items-center flex justify-center"
+        className=" w-28 font-inter test text-sm h-10  md:hidden  border md:mt-0 mt-4 hover:bg-main hover:text-white border-gray-400 md:rounded-full p-4 text-center items-center flex justify-center"
       >
         <LuSettings2 />
         {showFilterSidebar ? "Hide Filters" : "Show Filters"}
@@ -123,12 +123,12 @@ export default function FilterComponent() {
           Clear Filters
         </div>
       )}
-      <div className="max-w-44  font-inter test gap-2 h-10  hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
+      {/* <div className="max-w-44  font-inter test gap-2 h-10  hover:bg-main hover:text-white border-gray-400 rounded-full p-4 text-center items-center md:flex hidden justify-center">
         <CiMap />
         Map
-      </div>
+      </div> */}
       <div
-        className={`z-50 top-0 left-0 max-w-96 pt-2 px-2 min-h-44 font-inter border-0! fixed shadow-xl border  bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-130%]"} transition-all ease-in-out duration-500`}
+        className={`z-50 top-0 left-0 max-w-72 pt-2 px-2 md:hidden block  min-h-44 font-inter border-0! fixed shadow-xl border  bg-white ${showFilterSidebar ? "translate-x-0" : "translate-x-[-130%]"} transition-all ease-in-out duration-500`}
       >
         <SidebarFilters />
       </div>

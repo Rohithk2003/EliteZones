@@ -12,10 +12,8 @@ urlpatterns = [
     path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("token/verify/", TokenVerifyView.as_view(), name="token_verify"),
     path("auth/register/", RegisterView.as_view(), name="auth_register"),
-    path("update/credits/<int:id>/",
-         UpdateCredits.as_view(), name="update_credits"),
+    path("update/credits/<int:id>/", UpdateCredits.as_view(), name="update_credits"),
     path("validity/<int:id>/", views.TokenPlanView.as_view(), name="tokenplan"),
-    path("payment/", views.PaymentView.as_view(), name="payment"),
-    path("token-add-apartment/", views.TokenView.as_view(), name="token"),
-
+    # path("payment/", views.PaymentView.as_view(), name="payment"),
+    # path("token-add-apartment/", views.TokenView.as_view(), name="token"),
 ]

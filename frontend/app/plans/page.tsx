@@ -1,15 +1,139 @@
 "use client";
 import PopupModel from "@/components/Model";
+import { AddToken } from "@/database/addToken";
+import axios from "axios";
+import UpdateSession from "next-auth/jwt";
+import { getServerSession, Session } from "next-auth";
 import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
-import React, { useEffect } from "react";
+import React, { use, useEffect } from "react";
 import { Bounce, toast, ToastContainer } from "react-toastify";
+import { authOptions } from "../api/auth/[...nextauth]/auth";
+import { useSession } from "next-auth/react";
+import api from "../api";
+import { backendUrl } from "@/constants/urls";
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
 
+const initializeRazorpay = () => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+
+    script.onload = () => {
+      resolve(true);
+    };
+    script.onerror = () => {
+      resolve(false);
+    };
+
+    document.body.appendChild(script);
+  });
+};
+const makePayment = async (
+  update: any,
+  session: Session | null,
+  amountToBePaid: number,
+) => {
+  const res = await initializeRazorpay();
+  if (!session) {
+    alert("Please login");
+    return;
+  }
+  if (!res) {
+    alert("Razorpay SDK Failed to load");
+    return;
+  }
+  console.log(session.access);
+  try {
+    const result = await axios.post(
+      `${backendUrl}/apartment/razorpay_order`,
+      {
+        amount: amountToBePaid,
+        name: "Rohith Krishnan",
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${session.access}`,
+        },
+      },
+    );
+    const {
+      merchantId = null,
+      amount = null,
+      currency = null,
+      orderId = null,
+    } = result.data;
+
+    const options = {
+      key: merchantId,
+      amount: amount.toString(),
+      currency: currency,
+      name: "Elite Zones",
+      description: "Test Transaction",
+      order_id: orderId,
+      handler: async function (response: any) {
+        let payment_id = response.razorpay_payment_id;
+        let order_id = response.razorpay_order_id;
+        let signature = response.razorpay_signature;
+        const res = await api.post(
+          `${backendUrl}/apartment/razorpay_callback`,
+
+          {
+            razorpay_payment_id: payment_id,
+            razorpay_order_id: order_id,
+            razorpay_signature: signature,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${session.access}`,
+            },
+          },
+        );
+        if (res.data.status == "Payment Done") {
+          if (amount === 3000) {
+            await update({ credits: 10 });
+          } else {
+            await update({ credits: 50 });
+          }
+          toast("Payment successful");
+          window.location.href = "/apartment/";
+        } else {
+          toast(
+            "Payment failed please try again.If amount is deducted contact support",
+          );
+        }
+      },
+      redirect: true,
+      prefill: {
+        name: "Rohith Krishnan",
+        email: "swapnil@example.com",
+        contact: "9999999999",
+      },
+      notes: {
+        address: "None",
+      },
+      theme: {
+        color: "#61dafb",
+      },
+    };
+
+    const paymentObject = new window.Razorpay(options);
+    paymentObject.open();
+  } catch (e) {
+    toast("Please log out and login again");
+    return;
+  }
+};
 export default function PaymentInterface() {
   const params = useSearchParams();
   const [title, setTitle] = React.useState(
     params.get("reason") !== null ? "Info" : "Info",
   );
+  const { data: session, update } = useSession();
   const [message, setMessage] = React.useState(
     params.get("reason")
       ? params.get("reason")
@@ -75,12 +199,14 @@ export default function PaymentInterface() {
                   </ul>
                 </div>
                 <div className="flex items-center p-6">
-                  <a
-                    href={`/payment?plan=basic&redirecturl=${params.get("redirecturl")}`}
+                  <div
+                    onClick={() => {
+                      makePayment(update, session, 3000);
+                    }}
                     className="inline-flex  hover:bg-main/50 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-main text-white  hover:bg-main h-10 px-4 py-2 w-full"
                   >
                     Select
-                  </a>
+                  </div>
                 </div>
               </div>
               <div
@@ -117,12 +243,14 @@ export default function PaymentInterface() {
                   </ul>
                 </div>
                 <div className="flex items-center p-6">
-                  <a
-                    href={`/payment?plan=pro&redirecturl=${params.get("redirecturl")}`}
+                  <div
+                    onClick={() => {
+                      makePayment(update, session, 10000);
+                    }}
                     className="bg-main hover:bg-main/50 text-white inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50   hover:bg-main  h-10 px-4 py-2 w-full"
                   >
                     Select
-                  </a>
+                  </div>
                 </div>
               </div>
             </div>

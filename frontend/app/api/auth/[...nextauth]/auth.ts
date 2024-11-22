@@ -116,7 +116,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, trigger, account, session }) {
       if (trigger === "update" && session) {
         if (typeof session.credits === "number")
-          token.user.credits = session.credits;
+          token.user.credits += session.credits;
         if (
           typeof session.token === "string" ||
           typeof session.token === "number"
