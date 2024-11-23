@@ -44,9 +44,9 @@ export default function Footer() {
   return (
     <footer className=" text-gray-500  bg-[#023047]  w-full  mt-auto">
       <div className=" md:justify-between justify-center flex-wrap  flex px-4 py-10 md:mx-auto mx-0 md:px-8">
-        <div className="grid 2xl:grid-cols-4 xl:grid-cols-3 lg:grid-cols-2 sm:grid-cols-2 grid-cols-1 sm:place-content-start place-content-center lg:pr-20  md:w-auto w-full  gap-10">
+        <div className="grid 2xl:grid-cols-4 xl:grid-cols-4 lg:grid-cols-2 sm:grid-cols-2 grid-cols-1 sm:place-content-start place-content-center lg:pr-20  md:w-auto w-full  gap-20">
           <div className="md:w-auto w-full mr-20 ">
-            <div className="md:max-w-[250px] w-full  flex flex-col gap-4 justify-center items-center p-5 lg:ml-[180px]">
+            <div className="md:max-w-[250px] w-full  flex flex-col gap-2 justify-center items-center p-2 lg:ml-[80px] ">
               <div className="flex flex-row justify-start items-center ">
                 {/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
                 <div className={styles.logomain}>
@@ -60,7 +60,7 @@ export default function Footer() {
                   className={`text-footer_text leading-none flex flex-col gap-0  text-[25px] font-homenaje`}
                 ></div>
               </div>
-              <div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px]">
+              <div className="grid grid-rows-2 font-inter font-light place-items-center text-white leading-relaxed mt-2 text-[15px] text-center">
                 <p>Do you have any questions?</p>
                 <p> Please let us know</p>
               </div>
