@@ -1,6 +1,5 @@
 "use client";
 import { Session } from "next-auth";
-import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { PiCoin } from "react-icons/pi";
 import { useRouter } from "next/navigation";
@@ -77,7 +76,7 @@ export default function ProfileComponent({
           </div>
         ) : (
           <div className={"flex flex-row justify-end items-center gap-5"}>
-            <Link href={"/auth/login"}>
+            <a href={"/auth/login"}>
               <div
                 className={
                   "hover:bg-black text-white border transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
@@ -85,8 +84,8 @@ export default function ProfileComponent({
               >
                 Login
               </div>
-            </Link>
-            <Link href={"/auth/register"}>
+            </a>
+            <a href={"/auth/register"}>
               <button
                 className={
                   "text-white border transition-all duration-300 ease-in-out border-gray-500 hover:bg-black hover:text-white font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
@@ -94,7 +93,7 @@ export default function ProfileComponent({
               >
                 Register
               </button>
-            </Link>
+            </a>
           </div>
         )}
       </div>

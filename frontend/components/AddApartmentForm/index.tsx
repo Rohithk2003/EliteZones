@@ -188,20 +188,63 @@ export default function AddApartmentForm() {
                 >
                   <option value="Residential Rental">Residential Rental</option>
                   <option value="Residential Lease">Residential Lease</option>
-                  <option value="Residential Re-Sale">
+                  <option value="Residential Re Sale">
                     Residential Re-Sale
                   </option>
                   <option value="Residential Pre Launch">
                     Residential Pre Launch
                   </option>
-                  <option value="Commercial ">Commercial Rental</option>
-                  <option value="Commercial">Commercial Lease</option>
-                  <option value="Commercial">Commercial Re-Sale</option>
-                  <option value="Commercial">Commercial Pre Launch</option>
-                  <option value="Agricultural">Agricultural</option>
-                  <option value="IT Tech Parks">IT Tech Parks</option>
-                  <option value="Villas">Villas</option>
-                  <option value="Warehouses">Warehouses</option>
+                  <option value="Residential Rental">Residential Rental</option>
+                  <option value="Residential Lease">Residential Lease</option>
+                  <option value="Residential Re Sale">
+                    Residential Re-Sale
+                  </option>
+                  <option value="Residential Pre Launch">
+                    Residential Pre Launch
+                  </option>
+
+                  <option value="Commercial Rental">Commercial Rental</option>
+                  <option value="Commercial Lease">Commercial Lease</option>
+                  <option value="Commercial Re Sale">Commercial Re-Sale</option>
+                  <option value="Commercial Pre Launch">
+                    Commercial Pre Launch
+                  </option>
+
+                  <option value="IT Tech Parks Rental">
+                    IT Tech Parks Rental
+                  </option>
+                  <option value="IT Tech Parks Lease">
+                    IT Tech Parks Lease
+                  </option>
+                  <option value="IT Tech Parks Re Sale">
+                    IT Tech Parks Re-Sale
+                  </option>
+                  <option value="IT Tech Parks Pre Launch">
+                    IT Tech Parks Pre Launch
+                  </option>
+
+                  <option value="Warehouses Rental">Warehouses Rental</option>
+                  <option value="Warehouses Lease">Warehouses Lease</option>
+                  <option value="Warehouses Re Sale">Warehouses Re-Sale</option>
+                  <option value="Warehouses Pre Launch">
+                    Warehouses Pre Launch
+                  </option>
+
+                  <option value="Agricultural Rental">
+                    Agricultural Rental
+                  </option>
+                  <option value="Agricultural Lease">Agricultural Lease</option>
+                  <option value="Agricultural Re Sale">
+                    Agricultural Re-Sale
+                  </option>
+                  <option value="Agricultural Pre Launch">
+                    Agricultural Pre Launch
+                  </option>
+
+                  <option value="Villas Rental">Villas Rental</option>
+                  <option value="Villas Lease">Villas Lease</option>
+                  <option value="Villas Re Sale">Villas Re-Sale</option>
+                  <option value="Villas Pre Launch">Villas Pre Launch</option>
                 </select>
               </div>
               <div className="grid gap-2 col-span-2">

@@ -8,6 +8,7 @@ import { CiMail, CiPhone, CiSearch } from "react-icons/ci";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoMdClose } from "react-icons/io";
 import { Divide } from "lucide-react";
+import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
 
 const navOptions = [
   {
@@ -16,24 +17,113 @@ const navOptions = [
   },
   {
     name: "Residential",
-    link: "/apartment?search=residential",
+    link: "/apartment?search=Residential",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Residential Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Residential Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Residential Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Residential Lease",
+      },
+    ],
   },
   {
     name: "Commercial",
-    link: "/apartment?search=commercial",
+    link: "/apartment?search=Commercial",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Commercial Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Commercial Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Commercial Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Commercial Lease",
+      },
+    ],
   },
   {
-    name: "IT Parks",
-    link: "/apartment?search=it park",
+    name: "IT Tech Parks",
+    link: "/apartment?search=IT Tech Parks",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=IT Tech Parks Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=IT Tech Parks Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=IT Tech Parks Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=IT Tech Parks Lease",
+      },
+    ],
   },
-
   {
     name: "Warehouses",
-    link: "/apartment?search=warehouses",
+    link: "/apartment?search=Warehouses",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Warehouses Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Warehouses Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Warehouses Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Warehouses Lease",
+      },
+    ],
   },
   {
     name: "Agriculture",
-    link: "/apartment?search=agriculture",
+    link: "/apartment?search=Agriculture",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Agriculture Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Agriculture Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Agriculture Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Agriculture Lease",
+      },
+    ],
   },
   {
     name: "Post property",
@@ -42,6 +132,7 @@ const navOptions = [
 ];
 export default function Sidebar() {
   const [showSidebar, setShowSidebar] = useState(false);
+  const [showDropdownIndex, setShowDropdownIndex] = useState(-1);
   return (
     <div className="">
       {showSidebar ? (
@@ -88,11 +179,21 @@ export default function Sidebar() {
             </div>
           </div>
           <nav className="flex overflow-auto h-full">
-            <div>
-              <ul className="grid gap-1 p-4">
-                {navOptions.map((option, index) => {
-                  return (
-                    <li key={index}>
+            <ul className="flex flex-col w-full  gap-1 p-4">
+              {navOptions.map((option, index) => {
+                return (
+                  <li
+                    key={index}
+                    onClick={() => {
+                      if (showDropdownIndex === index) {
+                        setShowDropdownIndex(-1);
+                      } else {
+                        setShowDropdownIndex(index);
+                      }
+                    }}
+                    className="w-full "
+                  >
+                    <div className="w-full flex flex-row justify-between items-center">
                       <Link
                         href={option.link}
                         className="flex items-center gap-3 px-3 py-2 rounded-lg text-black transition-colors"
@@ -102,11 +203,41 @@ export default function Sidebar() {
                       >
                         {option.name}
                       </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                      {option.submenu && (
+                        <>
+                          <MdKeyboardArrowDown
+                            onClick={() => {
+                              if (showDropdownIndex === index) {
+                                setShowDropdownIndex(-1);
+                              } else {
+                                setShowDropdownIndex(index);
+                              }
+                            }}
+                            className={`${showDropdownIndex === index ? "rotate-[180deg]" : "rotate-0"} transition-all duration-300 ease-in-out`}
+                          />
+                        </>
+                      )}
+                    </div>
+                    {option.submenu && (
+                      <ul
+                        className={` w-44 pl-5  bg-white overflow-hidden flex-col transition-all ease-in-out duration-300 text-black ${index === showDropdownIndex ? "h-40" : "h-0"} z-[1000] rounded-xl gap-3 text-text_secondary font-handsiliguri font-[400]`}
+                      >
+                        {option.submenu.map((suboption, index) => {
+                          return (
+                            <li
+                              key={index}
+                              className="text-md hover:bg-navbar rounded-xl px-2 hover:text-white p-2"
+                            >
+                              <a href={suboption.link}>{suboption.name}</a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
           <div className="flex flex-col justify-center items-start gap-3 w-full p-5">
             <div className="flex flex-row justify-center items-center p-[2px] gap-1 ">
