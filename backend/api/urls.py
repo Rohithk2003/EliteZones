@@ -14,6 +14,12 @@ urlpatterns = [
     path("auth/register/", RegisterView.as_view(), name="auth_register"),
     path("update/credits/<int:id>/", UpdateCredits.as_view(), name="update_credits"),
     path("validity/<int:id>/", views.TokenPlanView.as_view(), name="tokenplan"),
+    path(
+        "send-verification-email/",
+        SendVerificationEmail.as_view(),
+        name="send_verification_email",
+    ),
+    path("verify-email/", VerifyEmail.as_view(), name="verify_email"),
     # path("payment/", views.PaymentView.as_view(), name="payment"),
     # path("token-add-apartment/", views.TokenView.as_view(), name="token"),
 ]

@@ -64,9 +64,16 @@ export const authOptions: NextAuthOptions = {
             exp,
             token,
             credits,
+            email_verified,
             is_admin,
             gender,
           }: DecodedJWT = jwtDecode(retrievedToken.access);
+          if (!email_verified) {
+            throw new Error(
+              "Email not verified.You will be redirected to the email verification page#" +
+                email,
+            );
+          }
           return {
             ...retrievedToken,
             exp,
@@ -78,11 +85,17 @@ export const authOptions: NextAuthOptions = {
               gender,
               is_admin,
               credits,
+              email_verified,
             },
           } as unknown as User;
         } catch (e) {
           const error: AxiosError = e as AxiosError;
           const te = error.response?.data as any;
+          if (!te) {
+            throw new Error(error.message, {
+              cause: "Network Error",
+            });
+          }
           if (te.detail) {
             throw new Error(te.detail as string, {
               cause: te.detail as string,

@@ -8,6 +8,8 @@ import Image from "next/image";
 import LoadingButton from "@/components/LoadingButton";
 import AlertWithType from "@/components/Notification/Alert";
 import { loginUser } from "@/actions/login";
+import OtpInput from "react-otp-input";
+import api from "@/app/api";
 
 export default function Register() {
   const [username, setUsername] = useState("");
@@ -15,7 +17,8 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [email, setEmail] = useState("");
   const [buttonClicked, setButtonClicked] = useState(false);
-
+  const [showOTPDiv, setShowOTPDiv] = useState(false);
+  const [otp, setOtp] = useState("");
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setButtonClicked(true);
@@ -37,6 +40,21 @@ export default function Register() {
       email,
     });
     if (res.status === "error") {
+      if (res.message && typeof res.message === "object") {
+        const errorMessages = Object.entries(res.message)
+          .map(
+            ([key, messages]) =>
+              `${key}: ${Array.isArray(messages) ? messages.join(", ") : messages}`,
+          )
+          .join("\n");
+        setShowAlert(true);
+        setAlertProps({
+          type: "error",
+          heading: "Error occurred",
+          description: errorMessages,
+          alertHandler: setShowAlert,
+        });
+      }
       setShowAlert(true);
       setAlertProps({
         type: "error",
@@ -44,16 +62,40 @@ export default function Register() {
         description: res.message ? res.message : "Something happened",
         alertHandler: setShowAlert,
       });
+      if (res.message?.toLowerCase().includes("otp")) {
+        setShowOTPDiv(true);
+      }
     } else {
       const response = await loginUser({ username, password });
       if (response.status === "error") {
         setShowAlert(true);
+        if (
+          response.status === "error" &&
+          typeof response.message === "object"
+        ) {
+          const errorMessages = Object.entries(response.message)
+            .map(
+              ([key, messages]) =>
+                `${key}: ${Array.isArray(messages) ? messages.join(", ") : messages}`,
+            )
+            .join("\n");
+          setAlertProps({
+            type: "error",
+            heading: "Error occurred",
+            description: errorMessages,
+            alertHandler: setShowAlert,
+          });
+          return;
+        }
         setAlertProps({
           type: "error",
           heading: "Error occurred",
           description: response.message,
           alertHandler: setShowAlert,
         });
+        if (response.message.toLowerCase().includes("otp")) {
+          setShowOTPDiv(true);
+        }
       } else {
         // dispatch(logIn(username, session?.user.is_payment_completed));
         setShowAlert(true);
@@ -63,9 +105,7 @@ export default function Register() {
           description: response.message,
           alertHandler: setShowAlert,
         });
-        setTimeout(() => {
-          window.location.href = "/apartment";
-        }, 1500);
+        setShowOTPDiv(true);
       }
     }
     setButtonClicked(false);
@@ -82,6 +122,41 @@ export default function Register() {
     description: "String",
     alertHandler: setShowAlert,
   });
+  const verifyOTP = async () => {
+    try {
+      const re = await api.post("/api/verify-email/", {
+        otp: otp,
+        email: email,
+      });
+      if (re.status === 200) {
+        setShowAlert(true);
+        setAlertProps({
+          type: "success",
+          heading: "Success",
+          description: "OTP verified successfully",
+          alertHandler: setShowAlert,
+        });
+        setShowOTPDiv(false);
+      } else {
+        setShowAlert(true);
+        setAlertProps({
+          type: "error",
+          heading: "Error",
+          description: "Invalid OTP",
+          alertHandler: setShowAlert,
+        });
+      }
+    } catch (e) {
+      console.log(e);
+      setShowAlert(true);
+      setAlertProps({
+        type: "error",
+        heading: "Error",
+        description: "Invalid OTP",
+        alertHandler: setShowAlert,
+      });
+    }
+  };
   return (
     <section className="min-h-[120vh]">
       <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
@@ -95,134 +170,156 @@ export default function Register() {
           </div>
         </Link>
         <div className="w-full bg-white rounded-xl border shadow md:mt-0 sm:max-w-md xl:p-0">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
-              Create an account
-            </h1>
-            <form className="space-y-4 md:space-y-6" onSubmit={onSubmit}>
-              {showAlert && (
-                <AlertWithType
-                  type={alertProps.type}
-                  heading={alertProps.heading}
-                  description={alertProps.description}
-                  alertHandler={alertProps.alertHandler}
-                />
-              )}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Your email
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  placeholder="name@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="username"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Your username
-                </label>
-                <input
-                  type="username"
-                  name="username"
-                  id="username"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  placeholder="Enter your username.."
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Password
-                </label>
-                <input
-                  type="password"
-                  name="password"
-                  id="password"
-                  placeholder="••••••••"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="confirm-password"
-                  className="block mb-2 text-sm font-medium text-gray-900"
-                >
-                  Confirm password
-                </label>
-                <input
-                  type="password"
-                  name="confirm-password"
-                  id="confirm-password"
-                  placeholder="••••••••"
-                  className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                />
-              </div>
-              <div className="flex items-start">
-                <div className="flex items-center h-5">
+          {showOTPDiv ? (
+            <div className="flex flex-col gap-5 justify-center items-center h-64">
+              <h2 className="text-2xl font-bold">Please enter OTP recieved.</h2>
+              <OtpInput
+                value={otp.toString()}
+                onChange={setOtp}
+                numInputs={6}
+                renderSeparator={<span>-</span>}
+                containerStyle={"text-xl"}
+                renderInput={(props) => <input {...props} />}
+              />
+              <button
+                onClick={() => {
+                  verifyOTP();
+                }}
+                className="px-4 w-44 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+              >
+                Submit
+              </button>
+            </div>
+          ) : (
+            <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
+              <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+                Create an account
+              </h1>
+              <form className="space-y-4 md:space-y-6" onSubmit={onSubmit}>
+                {showAlert && (
+                  <AlertWithType
+                    type={alertProps.type}
+                    heading={alertProps.heading}
+                    description={alertProps.description}
+                    alertHandler={alertProps.alertHandler}
+                  />
+                )}
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block mb-2 text-sm font-medium text-gray-900"
+                  >
+                    Your email
+                  </label>
                   <input
-                    id="terms"
-                    aria-describedby="terms"
-                    type="checkbox"
-                    className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300"
-                    required
+                    type="email"
+                    name="email"
+                    id="email"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                    placeholder="name@company.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
-                <div className="ml-3 text-sm">
-                  <label htmlFor="terms" className="font-light text-gray-500">
-                    I accept the
-                    <Link
-                      href="/terms-and-conditions"
-                      className="font-medium text-primary-600 pl-2 hover:underline"
-                    >
-                      Terms and Conditions
-                    </Link>
+                <div>
+                  <label
+                    htmlFor="username"
+                    className="block mb-2 text-sm font-medium text-gray-900"
+                  >
+                    Your username
                   </label>
+                  <input
+                    type="username"
+                    name="username"
+                    id="username"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                    placeholder="Enter your username.."
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                  />
                 </div>
-              </div>
-              {buttonClicked ? (
-                <LoadingButton
-                  text={"Creating..."}
-                  className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
-                />
-              ) : (
-                <button
-                  disabled={buttonClicked}
-                  type="submit"
-                  className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
-                >
-                  Create an account
-                </button>
-              )}
-              <div className="text-sm font-light text-gray-500">
-                Already have an account?{" "}
-                <a
-                  href="/auth/login"
-                  className="font-medium text-primary-600 hover:underline"
-                >
-                  Login here
-                </a>
-              </div>
-            </form>
-          </div>
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block mb-2 text-sm font-medium text-gray-900"
+                  >
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="••••••••"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="confirm-password"
+                    className="block mb-2 text-sm font-medium text-gray-900"
+                  >
+                    Confirm password
+                  </label>
+                  <input
+                    type="password"
+                    name="confirm-password"
+                    id="confirm-password"
+                    placeholder="••••••••"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                  />
+                </div>
+                <div className="flex items-start">
+                  <div className="flex items-center h-5">
+                    <input
+                      id="terms"
+                      aria-describedby="terms"
+                      type="checkbox"
+                      className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300"
+                      required
+                    />
+                  </div>
+                  <div className="ml-3 text-sm">
+                    <label htmlFor="terms" className="font-light text-gray-500">
+                      I accept the
+                      <Link
+                        href="/terms-and-conditions"
+                        className="font-medium text-primary-600 pl-2 hover:underline"
+                      >
+                        Terms and Conditions
+                      </Link>
+                    </label>
+                  </div>
+                </div>
+                {buttonClicked ? (
+                  <LoadingButton
+                    text={"Creating..."}
+                    className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+                  />
+                ) : (
+                  <button
+                    disabled={buttonClicked}
+                    type="submit"
+                    className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+                  >
+                    Create an account
+                  </button>
+                )}
+                <div className="text-sm font-light text-gray-500">
+                  Already have an account?{" "}
+                  <a
+                    href="/auth/login"
+                    className="font-medium text-primary-600 hover:underline"
+                  >
+                    Login here
+                  </a>
+                </div>
+              </form>
+            </div>
+          )}
         </div>
       </div>
     </section>

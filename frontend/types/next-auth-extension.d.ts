@@ -10,6 +10,7 @@ export interface CommonUser {
   exp: number;
   id: string;
   is_admin: boolean;
+  email_verified: boolean;
 }
 
 declare module "next-auth" {

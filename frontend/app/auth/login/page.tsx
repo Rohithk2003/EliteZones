@@ -12,6 +12,9 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import api from "@/app/api";
+import { toast } from "react-toastify";
+import OtpInput from "react-otp-input";
 
 export default function Login() {
   const { data: session } = useSession();
@@ -31,17 +34,83 @@ export default function Login() {
     alertHandler: setShowAlert,
   });
   // const dispatch = useDispatch<AppDispatch>();
+  const [otpDiv, setOtpdIV] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [email, setEmail] = useState("");
   const params = useSearchParams();
-  const handleSubmit = async () => {
-    const response = await loginUser({ username, password });
-    if (response.status === "error") {
+  const verifyOTP = async () => {
+    try {
+      const re = await api.post("/api/verify-email/", {
+        otp: otp,
+        email: email,
+      });
+      if (re.status === 200) {
+        setShowAlert(true);
+        setAlertProps({
+          type: "success",
+          heading: "Success",
+          description: "OTP verified successfully",
+          alertHandler: setShowAlert,
+        });
+        setOtpdIV(false);
+      } else {
+        setShowAlert(true);
+        setAlertProps({
+          type: "error",
+          heading: "Error",
+          description: "Invalid OTP",
+          alertHandler: setShowAlert,
+        });
+      }
+    } catch (e) {
+      console.log(e);
       setShowAlert(true);
       setAlertProps({
         type: "error",
-        heading: "Error occurred",
-        description: response.message,
+        heading: "Error",
+        description: "Invalid OTP",
         alertHandler: setShowAlert,
       });
+    }
+  };
+  const handleSubmit = async () => {
+    const response = await loginUser({ username, password });
+    if (response.status === "error") {
+      if (response.message.toLowerCase().includes("verified")) {
+        setShowAlert(true);
+        setAlertProps({
+          type: "error",
+          heading: "Error occurred",
+          description:
+            "Your email is not verified, please verify your email.We will be sending you a verification email shortly.",
+          alertHandler: setShowAlert,
+        });
+        try {
+          const re = await api.post("/api/send-verification-email/", {
+            email: response.message.split("#")[1],
+          });
+          setEmail(response.message.split("#")[1]);
+
+          if (re.status === 200) {
+            setOtpdIV(true);
+            setOtp("");
+            toast("Verification email sent", { type: "success" });
+          } else {
+            toast("Could not send verification email.", { type: "error" });
+          }
+        } catch (e) {
+          console.log(e);
+          toast("Error sending verification email", { type: "error" });
+        }
+      } else {
+        setShowAlert(true);
+        setAlertProps({
+          type: "error",
+          heading: "Error occurred",
+          description: response.message,
+          alertHandler: setShowAlert,
+        });
+      }
     } else {
       // dispatch(logIn(username, session?.user.is_payment_completed));
       setShowAlert(true);
@@ -74,84 +143,108 @@ export default function Login() {
             </div>
           </Link>
           <div className="w-full bg-white  rounded-lg shadow  md:mt-0 sm:max-w-md xl:p-0 ">
-            <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-              <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl ">
-                Sign in to your account
-              </h1>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setbuttonClicked(true);
-                  handleSubmit();
-                }}
-                className="space-y-4 md:space-y-6"
-              >
-                {showAlert && (
-                  <AlertWithType
-                    type={alertProps.type}
-                    heading={alertProps.heading}
-                    description={alertProps.description}
-                    alertHandler={alertProps.alertHandler}
-                  />
-                )}
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block mb-2 text-sm font-medium text-gray-900 "
-                  >
-                    Your username
-                  </label>
-                  <input
-                    type="text"
-                    name="username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    id="username"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
-                    placeholder="Enter your username.."
-                    required
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="password"
-                    className="block mb-2 text-sm font-medium text-gray-900 "
-                  >
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 "
-                    required
-                  />
-                </div>
+            {!otpDiv ? (
+              <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
+                <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl ">
+                  Sign in to your account
+                </h1>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setbuttonClicked(true);
+                    handleSubmit();
+                  }}
+                  className="space-y-4 md:space-y-6"
+                >
+                  {showAlert && (
+                    <AlertWithType
+                      type={alertProps.type}
+                      heading={alertProps.heading}
+                      description={alertProps.description}
+                      alertHandler={alertProps.alertHandler}
+                    />
+                  )}
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block mb-2 text-sm font-medium text-gray-900 "
+                    >
+                      Your username
+                    </label>
+                    <input
+                      type="text"
+                      name="username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      id="username"
+                      className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5"
+                      placeholder="Enter your username.."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="password"
+                      className="block mb-2 text-sm font-medium text-gray-900 "
+                    >
+                      Password
+                    </label>
+                    <input
+                      type="password"
+                      name="password"
+                      id="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 "
+                      required
+                    />
+                  </div>
 
-                {buttonClicked ? (
-                  <LoadingButton
-                    text={"Signing in..."}
-                    className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
-                  />
-                ) : (
-                  <button className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150">
-                    Sign in
-                  </button>
-                )}
-                <p className="text-sm font-light text-black">
-                  Don&apos;t have an account yet?{" "}
-                  <a
-                    href="/auth/register"
-                    className="font-medium text-primary-600 hover:underline"
-                  >
-                    Sign up
-                  </a>
-                </p>
-              </form>
-            </div>
+                  {buttonClicked ? (
+                    <LoadingButton
+                      text={"Signing in..."}
+                      className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+                    />
+                  ) : (
+                    <button className="w-full px-4 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150">
+                      Sign in
+                    </button>
+                  )}
+                  <p className="text-sm font-light text-black">
+                    Don&apos;t have an account yet?{" "}
+                    <a
+                      href="/auth/register"
+                      className="font-medium text-primary-600 hover:underline"
+                    >
+                      Sign up
+                    </a>
+                  </p>
+                </form>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-5 justify-center items-center h-64">
+                <h2 className="text-2xl font-bold">
+                  Please enter OTP recieved.
+                </h2>
+                <OtpInput
+                  value={otp.toString()}
+                  onChange={setOtp}
+                  numInputs={6}
+                  renderSeparator={<span>-</span>}
+                  containerStyle={"text-xl"}
+                  renderInput={(props) => <input {...props} />}
+                />
+                <button
+                  onClick={() => {
+                    verifyOTP();
+                  }}
+                  className="px-4 w-44 py-2 text-white font-medium bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-600 rounded-lg duration-150"
+                >
+                  Submit
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>

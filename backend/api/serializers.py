@@ -39,6 +39,7 @@ class ExampleTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["credits"] = user.credits
         token["is_admin"] = user.is_staff
         token["token"] = user.token
+        token["email_verified"] = user.email_verified
         return token
 
 

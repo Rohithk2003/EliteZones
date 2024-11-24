@@ -22,6 +22,12 @@ RAZOR_KEY_SECRET = os.getenv("RAZORPAY_API_KEY_SECRET", None)
 razorpay_client = razorpay.Client(auth=(RAZOR_KEY_ID, RAZOR_KEY_SECRET))
 
 
+def send_mail(toEmail, otp, url):
+    subject = "Elite Zones - OTP Verification"
+    message = f"Your OTP is: {otp}. Please verify it within 5 minutes. {url}"
+    # send_mail_to_user(toEmail, subject, message)
+
+
 class ApartmentCreateListView(generics.ListCreateAPIView):
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.AllowAny]
