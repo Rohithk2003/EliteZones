@@ -10,7 +10,6 @@ import logo2 from "@/public/HomePage/logo2.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import Sidebar from "../Sidebar";
 import { CiMail, CiPhone } from "react-icons/ci";
-
 const navOptions = [
   {
     name: "All",
@@ -19,23 +18,112 @@ const navOptions = [
   {
     name: "Residential",
     link: "/apartment?search=Residential",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Residential Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Residential Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Residential Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Residential Lease",
+      },
+    ],
   },
   {
     name: "Commercial",
     link: "/apartment?search=Commercial",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Commercial Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Commercial Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Commercial Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Commercial Lease",
+      },
+    ],
   },
   {
     name: "IT Tech Parks",
     link: "/apartment?search=IT Tech Parks",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=IT Tech Parks Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=IT Tech Parks Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=IT Tech Parks Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=IT Tech Parks Lease",
+      },
+    ],
   },
-
   {
     name: "Warehouses",
     link: "/apartment?search=Warehouses",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Warehouses Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Warehouses Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Warehouses Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Warehouses Lease",
+      },
+    ],
   },
   {
     name: "Agriculture",
     link: "/apartment?search=Agriculture",
+    submenu: [
+      {
+        name: "Rental",
+        link: "/apartment?search=Agriculture Rental",
+      },
+      {
+        name: "Re Sale",
+        link: "/apartment?search=Agriculture Re Sale",
+      },
+      {
+        name: "Pre Launch",
+        link: "/apartment?search=Agriculture Pre Launch",
+      },
+      {
+        name: "Leased",
+        link: "/apartment?search=Agriculture Lease",
+      },
+    ],
   },
   {
     name: "Post property",
@@ -77,28 +165,25 @@ const Navbar = async () => {
             >
               {navOptions.map((item, index) => {
                 return (
-                  <>
-                    {item.name === "Add Apartment" ? (
-                      <>
-                        <Link href={item.link}>
-                          <div
-                            key={index}
-                            className={"text-center font-source hover:text-yellow-500"}
-                          >
-                            {item.name}
-                          </div>
-                        </Link>
-                      </>
-                    ) : (
-                      <a
-                        key={index}
-                        className={"text-center font-source hover:text-yellow-500"}
-                        href={item.link}
-                      >
-                        {item.name}
-                      </a>
+                  <div key={index} className="relative group">
+                    <a className={"text-center font-source"} href={item.link}>
+                      {item.name}
+                    </a>
+                    {item.submenu && (
+                      <ul className=" hidden w-44 group-hover:flex bg-white absolute flex-col text-black  z-[1000] rounded-xl gap-3 text-text_secondary font-handsiliguri font-[400]">
+                        {item.submenu.map((subitem, index) => {
+                          return (
+                            <li
+                              key={index}
+                              className="text-md hover:bg-navbar rounded-xl px-2 hover:text-white p-2"
+                            >
+                              <a href={subitem.link}>{subitem.name}</a>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     )}
-                  </>
+                  </div>
                 );
               })}
             </ul>

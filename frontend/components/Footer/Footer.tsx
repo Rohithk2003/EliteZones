@@ -48,11 +48,17 @@ export default function Footer() {
           <div className="md:w-auto w-full mr-20 ">
             <div className="md:max-w-[250px] w-full  flex flex-col gap-2 justify-center items-center p-2 lg:ml-[80px] ">
               <div className="flex flex-row justify-start items-center ">
+<<<<<<< HEAD
                 {/* <h1 className={styles['nav-title']}><span className={styles['captilize']}>E</span>LITE<span className={styles['captilize']}>Z</span>ONES.IN</h1> */}
                 <div className={` ${styles.logomain}`}>
+=======
+                <div className={styles.logomain}>
+>>>>>>> 609002a4a91ca4e436894bb41a887a2e9f924cf6
                   <Image
                     className={` ${styles.footer_logo}`}
                     src={footer_logo}
+                    width={300}
+                    height={300}
                     alt="elite-zones footer_logo | - House,plots,villas and flats for sale in bangalore "
                   />
                 </div>
@@ -74,7 +80,11 @@ export default function Footer() {
               </div>
             </div>
           </div>
+<<<<<<< HEAD
           <div className="flex flex-col  items-start  md:w-max w-full gap-5 ">
+=======
+          <div className="flex flex-col  items-start   w-full gap-5">
+>>>>>>> 609002a4a91ca4e436894bb41a887a2e9f924cf6
             <div className="text-white font-bold font-inter text-[20px] ">
               Contact
             </div>
@@ -107,7 +117,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="flex flex-col  items-start  md:w-max w-full gap-5">
+          <div className="flex flex-col  items-start w-full gap-5">
             <div className="text-white font-bold font-inter text-[20px] ">
               Useful Links
             </div>
@@ -123,7 +133,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col  items-start md:w-max w-full gap-5">
+          <div className="flex flex-col  items- w-full gap-5">
             <div className="text-white font-bold font-inter text-[20px] ">
               Cities
             </div>

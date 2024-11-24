@@ -65,8 +65,7 @@ export default function FilterComponent() {
     if (pathname !== "/") {
       replace(`${pathname}?${params.toString()}`);
     } else {
-      console.log(`${websiteUrl}/apartment?${params.toString()}`);
-      replace(`${websiteUrl}/apartment?${params.toString()}`);
+      replace(`/apartment?${params.toString()}`);
     }
   }, 200);
 
@@ -74,7 +73,11 @@ export default function FilterComponent() {
     params.forEach((value, key) => {
       params.delete(key);
     });
-    replace(`${pathname}`);
+    if (pathname !== "/") {
+      replace(`${pathname}`);
+    } else {
+      replace(`${websiteUrl}/apartment/`);
+    }
     setResetFilters((prev) => !prev);
   };
 
@@ -82,6 +85,11 @@ export default function FilterComponent() {
     const hasFilters = Array.from(params.keys()).some((key) => key !== "page");
     setFiltersApplied(hasFilters);
   }, [params]);
+  useEffect(() => {
+    if (pathname === "/" && filtersApplied) {
+      replace(`/apartment?${params.toString()}`);
+    }
+  }, [filtersApplied]);
 
   return (
     <div className="w-full flex flex-wrap border-t  md:p-5 py-2 px-1 flex-row md:gap-4 gap-0 items-center md:justify-center justify-end">

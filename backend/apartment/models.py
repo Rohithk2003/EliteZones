@@ -55,7 +55,7 @@ class Apartment(models.Model):
     name = models.CharField(max_length=300)
     cost = models.IntegerField()
     location = models.CharField(max_length=300)
-    no_of_bedrooms = models.IntegerField()
+    no_of_bedrooms = models.IntegerField(null=True, blank=True)
     city = models.CharField(max_length=500)
     cityObject = models.ForeignKey(
         to=City,
