@@ -95,7 +95,7 @@ export default function Sidebar() {
                     <li key={index}>
                       <Link
                         href={option.link}
-                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-black transition-colors"
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-black transition-colors hover:text-yellow-500"
                         onClick={() => {
                           setShowSidebar(!showSidebar);
                         }}

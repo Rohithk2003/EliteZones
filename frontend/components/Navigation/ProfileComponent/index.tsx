@@ -80,7 +80,7 @@ export default function ProfileComponent({
             <Link href={"/auth/login"}>
               <div
                 className={
-                  "hover:bg-black text-white border transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
+                  "hover:bg-black text-white border rounded-2xl transition-all duration-300 ease-in-out hover:text-white border-gray-500 text-sm font-sans  min-w-20 h-10 p-3 flex items-center justify-center"
                 }
               >
                 Login
@@ -89,7 +89,7 @@ export default function ProfileComponent({
             <Link href={"/auth/register"}>
               <button
                 className={
-                  "text-white border transition-all duration-300 ease-in-out border-gray-500 hover:bg-black hover:text-white font-sans rounded-md min-w-20 h-10 p-3 flex items-center justify-center"
+                  "text-white border transition-all duration-300 ease-in-out border-gray-500 hover:bg-black hover:text-white font-sans rounded-2xl min-w-20 h-10 p-3 flex items-center justify-center"
                 }
               >
                 Register
