@@ -36,6 +36,7 @@ interface ApartmentFeaturesProps {
   apartment_contact_no: string | null;
   apartment_email: string | null;
   credits: number;
+  nearby_array: string[]|null;
 }
 
 const featuresData: apartmentFeaturesType = {
@@ -63,6 +64,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
   no_of_bedrooms,
   city,
   credits,
+  nearby_array,
 }) => {
   const [isEditMode, setIsEditMode] = useState(false);
   const [name, setName] = useState(apartment_name);
@@ -175,6 +177,10 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
     }
   };
   const [showEditContactDetails, setShowEditContactDetails] = useState(false);
+
+  const isValidNearby = nearby_array ? nearby_array.every(
+    (place) => place === "Residential" || place === "Apartment"
+  ) : false;
 
   return (
     <>
@@ -302,7 +308,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
         )}
         <div className="h-max flex w-full items-end justify-end bg-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-2 place-content-end justify-end items-end w-full h-full">
-            <div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
+            {isValidNearby&&(<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
               <Image src={downIcon} alt={""} />
               <div>
                 {isEditMode ? (
@@ -330,7 +336,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                   {"Bedrooms".replace(/_/g, " ")}
                 </p>
               </div>
-            </div>
+            </div>)}
 
             {features &&
               Object.entries(features)

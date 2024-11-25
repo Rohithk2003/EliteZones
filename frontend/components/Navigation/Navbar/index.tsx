@@ -190,21 +190,9 @@ const Navbar = async () => {
           </div>
           <div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
             <div className="xl:flex flex-row pr-5 hidden">
-              <div className="flex flex-col font-source justify-center items-center p-[6px] gap-0.5 ">
-                {/* <CiPhone className="text-primary" size={12} /> */}
-                <a
-                  href="tel:9876543210"
-                  className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
-                >
-                  +91 9916410832
-                </a>
-                <a
-                  href="tel:9876543210"
-                  className="text-[14px] text-text_secondary font-handsiliguri font-[400]"
-                >
-                  +91 8618461729
-                </a>
-              </div>
+              <a href='/plans'>
+                <button className=" rounded-xl p-2 bg-red-600 hover:bg-red-700">Subscription</button>
+              </a>
               <div className="flex flex-row font-source justify-center items-center p-[6px] gap-1 ">
                 <CiMail className="text-primary" size={22} />
                 <a href="mailto:elitezonescontact@gmail.com">

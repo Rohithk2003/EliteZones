@@ -69,6 +69,7 @@ export default async function Apartment({
             }
             city={data.city}
             credits={session ? session.user.credits : 0}
+            nearby_array={data.nearby}
           />
         </div>
         <div
