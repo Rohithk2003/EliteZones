@@ -62,17 +62,18 @@ export default function Register() {
         description: res.message ? res.message : "Something happened",
         alertHandler: setShowAlert,
       });
-      if (res.message?.toLowerCase().includes("otp")) {
+      if (
+        res.message &&
+        res.message !== undefined &&
+        res.message?.toLowerCase().includes("otp")
+      ) {
         setShowOTPDiv(true);
       }
     } else {
       const response = await loginUser({ username, password });
       if (response.status === "error") {
         setShowAlert(true);
-        if (
-          response.status === "error" &&
-          typeof response.message === "object"
-        ) {
+        if (typeof response.message === "object") {
           const errorMessages = Object.entries(response.message)
             .map(
               ([key, messages]) =>
@@ -90,7 +91,10 @@ export default function Register() {
         setAlertProps({
           type: "error",
           heading: "Error occurred",
-          description: response.message,
+          description:
+            typeof response.message === "object"
+              ? "Something happened"
+              : response.message,
           alertHandler: setShowAlert,
         });
         if (response.message.toLowerCase().includes("otp")) {
@@ -133,7 +137,7 @@ export default function Register() {
         setAlertProps({
           type: "success",
           heading: "Success",
-          description: "OTP verified successfully",
+          description: "OTP verified successfully.Please login.",
           alertHandler: setShowAlert,
         });
         setShowOTPDiv(false);

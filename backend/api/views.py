@@ -80,7 +80,7 @@ class RegisterView(CreateAPIView):
             )
         except Exception as e:
             return response.Response(
-                {"error": f"Failed to send verification email: {str(e)}"},
+                {"details": f"Failed to send verification email: {str(e)}"},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 

@@ -31,11 +31,14 @@ export default function ListApartmentsTable({
   const deleteApartment = async (id: string) => {
     try {
       setStartedDeleting(true);
-      await api.delete(`/apartment/delete/${id}`, {
+      await api.delete(`/apartment/delete/${id}/`, {
         headers: {
           Authorization: `Bearer ${session?.access}`,
         },
       });
+      setApartmentData((prevData) =>
+        prevData.filter((apartment) => apartment.id.toString() !== id),
+      );
       toast.success("Apartment deleted successfully.Please refresh the page.");
     } catch (e) {
       const error = e as AxiosError;
@@ -71,7 +74,6 @@ export default function ListApartmentsTable({
         title={"Delete Apartment"}
         message={"Are you sure you want to delete this apartment?"}
       />
-      <ToastContainer />
       {!apartmentData && (
         <div className="flex justify-center items-center h-full w-full">
           <LoaderCircle />

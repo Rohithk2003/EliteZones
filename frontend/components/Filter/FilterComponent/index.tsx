@@ -33,7 +33,7 @@ const filterProps = [
   {
     name: "Min Price",
     path: "cost_min",
-    values: ["0", "50,000", "1,00,000", "2,00,000", "5,00,000"],
+    values: ["20,000", "50,000", "1,00,000", "2,00,000", "5,00,000"],
   },
   {
     name: "Max Price",

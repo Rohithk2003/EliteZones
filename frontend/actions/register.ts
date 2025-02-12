@@ -48,7 +48,8 @@ export const registerUser = async (props: registerProps) => {
     const signUpResponse: {
       details: string;
     } = await res.json();
-    if (signUpResponse?.details.toLowerCase() === "success") {
+    console.log(signUpResponse);
+    if (signUpResponse?.details?.toLowerCase() === "success") {
       return {
         status: "success",
         message:
@@ -58,7 +59,7 @@ export const registerUser = async (props: registerProps) => {
     if (signUpResponse?.details === "User already exists") {
       return {
         status: "error",
-        message: "User with the given crentials already exists",
+        message: "User with the given credentials already exists",
       } as RegisterActionResultProps;
     } else if (
       signUpResponse?.details?.includes("network") ||
@@ -71,9 +72,15 @@ export const registerUser = async (props: registerProps) => {
         message: "Network Error",
       } as RegisterActionResultProps;
     } else {
+      const errorMessages = Object.entries(signUpResponse)
+        .map(
+          ([key, messages]) =>
+            `${key}: ${Array.isArray(messages) ? messages.join(", ") : messages}`,
+        )
+        .join("\n");
       return {
         status: "error",
-        message: signUpResponse.details,
+        message: errorMessages,
       } as RegisterActionResultProps;
     }
   } catch (e) {

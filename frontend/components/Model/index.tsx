@@ -51,7 +51,7 @@ export default function PopupModel({
                   setShowModel(false);
                   confirmAction();
                 }}
-                className="py-2 px-4 w-full text-sm font-medium text-center text-black rounded-lg bg-primary-700 sm:w-auto hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300"
+                className="py-2 px-4 w-full border bg-main text-sm font-medium text-center text-white rounded-lg bg-primary-700 sm:w-auto hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300"
               >
                 Confirm
               </button>

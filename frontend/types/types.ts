@@ -80,6 +80,8 @@ export type apartment = {
   description: string;
   no_of_toilets: number;
   inside: string | null;
+  posted_on?: Date | null;
+
   deposit: number | null;
   per_month: number | null;
   property_type: string;

@@ -35,22 +35,10 @@ interface ApartmentFeaturesProps {
   city: string;
   apartment_contact_no: string | null;
   apartment_email: string | null;
+  date_posted: Date | null;
   credits: number;
-  nearby_array: string[]|null;
+  nearby_array: string[] | null;
 }
-
-const featuresData: apartmentFeaturesType = {
-  age_of_building: "5",
-  parking: "Bike and Car",
-  possession: "immediately",
-  preferred_tenant: "family",
-  property_type: "apartment",
-  balcony: 1,
-  id: 0,
-  // no_of_bedrooms: 1,
-  posted_on: null,
-  no_of_bedrooms: 0,
-};
 
 const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
   props,
@@ -63,9 +51,23 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
   is_admin,
   no_of_bedrooms,
   city,
+  date_posted,
   credits,
   nearby_array,
 }) => {
+  const featuresData: apartmentFeaturesType = {
+    age_of_building: "5",
+    parking: "Bike and Car",
+    possession: "immediately",
+    preferred_tenant: "family",
+    property_type: "apartment",
+    balcony: 1,
+    id: 0,
+    // no_of_bedrooms: 1,
+    posted_on: date_posted,
+    no_of_bedrooms: 0,
+  };
+
   const [isEditMode, setIsEditMode] = useState(false);
   const [name, setName] = useState(apartment_name);
   const [location, setLocation] = useState(apartment_location);
@@ -80,15 +82,6 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
   const [apartmentEmail, setApartmentEmail] = useState(
     apartment_email ? apartment_email : "abc@gmail.com",
   );
-  const [defaultBedrooms, setDefaultBedrooms] = useState(1);
-  const [defaultPossession, setDefaultPossession] = useState("immediately");
-  const [defaultAgeOfBuilding, setDefaultAgeOfBuilding] = useState(5);
-  const [defaultParking, setDefaultParking] = useState("Bike and Car");
-  const [defaultPreferredTenant, setDefaultPreferredTenant] =
-    useState("family");
-  const [defaultPostedOn, setDefaultPostedOn] = useState("July 31, 2024");
-  const [defaultBalcony, setDefaultBalcony] = useState(1);
-  const [defaultPropertyType, setDefaultPropertyType] = useState("apartment");
   const [showApartmentModel, setShowApartmentModel] = useState(false);
   const [title, setTitle] = useState("");
   const [phone, setPhone] = useState("");
@@ -178,10 +171,15 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
   };
   const [showEditContactDetails, setShowEditContactDetails] = useState(false);
 
-  const isValidNearby = nearby_array ? nearby_array.every(
-    (place) => place === "Residential" || place === "Apartment"
-  ) : false;
+  const isValidNearby = nearby_array
+    ? nearby_array.every(
+        (place) =>
+          place.toLowerCase().includes("residential") ||
+          place.toLowerCase().includes("villas"),
+      )
+    : false;
 
+  console.log(features);
   return (
     <>
       {startLoading && <OverlayLoading />}
@@ -284,7 +282,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
           ) : (
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${location}`}
-              className="hover:text-blue-500 hover:underline text-md text-gray-500 flex flex-row gap-2 justify-center items-center"
+              className="hover:text-blue-500 hover:underline text-md text-gray-500 flex flex-row gap-2 justify-start items-center"
             >
               <CiLocationOn />
               {location}
@@ -308,35 +306,41 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
         )}
         <div className="h-max flex w-full items-end justify-end bg-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-2 place-content-end justify-end items-end w-full h-full">
-            {isValidNearby&&(<div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
-              <Image src={downIcon} alt={""} />
-              <div>
-                {isEditMode ? (
-                  <select
-                    value={bedroom}
-                    onChange={(e) => setBedroom(parseInt(e.target.value))}
-                    className="text-black text-sm border rounded px-2 py-1"
-                  >
-                    <option value={""}>Select</option>
-                    <option selected defaultChecked value={1}>
-                      1
-                    </option>
-                    {Array.from({ length: 10 }, (_, i) => i + 2).map(
-                      (val, index) => (
-                        <option selected={val === 2} key={val} value={val}>
-                          {val}
-                        </option>
-                      ),
-                    )}
-                  </select>
-                ) : (
-                  <p>{bedroom.toString()}</p>
-                )}
-                <p className="text-gray-400 text-sm">
-                  {"Bedrooms".replace(/_/g, " ")}
-                </p>
+            {isValidNearby && (
+              <div className="bg-white md:p-4 p-1 col-span-1 flex-row gap-2 flex justify-start items-start min-h-14 shadow rounded border border-gray-300">
+                <Image src={downIcon} alt={""} />
+                <div>
+                  {isEditMode ? (
+                    <select
+                      value={bedroom}
+                      onChange={(e) => setBedroom(parseInt(e.target.value))}
+                      className="text-black text-sm border rounded px-2 py-1"
+                    >
+                      <option value={""}>Select</option>
+                      <option selected defaultChecked value={1}>
+                        1
+                      </option>
+                      {Array.from({ length: 10 }, (_, i) => i + 2).map(
+                        (val, index) => (
+                          <option
+                            selected={val === (bedroom ? bedroom : 0)}
+                            key={val}
+                            value={val}
+                          >
+                            {val}
+                          </option>
+                        ),
+                      )}
+                    </select>
+                  ) : (
+                    <p>{bedroom ? bedroom.toString() : 0}</p>
+                  )}
+                  <p className="text-gray-400 text-sm">
+                    {"Bedrooms".replace(/_/g, " ")}
+                  </p>
+                </div>
               </div>
-            </div>)}
+            )}
 
             {features &&
               Object.entries(features)
@@ -475,7 +479,7 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                           ) : key === "posted_on" ? (
                             <input
                               type="date"
-                              value={value as string}
+                              value={value?.toLocaleString("en-Us")}
                               onChange={(e) =>
                                 handleFeatureChange(
                                   key as keyof apartmentFeaturesType,
@@ -500,13 +504,15 @@ const ApartmentFeatures: FC<ApartmentFeaturesProps> = ({
                         </>
                       ) : (
                         <p>
-                          {value
-                            ? value.toString()
-                              ? key === "posted_on"
-                                ? convertDateToRequiredFormat(value.toString())
-                                : value.toString()
-                              : "Null"
-                            : "Null"}
+                          {key === "posted_on"
+                            ? value
+                              ? convertDateToRequiredFormat(
+                                  value?.toString() ||
+                                    date_posted?.toLocaleDateString("en-Us") ||
+                                    "",
+                                )
+                              : date_posted?.toLocaleDateString("en-US")
+                            : value?.toString()}
                         </p>
                       )}
                       <p className="text-gray-400 text-sm">

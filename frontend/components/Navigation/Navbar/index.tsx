@@ -170,7 +170,7 @@ const Navbar = async () => {
                       {item.name}
                     </a>
                     {item.submenu && (
-                      <ul className=" hidden w-44 group-hover:flex bg-white absolute flex-col text-black  z-[1000] rounded-xl gap-3 text-text_secondary font-handsiliguri font-[400]">
+                      <ul className=" hidden shadow-xl w-44 group-hover:flex bg-white absolute flex-col text-black  z-[1000] rounded-xl gap-3 text-text_secondary font-handsiliguri font-[400]">
                         {item.submenu.map((subitem, index) => {
                           return (
                             <li
@@ -190,8 +190,10 @@ const Navbar = async () => {
           </div>
           <div className="max-w-1/2 lg:flex hidden justify-end  font-source  items-center">
             <div className="xl:flex flex-row pr-5 hidden">
-              <a href='/plans'>
-                <button className=" rounded-xl p-2 bg-red-600 hover:bg-red-700">Subscription</button>
+              <a href="/plans">
+                <button className=" rounded-xl p-2 bg-red-600 hover:bg-red-700">
+                  Subscription
+                </button>
               </a>
               <div className="flex flex-row font-source justify-center items-center p-[6px] gap-1 ">
                 <CiMail className="text-primary" size={22} />

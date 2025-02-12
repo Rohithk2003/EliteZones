@@ -7,14 +7,16 @@ import { toast } from "react-toastify";
 export default function AddApartmentForm() {
   const { update } = useSession();
   const [showLoading, setShowLoading] = React.useState(false);
-  const [type, SetType] = React.useState("Residential");
+  const [type, SetType] = React.useState("Residential Rental");
   const handleSubmit = async (formData: FormData) => {
     const res: any = await addApartment(formData);
     let message = "";
     if (!res.error) {
       message = "Apartment listed successfully";
       toast.success(message);
-      window.location.href = "/apartment/" + res.data.id;
+      setTimeout(() => {
+        window.location.href = "/apartment/" + res.data.id;
+      }, 1000);
       let form: any = document.getElementById("add-apartment-form");
       // form.reset();
       await update({
@@ -150,26 +152,26 @@ export default function AddApartmentForm() {
                   className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   id="toilet"
                   name="no_of_toilets"
-                  placeholder="94101"
+                  placeholder="1"
                 />
               </div>
-              {type === "Residential" ||
-                (type == "Villas" && (
-                  <div className="grid gap-2">
-                    <label
-                      className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
-                      htmlFor="zip"
-                    >
-                      No of bedrooms
-                    </label>
-                    <input
-                      className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      id="toilet"
-                      name="no_of_bedrooms"
-                      placeholder="94101"
-                    />
-                  </div>
-                ))}
+              {(type.toLowerCase().includes("residential") ||
+                type.toLowerCase().includes("villas")) && (
+                <div className="grid gap-2">
+                  <label
+                    className="peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-sm font-medium"
+                    htmlFor="zip"
+                  >
+                    No of bedrooms
+                  </label>
+                  <input
+                    className="flex placeholder:text-[#A9A9A9] h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    id="toilet"
+                    name="no_of_bedrooms"
+                    placeholder="1"
+                  />
+                </div>
+              )}
             </div>
             <div className="flex flex-col gap-4 md:col-span-2">
               <div className="grid gap-2 col-span-2">

@@ -2,6 +2,7 @@ from django.db import models
 from api.models import User
 from apartment.constants import PaymentStatus
 from elitezones.storage_backends import PublicMediaStorage
+from django.utils.timezone import now
 
 
 class Country(models.Model):
@@ -72,6 +73,7 @@ class Apartment(models.Model):
     )
     amenities = models.ManyToManyField(Amnety, related_name="apartmentsamneties")
     date_posted = models.DateField(auto_created=True, auto_now=True)
+    posted_on = models.DateField(auto_created=True, auto_now=True)
     description = models.CharField(max_length=10000, null=True, blank=True)
     inside = models.CharField(max_length=300, null=True, blank=True)
     deposit = models.IntegerField(null=True, blank=True)
